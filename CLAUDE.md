@@ -10,7 +10,7 @@ BaaZ designs GPU data centers and builds the software that runs them: which hard
 
 - No client is ever named: not in copy, blog posts, images, alt text, commit messages or PR descriptions. `scripts/client-check.mjs` runs before every build with the names supplied through the `CLIENT_NAMES` environment variable (comma-separated); the names never enter the repository.
 - No other company or product is named as a comparison. Software we run or contribute to is named by its project name only.
-- Contributions are "we contribute to", never "ours" or "our code". List only merged changes, each linked.
+- Contributions are "we contribute to", never "ours" or "our code". List only merged changes, each linked. The exception is the /open-source table, which also lists open pull requests, marked Open.
 - No figures BaaZ cannot back with its own delivery: no utilization, speed-up, cost or fleet-size numbers, no "proven" or "in production" for the energy-sites work.
 - No "technologies we work with" lists, no FAQ sections, no process diagrams, no testimonials.
 - Plain words: tunnel, not overlay; security chip, not TPM; its own lane on the router, not VLAN. The networking page is the exception: it uses its readers' terms (underlay, overlay, RDMA, SR-IOV, PFC, ECN).
