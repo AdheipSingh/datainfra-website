@@ -196,16 +196,21 @@ Still to decide (kept off the page): length and price; whether the three steps g
 ### 4.5 Open source (/open-source)
 
 Title tag: Open Source \| BaaZ  
-Meta description: The open-source projects BaaZ contributes to, with the status of each pull request: NVIDIA's networking software for Kubernetes and the KAI Scheduler.
+Meta description: The open-source projects BaaZ contributes to, with the status of each pull request: NVIDIA's networking software for Kubernetes, the KAI Scheduler and run-ai.
 
 **H1:** Open source. No other heading.
 
-**Lead:** Changes we contributed to NVIDIA's open-source networking software and to the KAI Scheduler. Each row links to the pull request.
+**Lead:** Changes we contributed to NVIDIA's open-source networking software, to the KAI Scheduler and to run-ai. Each row links to the pull request.
 
-One table, newest first, each row linking to github.com/\<project\>/pull/\<number\>. The month is the month of the merge. A new pull request is added as Open and changes to Merged when it lands; one closed without a merge is not listed.
+**Three boxes under the lead:** Pull requests · Merged · Projects contributed to. Each is counted from the table, never typed in.
+
+One table, newest first, each row linking to github.com/\<project\>/pull/\<number\>. For a merged pull request the month is the month of the merge; for an open one, the month it was opened. A new pull request is added as Open and changes to Merged when it lands; one closed without a merge is not listed.
 
 | Project | Pull request | Status |
 |---|---|---|
+| dsx-ai-factory/run-ai | \#6090 PVC size rollback to the cluster's requested capacity | Open, Nov 2026 |
+| Mellanox/network-operator | \#3770 Unit tests across the state package | Open, Nov 2026 |
+| Mellanox/nic-configuration-operator | \#598 Port link state in the NicDevice status | Open, Nov 2026 |
 | Mellanox/network-operator | \#3266 Configurable access mode for NIC firmware storage | Merged, Oct 2026 |
 | Mellanox/network-operator | \#3147 MTU setting for IPoIB networks | Merged, Oct 2026 |
 | Mellanox/doca-driver-build | \#299 NFS tools installed on the host for NFS over RDMA | Merged, Sep 2026 |
@@ -215,7 +220,7 @@ One table, newest first, each row linking to github.com/\<project\>/pull/\<numbe
 | Mellanox/network-operator | \#2070 One global configuration for the NIC cluster policy | Merged, Mar 2026 |
 | Mellanox/network-operator | \#2035 Pods restart on RDMA, SR-IOV and Multus changes | Merged, Jan 2026 |
 
-Under the table: Status as on GitHub, November 2026.
+Under the table: Status as on GitHub, November 2026. Open pull requests appear only here; every other page lists merged changes only.
 
 ### 4.6 About (/about)
 

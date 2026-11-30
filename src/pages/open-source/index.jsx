@@ -3,10 +3,14 @@ import Layout from "@theme/Layout"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
 
-// Newest first. The month is the month of the merge. Status as on GitHub,
+// Newest first. For a merged pull request the month is the month of the
+// merge; for an open one, the month it was opened. Status as on GitHub,
 // November 2026. A new pull request is added as Open and changes to Merged
 // when it lands; one closed without a merge is not listed.
 const PULLS = [
+    { project: "dsx-ai-factory/run-ai", n: 6090, title: "PVC size rollback to the cluster's requested capacity", status: "Open", month: "Nov 2026" },
+    { project: "Mellanox/network-operator", n: 3770, title: "Unit tests across the state package", status: "Open", month: "Nov 2026" },
+    { project: "Mellanox/nic-configuration-operator", n: 598, title: "Port link state in the NicDevice status", status: "Open", month: "Nov 2026" },
     { project: "Mellanox/network-operator", n: 3266, title: "Configurable access mode for NIC firmware storage", status: "Merged", month: "Oct 2026" },
     { project: "Mellanox/network-operator", n: 3147, title: "MTU setting for IPoIB networks", status: "Merged", month: "Oct 2026" },
     { project: "Mellanox/doca-driver-build", n: 299, title: "NFS tools installed on the host for NFS over RDMA", status: "Merged", month: "Sep 2026" },
@@ -17,11 +21,19 @@ const PULLS = [
     { project: "Mellanox/network-operator", n: 2035, title: "Pods restart on RDMA, SR-IOV and Multus changes", status: "Merged", month: "Jan 2026" },
 ]
 
+// The boxes above the table count the rows, so they stay right as rows are
+// added or change status.
+const STATS = [
+    { label: "Pull requests", value: PULLS.length },
+    { label: "Merged", value: PULLS.filter((p) => p.status === "Merged").length },
+    { label: "Projects contributed to", value: new Set(PULLS.map((p) => p.project)).size },
+]
+
 export default function OpenSource() {
     return (
         <Layout
             title="Open Source"
-            description="The open-source projects BaaZ contributes to, with the status of each pull request: NVIDIA's networking software for Kubernetes and the KAI Scheduler."
+            description="The open-source projects BaaZ contributes to, with the status of each pull request: NVIDIA's networking software for Kubernetes, the KAI Scheduler and run-ai."
         >
             <Navbar />
             <div className="site">
@@ -29,7 +41,15 @@ export default function OpenSource() {
                     <section className={styles.opening}>
                         <div className="container">
                             <h1 className={styles.title}>Open source</h1>
-                            <p className={styles.lead}>Changes we contributed to NVIDIA's open-source networking software and to the KAI Scheduler. Each row links to the pull request.</p>
+                            <p className={styles.lead}>Changes we contributed to NVIDIA's open-source networking software, to the KAI Scheduler and to run-ai. Each row links to the pull request.</p>
+                            <dl className={styles.stats}>
+                                {STATS.map((s) => (
+                                    <div className={styles.stat} key={s.label}>
+                                        <dt>{s.label}</dt>
+                                        <dd>{s.value}</dd>
+                                    </div>
+                                ))}
+                            </dl>
                         </div>
                     </section>
 
@@ -56,7 +76,7 @@ export default function OpenSource() {
                                             <span className={styles.prTitle}>{p.title}</span>
                                         </span>
                                         <span role="cell" className={styles.status}>
-                                            <span className={styles.pill}><span aria-hidden="true" className={styles.dot} />{p.status}</span>
+                                            <span className={`${styles.pill} ${p.status === "Open" ? styles.pillOpen : ""}`}><span aria-hidden="true" className={styles.dot} />{p.status}</span>
                                             <span className={styles.month}>{p.month}</span>
                                         </span>
                                     </a>
