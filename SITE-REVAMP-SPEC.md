@@ -208,8 +208,8 @@ One table, newest first, each row linking to github.com/\<project\>/pull/\<numbe
 
 | Project | Pull request | Status |
 |---|---|---|
+| Mellanox/network-operator | \#3770 Unit tests across the state package | Merged, Nov 2026 |
 | dsx-ai-factory/run-ai | \#6090 PVC size rollback to the cluster's requested capacity | Open, Nov 2026 |
-| Mellanox/network-operator | \#3770 Unit tests across the state package | Open, Nov 2026 |
 | Mellanox/nic-configuration-operator | \#598 Port link state in the NicDevice status | Open, Nov 2026 |
 | Mellanox/network-operator | \#3266 Configurable access mode for NIC firmware storage | Merged, Oct 2026 |
 | Mellanox/network-operator | \#3147 MTU setting for IPoIB networks | Merged, Oct 2026 |

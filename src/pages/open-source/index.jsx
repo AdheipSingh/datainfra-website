@@ -8,8 +8,8 @@ import styles from "./styles.module.css"
 // November 2026. A new pull request is added as Open and changes to Merged
 // when it lands; one closed without a merge is not listed.
 const PULLS = [
+    { project: "Mellanox/network-operator", n: 3770, title: "Unit tests across the state package", status: "Merged", month: "Nov 2026" },
     { project: "dsx-ai-factory/run-ai", n: 6090, title: "PVC size rollback to the cluster's requested capacity", status: "Open", month: "Nov 2026" },
-    { project: "Mellanox/network-operator", n: 3770, title: "Unit tests across the state package", status: "Open", month: "Nov 2026" },
     { project: "Mellanox/nic-configuration-operator", n: 598, title: "Port link state in the NicDevice status", status: "Open", month: "Nov 2026" },
     { project: "Mellanox/network-operator", n: 3266, title: "Configurable access mode for NIC firmware storage", status: "Merged", month: "Oct 2026" },
     { project: "Mellanox/network-operator", n: 3147, title: "MTU setting for IPoIB networks", status: "Merged", month: "Oct 2026" },
