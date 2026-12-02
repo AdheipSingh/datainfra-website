@@ -3,6 +3,7 @@ slug: centralised-control-planes-for-saas-part-3
 title: "Centralised Control Planes for SaaS - Part 3: Logical and Physical Models"
 url: centralised-control-planes-for-saas-part-3
 authors: [Adheip Singh]
+date: 2023-09-03T18:09:35
 tags: [SAAS, control-planes, energy-sites]
 ---
 

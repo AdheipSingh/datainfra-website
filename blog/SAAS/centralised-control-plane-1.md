@@ -3,6 +3,7 @@ slug: centralised-control-planes-for-saas-infra-part-1
 title: "Centralised Control Planes for SaaS - Part 1: SaaS Business Models"
 url: centralised-control-planes-for-saas-infra-part-1
 authors: [Adheip Singh]
+date: 2023-07-03T15:05:45
 tags: [SAAS, control-planes, energy-sites]
 ---
 

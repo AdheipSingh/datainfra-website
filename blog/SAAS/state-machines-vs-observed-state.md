@@ -3,6 +3,7 @@ slug: state-machines-vs-observed-state
 title: "State Management for Infra Products - Part 1: State Machines vs Observed State"
 url: state-machines-vs-observed-state
 authors: [Adheip Singh]
+date: 2024-09-07T15:49:30
 tags: [SAAS, control-planes, energy-sites]
 ---
 

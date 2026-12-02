@@ -3,6 +3,7 @@ title: "Contributing a Queue Validator to the KAI Scheduler"
 description: "How we contributed a validating admission webhook to NVIDIA's KAI Scheduler that enforces parent-child queue quota consistency - preventing resource overcommit, unsafe deletions, and quota drift in hierarchical GPU scheduling."
 slug: contributing-queue-validator-kai-scheduler
 authors: [Adheip Singh]
+date: 2026-04-06T05:06:11
 tags: [gpu, kubernetes, kai-scheduler, open-source, networking]
 ---
 
