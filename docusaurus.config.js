@@ -74,6 +74,8 @@ const config = {
                 docs: false,
                 blog: {
                     showReadingTime: true,
+                    // No /blog/archive page: it repeats the post list. 301 to /blog in vercel.json.
+                    archiveBasePath: null,
                     blogSidebarCount: 0,
                     postsPerPage: 21,
                     blogTitle: "GPU Infrastructure Blog",

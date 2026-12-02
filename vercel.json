@@ -28,6 +28,8 @@
         { "source": "/solutions/distributed-gpu-compute-energy-sites/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
+        { "source": "/blog/archive", "destination": "/blog", "statusCode": 301 },
+        { "source": "/blog/archive/", "destination": "/blog", "statusCode": 301 },
         {
             "source": "/:path*",
             "has": [{ "type": "host", "value": "www.baaz.dev" }],

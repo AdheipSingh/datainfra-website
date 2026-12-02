@@ -10,6 +10,8 @@ tags: [SAAS, control-planes, energy-sites]
 
 *For a couple of years, my journey has revolved around constructing control planes for data infrastructure startups. As an engineer I have been fortunate to gain invaluable insights into the challenges and intricacies of developing successful SaaS products. Drawing from my firsthand experiences, this series of blog post's delves into the lessons learned and shares my goals at BaaZ, where I am building a centralised control plane for SaaS infrastructure. Join me as we explore the critical aspects and key considerations of constructing effective control planes in the dynamic and competitive SaaS industry.*
 
+<!--truncate-->
+
 # Introduction
 
 Before we delve into the content, let's address the ambiguity surrounding the term **"Control Plane for SaaS Infrastructure."** In the context of SaaS infrastructure, the control plane refers to the centralised system that governs and orchestrates the deployment, configuration, and operation of applications and services on data planes.
@@ -22,8 +24,6 @@ By SaaS Infra, I specifically mean the service provisioning layer in a SaaS prod
 Let's discuss a high level approach of SaaS architecture layers.
 
 ![image](../../static/img/saas-layers.png)
-
-<!--truncate-->
 
 ### Application Layer:
 The application layer encompasses the UI/UX design, onboarding workflows, and user management aspects. This layer focuses on delivering a seamless user experience, tailored to the unique requirements of each application. Workflows can define mapping of a single organisation to a workspace or multiple workspaces.

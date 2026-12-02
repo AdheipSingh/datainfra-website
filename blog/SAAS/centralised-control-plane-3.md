@@ -10,6 +10,8 @@ tags: [SAAS, control-planes, energy-sites]
 
 *In our previous post, "[Centralised Control Planes for SaaS - Part 2](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-2)," we discussed about the approaches to build a stateless control plane and how to handle async communication b/w the data planes and cloud provider. In this instalment we take dive into the physical and logical models in a SaaS control planes.*
 
+<!--truncate-->
+
 ## Introduction
 
 As we build a robust SaaS architecture understanding of logical and physical mappings is essential. These mappings serve as tools in aiding SaaS developers in the translation of user-facing processes into corresponding SaaS backend workflows.
