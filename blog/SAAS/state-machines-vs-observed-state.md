@@ -35,7 +35,7 @@ Imagine a scenario where your state machine needs to add a new machine and remov
 
 **Final State:** After the new machine has been added and the old machine successfully removed, the state machine reaches this final state, where the system stabilises and awaits the next event.
 
-![image](../../static/img/fsm.png)
+![A state machine that adds a machine, removes the previous one and logs the result, moving through three states](../../static/img/fsm.png)
 
 ------------------------------------------------------------------------------------
 **1. States Definition**
@@ -128,7 +128,7 @@ One potential misconception is that conditions should be used to build state mac
 
 Conditions are not designed to define state transitions like state machines. Instead, their strength lies in providing insight into the current status of a system, especially when the state is complex or ongoing. By observing conditions, systems can infer the current state and respond accordingly, without the need for rigid state transitions.
 
-![image](../../static/img/observedfsm.png)
+![The same flow driven by observed state: each step observes the current state and constructs the next one](../../static/img/observedfsm.png)
 
 ## Events
 

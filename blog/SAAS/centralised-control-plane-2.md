@@ -37,7 +37,7 @@ The life cycle of applications is another critical aspect managed by the control
 #### Correlation Between DataPlanes , Tenants and Apps
 
 
-![image](../../static/img/dataplaneappstenants.png)
+![A data plane holding three tenants, each with its own applications](../../static/img/dataplaneappstenants.png)
 
 
 -------------------------------------------------------------------------------------------
@@ -93,7 +93,7 @@ Database used to store the **STATE** an event occured. Database is often polled 
 :::note
 This diagram displays a high level stateful control plane approach. Here infrastructure where SaaS control plane API's are deployed is merely an orchestration platform.
 :::
-![image](../../static/img/stateful-saas.png)
+![A stateful control plane: an event goes through a message queue to an infrastructure API that calls the cloud provider and records status in a database](../../static/img/stateful-saas.png)
 -------------------------------------------------------------------------------------------
 ### Challenges of Stateful Control Planes
 However, this approach comes with some challenges:
@@ -162,7 +162,7 @@ At regular intervals, a comprehensive state assessment is conducted. If the exis
 :::info
 This original diagram can be found [here](https://github.com/kubernetes/sample-controller/blob/master/docs/controller-client-go.md). This diagram shows how to build an event driven system leveraging Kubernetes API's.
 :::
-![image](../../static/img/client-go.png)
+![How client-go and a custom Kubernetes controller work together: reflector, informer, indexer and work queue](../../static/img/client-go.png)
 
 ### Next-Gen SaaS: The Kubernetes Control Plane Advantage
 

@@ -24,7 +24,7 @@ By SaaS Infra, I specifically mean the service provisioning layer in a SaaS prod
 
 Let's discuss a high level approach of SaaS architecture layers.
 
-![image](../../static/img/saas-layers.png)
+![The three layers of a SaaS architecture: application, data integration and service provisioning](../../static/img/saas-layers.png)
 
 ### Application Layer:
 The application layer encompasses the UI/UX design, onboarding workflows, and user management aspects. This layer focuses on delivering a seamless user experience, tailored to the unique requirements of each application. Workflows can define mapping of a single organisation to a workspace or multiple workspaces.
@@ -52,7 +52,7 @@ This diagram shows a single kubernetes cluster where each customer has its own l
 -----------------------------------------------------------------------------------------------
 
 
-![image](../../static/img/shared-saas.png)
+![Shared SaaS: one control plane and one Kubernetes cluster that holds every customer's applications](../../static/img/shared-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
@@ -71,7 +71,7 @@ This diagram shows multiple kubernetes clusters where each customer has its own 
 -----------------------------------------------------------------------------------------------
 
 
-![image](../../static/img/dedicated-saas.png)
+![Dedicated SaaS: one control plane and a separate Kubernetes cluster for each customer](../../static/img/dedicated-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ The service provisioning layer creates the infra and deploys agents, which pull 
 
 -----------------------------------------------------------------------------------------------
 
-![image](../../static/img/byoc-saas.png)
+![Private SaaS: each customer's own network runs the Kubernetes cluster, with an agent that connects back to the control plane](../../static/img/byoc-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
