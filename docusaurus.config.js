@@ -4,6 +4,9 @@
 const lightCodeTheme = require("prism-react-renderer/themes/github")
 const darkCodeTheme = require("prism-react-renderer/themes/dracula")
 
+// One description for the blog: the /blog page and the RSS and Atom feeds.
+const BLOG_DESCRIPTION = "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads."
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
     title: "BaaZ",
@@ -88,11 +91,11 @@ const config = {
                     blogSidebarCount: 0,
                     postsPerPage: 21,
                     blogTitle: "GPU Infrastructure Blog",
-                    blogDescription: "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads.",
+                    blogDescription: BLOG_DESCRIPTION,
                     feedOptions: {
                         type: "all",
                         title: "BaaZ GPU Infrastructure Blog",
-                        description: "Technical insights on GPU infrastructure, AI factories, and distributed training optimization.",
+                        description: BLOG_DESCRIPTION,
                         copyright: `Copyright ${new Date().getFullYear()} BaaZ`,
                     },
                 },
@@ -266,10 +269,6 @@ const config = {
                 {
                     name: "description",
                     content: "BaaZ designs GPU data centers and builds the software that runs them: networking inside GPU clusters on Kubernetes, and distributed GPU compute at energy sites.",
-                },
-                {
-                    name: "keywords",
-                    content: "GPU networking on Kubernetes, RDMA fabric, NVIDIA Network Operator, distributed GPU compute, energy sites, GPU fleet management, edge inference",
                 },
                 {
                     property: "og:type",
