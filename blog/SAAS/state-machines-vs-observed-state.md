@@ -5,7 +5,7 @@ description: "State machines compared with observed state, conditions and events
 url: state-machines-vs-observed-state
 authors: [Adheip Singh]
 date: 2024-09-07T15:49:30
-tags: [SAAS, control-planes, energy-sites]
+tags: [SAAS, control-planes, archive]
 ---
 
 *The goal of this series is to provide an in-depth understanding of building state-driven infrastructure products, as opposed to API-driven ones. Much of the content is drawn from my experience building control planes for infrastructure. Before Kubernetes, I worked as an infrastructure developer on platforms like BOSH, Cloud Foundry, and Mesos. However, Kubernetes fundamentally changed my approach to state management and the construction of states.*

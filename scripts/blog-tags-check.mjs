@@ -1,14 +1,14 @@
 // Blog tag check, run before every build (package.json "prebuild").
 //
 // Every post under blog/ must carry exactly one of the door tags,
-// `networking` or `energy-sites`: the article end block links to the
-// door the tag belongs to. Fails listing each post with neither tag
-// (or both). No dependencies; reads the YAML front matter `tags` field
-// in its inline ([a, b]) or block (- a) form.
+// `networking`, `energy-sites` or `archive`: the article end block links
+// to the door the tag belongs to (both doors for archive). Fails listing
+// each post with none or several. No dependencies; reads the YAML front
+// matter `tags` field in its inline ([a, b]) or block (- a) form.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 
-const DOOR_TAGS = ["networking", "energy-sites"];
+const DOOR_TAGS = ["networking", "energy-sites", "archive"];
 
 const walk = (d) =>
   readdirSync(d).flatMap((n) => {
@@ -39,8 +39,7 @@ const posts = walk("blog").filter((f) => /\.mdx?$/.test(f));
 const bad = [];
 for (const f of posts) {
   const doors = tagsOf(readFileSync(f, "utf8")).filter((t) => DOOR_TAGS.includes(t));
-  if (doors.length === 0) bad.push(`${f}: carries neither ${DOOR_TAGS.join(" nor ")}`);
-  else if (doors.length > 1) bad.push(`${f}: carries both ${DOOR_TAGS.join(" and ")}, pick one`);
+  if (doors.length !== 1) bad.push(`${f}: carries ${doors.length} of ${DOOR_TAGS.join(", ")}, needs exactly one`);
 }
 
 if (bad.length > 0) {
