@@ -38,6 +38,7 @@
     text-decoration: underline;
 }
 
-.doorLinkPair + .doorLinkPair {
-    margin-left: 24px;
+.doorLinkPair {
+    display: inline-block;
+    margin-right: 24px;
 }
