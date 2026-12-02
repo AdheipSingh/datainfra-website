@@ -27,6 +27,7 @@ for f in $PAGES; do
   # The old banner and the link to a page that never existed are gone.
   grep -qF 'BaaZ now specializes' "$f" && bad "old banner text in $f"
   grep -qF 'saas-infra-part-2' "$f" && bad "dead link in $f"
+  grep -qF '{/<em>' "$f" && bad "an MDX comment shows as text in $f"
 done
 # No two indexable pages share a description.
 dup=$(grep -oh '<meta[^>]*name="description"[^>]*>' $PAGES | sort | uniq -d)
