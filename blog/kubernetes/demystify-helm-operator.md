@@ -6,6 +6,7 @@ description: Discover insights and explanations about Helm and the Operator Patt
 authors: [Adheip Singh]
 date: 2023-05-17T10:00
 tags: [kubernetes, operator, control-planes, archive]
+image: /img/blog/demystifying-helm-and-operator-pattern.png
 hide_table_of_contents: false
 ---
 

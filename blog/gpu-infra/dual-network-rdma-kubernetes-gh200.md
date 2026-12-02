@@ -5,6 +5,7 @@ description: "How to set up a management network and a dedicated RDMA training n
 authors: [Adheip Singh]
 date: 2026-04-06T00:15:19
 tags: [gpu, rdma, kubernetes, networking, gh200, nccl, tutorial]
+image: /img/blog/dual-network-rdma-kubernetes-gh200.png
 ---
 
 *How to set up a management network and a dedicated RDMA training network inside Kubernetes pods - from hardware discovery to working RDMA verbs, on a bare-metal GH200 Grace Hopper superchip.*

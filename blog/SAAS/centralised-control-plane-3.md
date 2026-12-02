@@ -6,6 +6,7 @@ url: centralised-control-planes-for-saas-part-3
 authors: [Adheip Singh]
 date: 2023-09-03T18:09:35
 tags: [SAAS, control-planes, archive]
+image: /img/blog/centralised-control-planes-for-saas-part-3.png
 ---
 
 *In our previous post, "[Centralised Control Planes for SaaS - Part 2](/blog/centralised-control-planes-for-saas-part-2)," we discussed about the approaches to build a stateless control plane and how to handle async communication b/w the data planes and cloud provider. In this instalment we take dive into the physical and logical models in a SaaS control planes.*

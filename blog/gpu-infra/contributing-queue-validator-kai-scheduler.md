@@ -5,6 +5,7 @@ slug: contributing-queue-validator-kai-scheduler
 authors: [Adheip Singh]
 date: 2026-04-06T05:06:11
 tags: [gpu, kubernetes, kai-scheduler, open-source, networking]
+image: /img/blog/contributing-queue-validator-kai-scheduler.png
 ---
 
 If you run GPU workloads on Kubernetes at any meaningful scale, you've probably hit a point where the default scheduler isn't enough. Fractional GPU requests, quota enforcement, gang scheduling, preemption - none of that comes out of the box. That's the gap [KAI Scheduler](https://github.com/kai-scheduler/KAI-Scheduler) fills.
