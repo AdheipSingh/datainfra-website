@@ -16,4 +16,4 @@ BaaZ designs GPU data centers and builds the software that runs them: which hard
 - Plain words: tunnel, not overlay; security chip, not TPM; its own lane on the router, not VLAN. The networking page is the exception: it uses its readers' terms (underlay, overlay, RDMA, SR-IOV, PFC, ECN).
 - US spelling. Short sentences. No em dashes in headings. No exclamation marks.
 - Existing URLs are never changed or removed without a 301 in `vercel.json`. Add every new page and every redirect to `scripts/seo-check.sh`.
-- Every blog post carries one of the tags `networking` or `energy-sites`.
+- Every blog post carries exactly one of the tags `networking`, `energy-sites` or `archive`, a fixed `date`, its own `description` and a PNG `image`. `scripts/blog-check.mjs` enforces this before every build.

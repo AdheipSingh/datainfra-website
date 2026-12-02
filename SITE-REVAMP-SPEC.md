@@ -37,7 +37,7 @@
 | Open source    | /open-source                    | One table of the merged pull requests                                                    |
 | About          | /about                          | Who we are, and how we work with partners                                                |
 | Contact        | /contact                        | Unchanged, one line added                                                                |
-| Blog           | /blog                           | Unchanged. Every post tagged networking or energy-sites. New posts only on those topics. |
+| Blog           | /blog                           | Unchanged. Every post tagged networking, energy-sites or archive. New posts only on the first two topics. |
 
 **Menu**, left to right: Networking · Distributed GPU compute · Open source · Blog · About, then one button. The button opens the booking page (cal.com/baazhq): "Book a GPU Cluster Audit" on every page except the energy page, where it is "Talk to us". On a phone a short button stays in the top bar; a long one is the first item of the open menu. The word Solutions is not used.
 
@@ -247,7 +247,7 @@ Unchanged, with one line added above the form: "Tell us which it is: a cluster's
 - Structured data through the Head component: Organization on the home page; Service on /networking (name "GPU Cluster Audit") and on the energy page (name "Distributed GPU compute at energy sites"), provider BaaZ, areaServed Worldwide; BreadcrumbList on every inner page (Home › Networking, Home › Distributed GPU compute).
 - Open Graph image per page: the home image stays; /networking and the energy page each get their drawing with the H1 above it, 1200 × 630.
 - Primary terms: GPU cluster networking on Kubernetes in the networking title, eyebrow and lead; "Distributed GPU compute at energy sites" in the energy title tag, the line above the H1 and the first sentence. Each where it reads naturally, nowhere else.
-- Internal links: home to both landing pages and to /open-source; /networking to the three posts, the case study and /open-source; the energy page to /open-source; every blog post's end block links to the landing page its tag belongs to.
+- Internal links: home to both landing pages and to /open-source; /networking to the three posts, the case study and /open-source; the energy page to /open-source; every blog post's end block links to the landing page its tag belongs to; a post tagged archive links to both.
 
 ## 6. Forms
 
@@ -263,7 +263,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus, deployed on Ve
 - **Forms.** None on the site (section 6).
 - **Client-name check.** scripts/client-check.mjs runs as prebuild: it fails the build if any name from the CLIENT_NAMES environment variable (comma-separated, set in the Vercel project) appears in a text file under src/, blog/, static/ or lead-magnets/, matching across line breaks. Unset, it warns and passes.
 - **SEO script.** scripts/seo-check.sh checks every live page for 200 and every row of section 3 for a 301, then every sitemap entry for a single self-canonical. Run it against the Vercel preview.
-- **Blog tags.** Every post carries networking or energy-sites; scripts/blog-tags-check.mjs runs in prebuild and fails otherwise. The article end block links to the landing page the post's tag belongs to.
+- **Blog tags.** Every post carries networking, energy-sites or archive; scripts/blog-check.mjs runs in prebuild and fails otherwise. The article end block links to the landing page the post's tag belongs to, and to both for a post tagged archive.
 
 ## 8. Before it goes live
 
