@@ -12,7 +12,7 @@ tags: [SAAS, control-planes, archive]
 
 <!--truncate-->
 
-### Introduction to State Machines
+## Introduction to State Machines
 
 A state machine is a behavior model that operates through a defined set of states, which is why it is often referred to as a finite-state machine (FSM). It operates based on its current state and specific inputs, which trigger state transitions and generate corresponding outputs.
 
@@ -97,14 +97,14 @@ fn finalize_process() {
 }
 ```
 
-### Imperative Systems vs Declarative Systems
+## Imperative Systems vs Declarative Systems
 
 The above design primarily falls under the category of imperative systems, where users explicitly define the state transitions. In these systems, the user is not only aware of the desired state but also dictates the precise steps (or transitions) needed to reach that state. The control of the system lies heavily in the hands of the user, who manually defines each stage of the transition process.
 
 Conversely, declarative systems shift the burden of managing transitions from the user to the system itself. While users are still aware of the desired state, they do not need to specify how to reach that state. The system observes the current state, compares it to the desired state, and autonomously constructs the necessary transitions to reconcile any differences. In this model, the system takes on the responsibility of state transitions, simplifying the user’s role to one of specifying outcomes rather than processes.
 
 
-### Observed State
+## Observed State
 
 One key difference between the two paradigms is how they handle observed state. Nowhere in the Kubernetes documentation is there an explicit mention of controllers being state machines.
 
@@ -115,7 +115,7 @@ Controllers observe the current state of the system and use this observation to 
  
 
 
-### Conditions: Not State Machines
+## Conditions: Not State Machines
 
 In Kubernetes, conditions are the backbone of how states communicate with each other. They are orthogonal in nature, meaning they exist independently of each other but work together to inform the system about its current state.
 
@@ -129,7 +129,7 @@ Conditions are not designed to define state transitions like state machines. Ins
 
 ![image](../../static/img/observedfsm.png)
 
-### Events
+## Events
 
 Events represent discrete, point-in-time occurrences, while conditions represent the current state of an ongoing process.
 
@@ -138,7 +138,7 @@ Pod creation is an event, marking a specific moment when a Pod is created.
 Deployment progressing is a condition, reflecting the ongoing state of the deployment process.
 
 
-### Role of Events
+## Role of Events
 
 Events are transient and provide a log of what has happened at a specific moment. They are highly valuable for tracking real-time occurrences in a system, particularly for debugging purposes or monitoring system behaviour over time. However, events alone are not sufficient for tracking long-running processes or understanding the current state of an object.
 
@@ -232,7 +232,7 @@ fn old_machine_exists() -> bool {
 }
 ```
 
-### Summary
+## Summary
 
 The article dives deep into how these concepts apply to building infrastructure products, comparing the rigid nature of state machines to the adaptability of an observed state system. Drawing from real-world experiences in control plane architecture and Kubernetes, it highlights the pros and cons of both models in managing the evolving state of complex systems.
 
