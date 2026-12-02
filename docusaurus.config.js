@@ -9,7 +9,7 @@ const config = {
     title: "BaaZ",
     titleDelimiter: "|",
     tagline: "GPU Infrastructure Consulting",
-    favicon: "img/logo-vector.png",
+    favicon: "img/favicon.png",
 
     // Set the production url of your site here
     url: "https://baaz.dev",
