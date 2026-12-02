@@ -6,7 +6,7 @@
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
     "prebuild": "node scripts/client-check.mjs && node scripts/blog-tags-check.mjs",
-    "build": "docusaurus build",
+    "build": "WEBPACK_URL_LOADER_LIMIT=0 docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
