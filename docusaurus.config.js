@@ -50,6 +50,15 @@ const config = {
                 crossorigin: "anonymous",
             },
         },
+        // The fonts' @font-face rules live here, where webpack does not rewrite
+        // their URLs, so each font loads once, from /fonts/, as preloaded.
+        {
+            tagName: "style",
+            attributes: {},
+            innerHTML:
+                '@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}' +
+                '@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}',
+        },
         // Organization structured data lives on the home page only
         // (src/pages/index.js), so the home page carries exactly one block.
         // WebSite structured data
