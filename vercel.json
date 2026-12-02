@@ -30,6 +30,8 @@
         { "source": "/energy/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/blog/archive", "destination": "/blog", "statusCode": 301 },
         { "source": "/blog/archive/", "destination": "/blog", "statusCode": 301 },
+        { "source": "/blog/centralised-control-planes-for-saas-infra-part-2", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
+        { "source": "/blog/centralised-control-planes-for-saas-infra-part-2/", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
         {
             "source": "/:path*",
             "has": [{ "type": "host", "value": "www.baaz.dev" }],

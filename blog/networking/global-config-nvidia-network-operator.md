@@ -155,7 +155,7 @@ If you're running NVIDIA Network Operator on GPU clusters - whether for RDMA, GP
 
 **Secret management.** Teams using NGC or private registry authentication only need to reference their imagePullSecret once. No more debugging why one component can't pull its image while others work fine - it was always a missing secret reference on one of the eight component blocks.
 
-At [BaaZ](https://baaz.dev/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
+At [BaaZ](/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
 
 ## Frequently Asked Questions
 
