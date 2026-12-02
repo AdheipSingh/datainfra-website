@@ -1,15 +1,12 @@
 ---
 slug: centralised-control-planes-for-saas-part-2
 title: "Centralised Control Planes for SaaS - Part 2: Stateless Async Event Handling"
+description: "How to design asynchronous event handling for a SaaS control plane, comparing a stateful control plane with a stateless one built on Kubernetes controllers."
 url: centralised-control-planes-for-saas-part-2
 authors: [Adheip Singh]
 date: 2023-08-15T13:51:55
 tags: [SAAS, control-planes, energy-sites]
 ---
-
-:::info Looking for GPU Infrastructure?
-BaaZ now specializes in GPU infrastructure consulting for AI. [See our GPU infrastructure services →](/networking)
-:::
 
 
 *In our previous post, "[Centralised Control Planes for SaaS - Part 1](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-1)," we delved into the world of SaaS business models and the challenges that arise when constructing a centralised control plane. In this instalment, we will take a closer look at the crucial first step in building a control plane: the design of an asynchronous event handling system. This system plays a pivotal role in creating infrastructure, managing tenants, and deploying applications within a SaaS environment. Moreover, we will explore two distinct schools of thoughts : application developer versus infrastructure developer.*

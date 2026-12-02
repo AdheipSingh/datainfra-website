@@ -1,15 +1,12 @@
 ---
 slug: centralised-control-planes-for-saas-part-3
 title: "Centralised Control Planes for SaaS - Part 3: Logical and Physical Models"
+description: "The logical and physical models in a SaaS control plane, and how organizations, workspaces, plans and applications map to data planes."
 url: centralised-control-planes-for-saas-part-3
 authors: [Adheip Singh]
 date: 2023-09-03T18:09:35
 tags: [SAAS, control-planes, energy-sites]
 ---
-
-:::info Looking for GPU Infrastructure?
-BaaZ now specializes in GPU infrastructure consulting for AI. [See our GPU infrastructure services →](/networking)
-:::
 
 *In our previous post, "[Centralised Control Planes for SaaS - Part 2](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-2)," we discussed about the approaches to build a stateless control plane and how to handle async communication b/w the data planes and cloud provider. In this instalment we take dive into the physical and logical models in a SaaS control planes.*
 
