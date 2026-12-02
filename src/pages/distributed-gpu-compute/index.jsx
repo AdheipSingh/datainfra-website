@@ -75,7 +75,7 @@ export default function DistributedGpuCompute() {
                             <div className={`${l.heroCopy} ${styles.heroCopy}`}>
                                 <span className={l.eyebrow}>Distributed GPU compute at energy sites</span>
                                 <h1 className={l.h1}>
-                                    <span>Turn your energy sites</span>
+                                    <span>Turn your energy sites</span>{" "}
                                     <span className={l.accentLine}>into GPU compute you can sell</span>
                                 </h1>
                                 <p className={`${l.lead} ${styles.lead}`}>
