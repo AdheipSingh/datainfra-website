@@ -15,7 +15,7 @@ const organizationSchema = {
     "@type": "Organization",
     "name": "BaaZ",
     "url": "https://baaz.dev",
-    "logo": "https://baaz.dev/img/logo-vector.png",
+    "logo": "https://baaz.dev/img/logo-square.png",
     "description": DESCRIPTION,
     "founder": {
         "@type": "Person",
