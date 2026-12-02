@@ -255,6 +255,9 @@ function BlogPost({ post, featured = false }) {
         month: "short",
         day: "numeric",
         year: "numeric",
+        // Post dates are fixed UTC times. Format them in UTC, as the post page
+        // does, so a reader west of UTC does not see the day before.
+        timeZone: "UTC",
     })
 
     // Check if this is a GPU-related post

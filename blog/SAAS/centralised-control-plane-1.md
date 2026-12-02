@@ -52,7 +52,7 @@ This diagram shows a single kubernetes cluster where each customer has its own l
 -----------------------------------------------------------------------------------------------
 
 
-![Shared SaaS: one control plane and one Kubernetes cluster that holds every customer's applications](../../static/img/shared-saas.png)
+![Shared SaaS: one control plane and one Kubernetes cluster that holds every customer’s applications](../../static/img/shared-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ The service provisioning layer creates the infra and deploys agents, which pull 
 
 -----------------------------------------------------------------------------------------------
 
-![Private SaaS: each customer's own network runs the Kubernetes cluster, with an agent that connects back to the control plane](../../static/img/byoc-saas.png)
+![Private SaaS: each customer’s own network runs the Kubernetes cluster, with an agent that connects back to the control plane](../../static/img/byoc-saas.png)
 
 -----------------------------------------------------------------------------------------------
 

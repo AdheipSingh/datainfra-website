@@ -52,10 +52,13 @@ export default function ArticleEndBlock({ tags = [], currentUrl = "" }) {
                 <aside className={styles.cta} role="complementary">
                     <p className={styles.text}>{ARCHIVE.text}</p>
                     <p className={styles.doorLine}>
-                        {ARCHIVE.links.map((l) => (
-                            <Link key={l.to} to={l.to} className={`${styles.doorLink} ${styles.doorLinkPair}`}>
-                                {l.label} →
-                            </Link>
+                        {ARCHIVE.links.map((l, i) => (
+                            <React.Fragment key={l.to}>
+                                {i > 0 && " "}
+                                <Link to={l.to} className={`${styles.doorLink} ${styles.doorLinkPair}`}>
+                                    {l.label} →
+                                </Link>
+                            </React.Fragment>
                         ))}
                     </p>
                 </aside>
