@@ -1,7 +1,7 @@
 ---
 slug: gpu-to-gpu-communication-across-nodes
 title: "GPU-to-GPU Communication Across Nodes: What Actually Works"
-description: A practical guide to NVLink, NVSwitch, InfiniBand, RoCE, and GPUDirect for multi-node GPU clusters. Cut through the jargon and understand what hardware and software you actually need for distributed training.
+description: "A practical guide to NVLink, NVSwitch, InfiniBand, RoCE and GPUDirect: the hardware and software a multi-node GPU cluster needs for distributed training."
 url: gpu-to-gpu-communication-across-nodes
 authors: [Adheip Singh]
 date: 2026-01-18T10:00

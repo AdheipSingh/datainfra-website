@@ -2,7 +2,7 @@
 slug: demystifying-helm-and-operator-pattern
 url: demystifying-helm-and-operator-pattern
 title: Demystifying Helm and Operator pattern.
-description: Discover insights and explanations about Helm and the Operator Pattern. Gain a clearer understanding of these tools and patterns used for efficient Kubernetes infrastructure management.
+description: "When to use Helm and when to use a Kubernetes operator, from our experience building and maintaining operators, controllers and libraries."
 authors: [Adheip Singh]
 date: 2023-05-17T10:00
 tags: [kubernetes, operator, control-planes, archive]
