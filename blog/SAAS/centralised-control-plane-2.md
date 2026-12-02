@@ -1,23 +1,22 @@
 ---
 slug: centralised-control-planes-for-saas-part-2
 title: "Centralised Control Planes for SaaS - Part 2: Stateless Async Event Handling"
+description: "How to design asynchronous event handling for a SaaS control plane, comparing a stateful control plane with a stateless one built on Kubernetes controllers."
 url: centralised-control-planes-for-saas-part-2
 authors: [Adheip Singh]
-tags: [SAAS, control-planes, energy-sites]
+date: 2023-08-15T13:51:55
+tags: [SAAS, control-planes, archive]
+image: /img/blog/centralised-control-planes-for-saas-part-2.png
 ---
 
-:::info Looking for GPU Infrastructure?
-BaaZ now specializes in GPU infrastructure consulting for AI. [See our GPU infrastructure services →](/networking)
-:::
 
-
-*In our previous post, "[Centralised Control Planes for SaaS - Part 1](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-1)," we delved into the world of SaaS business models and the challenges that arise when constructing a centralised control plane. In this instalment, we will take a closer look at the crucial first step in building a control plane: the design of an asynchronous event handling system. This system plays a pivotal role in creating infrastructure, managing tenants, and deploying applications within a SaaS environment. Moreover, we will explore two distinct schools of thoughts : application developer versus infrastructure developer.*
+*In our previous post, "[Centralised Control Planes for SaaS - Part 1](/blog/centralised-control-planes-for-saas-infra-part-1)," we delved into the world of SaaS business models and the challenges that arise when constructing a centralised control plane. In this instalment, we will take a closer look at the crucial first step in building a control plane: the design of an asynchronous event handling system. This system plays a pivotal role in creating infrastructure, managing tenants, and deploying applications within a SaaS environment. Moreover, we will explore two distinct schools of thoughts : application developer versus infrastructure developer.*
 
 
 ## Introduction
 
 
-In the realm of SaaS, the control plane serves as an orchestrator of fundamental operations. Our focus here lies specifically within the [service provisioning layer](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-1#service-provisioning-layer). This layer enables the control plane to execute CRUD operations on various entities. Let's break down these operations:
+In the realm of SaaS, the control plane serves as an orchestrator of fundamental operations. Our focus here lies specifically within the [service provisioning layer](/blog/centralised-control-planes-for-saas-infra-part-1#service-provisioning-layer). This layer enables the control plane to execute CRUD operations on various entities. Let's break down these operations:
 
 
 <!--truncate-->
@@ -38,7 +37,7 @@ The life cycle of applications is another critical aspect managed by the control
 #### Correlation Between DataPlanes , Tenants and Apps
 
 
-![image](../../static/img/dataplaneappstenants.png)
+![A data plane holding three tenants, each with its own applications](../../static/img/dataplaneappstenants.png)
 
 
 -------------------------------------------------------------------------------------------
@@ -94,7 +93,7 @@ Database used to store the **STATE** an event occured. Database is often polled 
 :::note
 This diagram displays a high level stateful control plane approach. Here infrastructure where SaaS control plane API's are deployed is merely an orchestration platform.
 :::
-![image](../../static/img/stateful-saas.png)
+![A stateful control plane: an event goes through a message queue to an infrastructure API that calls the cloud provider and records status in a database](../../static/img/stateful-saas.png)
 -------------------------------------------------------------------------------------------
 ### Challenges of Stateful Control Planes
 However, this approach comes with some challenges:
@@ -163,7 +162,7 @@ At regular intervals, a comprehensive state assessment is conducted. If the exis
 :::info
 This original diagram can be found [here](https://github.com/kubernetes/sample-controller/blob/master/docs/controller-client-go.md). This diagram shows how to build an event driven system leveraging Kubernetes API's.
 :::
-![image](../../static/img/client-go.png)
+![How client-go and a custom Kubernetes controller work together: reflector, informer, indexer and work queue](../../static/img/client-go.png)
 
 ### Next-Gen SaaS: The Kubernetes Control Plane Advantage
 

@@ -43,7 +43,11 @@ done <<'EOF'
 /solutions /distributed-gpu-compute
 /solutions/distributed-gpu-compute-energy-sites /distributed-gpu-compute
 /energy /distributed-gpu-compute
+/blog/archive /blog
+/blog/centralised-control-planes-for-saas-infra-part-2 /blog/centralised-control-planes-for-saas-part-2
 EOF
+echo "## tag pages stay out of the index"
+curl -s "$BASE/blog/tags/networking" | grep -q 'noindex' && echo "ok   $BASE/blog/tags/networking is noindex" || { echo "FAIL $BASE/blog/tags/networking has no noindex"; fail=1; }
 if [[ "$BASE" == "https://baaz.dev" ]]; then
   chk "http://baaz.dev/" "301|308" "https://baaz.dev/"
   chk "https://www.baaz.dev/" "301|308" "https://baaz.dev/"

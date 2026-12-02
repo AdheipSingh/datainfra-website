@@ -17,13 +17,11 @@ const CATEGORIES = [
     { id: "saas", label: "SaaS & Control Planes", tags: ["control-planes", "saas"] },
 ]
 
-function BlogListPageMetadata() {
+// Title and description come from the blog options in docusaurus.config.js.
+function BlogListPageMetadata({ metadata }) {
     return (
         <>
-            <PageMetadata
-                title="BaaZ Blog | GPU Infrastructure Insights"
-                description="Technical insights on GPU infrastructure, distributed training, Kubernetes operators, and cloud-native technologies."
-            />
+            <PageMetadata title={metadata.blogTitle} description={metadata.blogDescription} />
             <SearchMetadata tag="blog_posts_list" />
         </>
     )
@@ -106,14 +104,7 @@ function BlogListPageContent({ metadata, items }) {
         return counts
     }, [items])
 
-    // Helper to check if post is GPU-related
-    const isGpuPost = (item) => {
-        const gpuTags = ["gpu", "distributed-training", "nvlink", "pcie", "power-management"]
-        const postTags = item.content.metadata.tags.map((t) => t.label.toLowerCase())
-        return gpuTags.some((tag) => postTags.includes(tag))
-    }
-
-    // Filter and sort posts based on search and category
+    // Filter posts by category and search; Docusaurus hands them over newest first
     const filteredItems = useMemo(() => {
         let filtered = items
 
@@ -139,17 +130,6 @@ function BlogListPageContent({ metadata, items }) {
                     description.toLowerCase().includes(query) ||
                     tagLabels.includes(query)
                 )
-            })
-        }
-
-        // Sort GPU posts first when viewing "All Posts" and no search
-        if (activeCategory === "all" && !searchQuery.trim()) {
-            filtered = [...filtered].sort((a, b) => {
-                const aIsGpu = isGpuPost(a)
-                const bIsGpu = isGpuPost(b)
-                if (aIsGpu && !bIsGpu) return -1
-                if (!aIsGpu && bIsGpu) return 1
-                return 0 // Keep original order within same category
             })
         }
 
@@ -253,7 +233,7 @@ export default function BlogListPage(props) {
         <HtmlClassNameProvider
             className={clsx(ThemeClassNames.wrapper.blogPages, ThemeClassNames.page.blogListPage)}
         >
-            <BlogListPageMetadata />
+            <BlogListPageMetadata metadata={props.metadata} />
             <BlogListPageContent {...props} />
         </HtmlClassNameProvider>
     )
@@ -275,6 +255,9 @@ function BlogPost({ post, featured = false }) {
         month: "short",
         day: "numeric",
         year: "numeric",
+        // Post dates are fixed UTC times. Format them in UTC, as the post page
+        // does, so a reader west of UTC does not see the day before.
+        timeZone: "UTC",
     })
 
     // Check if this is a GPU-related post
@@ -295,6 +278,10 @@ function BlogPost({ post, featured = false }) {
                         src={blogImage}
                         alt={title}
                         className={styles.blogImage}
+                        width="1200"
+                        height="630"
+                        decoding="async"
+                        loading={featured ? undefined : "lazy"}
                     />
                 </div>
             </Link>

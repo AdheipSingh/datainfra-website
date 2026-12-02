@@ -113,7 +113,7 @@ export default function Networking() {
                             <div className={l.heroCopy}>
                                 <span className={l.eyebrow}>GPU cluster networking on Kubernetes</span>
                                 <h1 className={l.h1}>
-                                    <span>One GPU cluster,</span>
+                                    <span>One GPU cluster,</span>{" "}
                                     <span className={l.accentLine}>three kinds of traffic</span>
                                 </h1>
                                 <p className={l.lead}>

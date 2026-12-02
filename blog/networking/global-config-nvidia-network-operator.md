@@ -5,7 +5,7 @@ slug: global-config-nvidia-network-operator
 authors: [Adheip Singh]
 date: 2026-04-06T10:00
 tags: [gpu, kubernetes, networking, rdma, open-source]
-image: /img/blog/global-config-nvidia-network-operator.svg
+image: /img/blog/global-config-nvidia-network-operator.png
 ---
 
 If you've ever written a `NicClusterPolicy` manifest for the NVIDIA Network Operator, you know the pain: the same `repository`, `version`, and `imagePullSecrets` copied and pasted across every single sub-component. OFED driver, RDMA shared device plugin, SR-IOV device plugin, Multus, CNI plugins, IPAM plugin, NV-IPAM - each one needs its own `repository: nvcr.io/nvidia/mellanox` and `version: network-operator-v25.7.0`. Change the version during an upgrade, and you're editing 8+ places in the same YAML. Miss one, and you get a partially upgraded cluster with mismatched component versions.
@@ -155,7 +155,7 @@ If you're running NVIDIA Network Operator on GPU clusters - whether for RDMA, GP
 
 **Secret management.** Teams using NGC or private registry authentication only need to reference their imagePullSecret once. No more debugging why one component can't pull its image while others work fine - it was always a missing secret reference on one of the eight component blocks.
 
-At [BaaZ](https://baaz.dev/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
+At [BaaZ](/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
 
 ## Frequently Asked Questions
 

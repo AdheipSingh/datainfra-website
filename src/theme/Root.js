@@ -27,6 +27,9 @@ function BreadcrumbSchema() {
     const path = location.pathname;
 
     if (path === '/') return null;
+    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem); tag
+    // pages and the 404 page need none. /blog itself keeps its trail.
+    if (/^\/blog\/.+/.test(path) || path.startsWith('/404')) return null;
 
     const segments = path.split('/').filter(Boolean);
     const items = [

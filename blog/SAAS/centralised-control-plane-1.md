@@ -1,18 +1,19 @@
 ---
 slug: centralised-control-planes-for-saas-infra-part-1
 title: "Centralised Control Planes for SaaS - Part 1: SaaS Business Models"
+description: "What a control plane for SaaS infrastructure is, the three layers of a SaaS architecture, and the shared, dedicated and private business models it must support."
 url: centralised-control-planes-for-saas-infra-part-1
 authors: [Adheip Singh]
-tags: [SAAS, control-planes, energy-sites]
+date: 2023-07-03T15:05:45
+tags: [SAAS, control-planes, archive]
+image: /img/blog/centralised-control-planes-for-saas-infra-part-1.png
 ---
-
-:::info Looking for GPU Infrastructure?
-BaaZ now specializes in GPU infrastructure consulting for AI. [See our GPU infrastructure services →](/networking)
-:::
 
 *For a couple of years, my journey has revolved around constructing control planes for data infrastructure startups. As an engineer I have been fortunate to gain invaluable insights into the challenges and intricacies of developing successful SaaS products. Drawing from my firsthand experiences, this series of blog post's delves into the lessons learned and shares my goals at BaaZ, where I am building a centralised control plane for SaaS infrastructure. Join me as we explore the critical aspects and key considerations of constructing effective control planes in the dynamic and competitive SaaS industry.*
 
-# Introduction
+<!--truncate-->
+
+## Introduction
 
 Before we delve into the content, let's address the ambiguity surrounding the term **"Control Plane for SaaS Infrastructure."** In the context of SaaS infrastructure, the control plane refers to the centralised system that governs and orchestrates the deployment, configuration, and operation of applications and services on data planes.
 Data Planes can exist within the SaaS providers network or at the customer premise.
@@ -23,9 +24,7 @@ By SaaS Infra, I specifically mean the service provisioning layer in a SaaS prod
 
 Let's discuss a high level approach of SaaS architecture layers.
 
-![image](../../static/img/saas-layers.png)
-
-<!--truncate-->
+![The three layers of a SaaS architecture: application, data integration and service provisioning](../../static/img/saas-layers.png)
 
 ### Application Layer:
 The application layer encompasses the UI/UX design, onboarding workflows, and user management aspects. This layer focuses on delivering a seamless user experience, tailored to the unique requirements of each application. Workflows can define mapping of a single organisation to a workspace or multiple workspaces.
@@ -53,7 +52,7 @@ This diagram shows a single kubernetes cluster where each customer has its own l
 -----------------------------------------------------------------------------------------------
 
 
-![image](../../static/img/shared-saas.png)
+![Shared SaaS: one control plane and one Kubernetes cluster that holds every customer’s applications](../../static/img/shared-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
@@ -72,7 +71,7 @@ This diagram shows multiple kubernetes clusters where each customer has its own 
 -----------------------------------------------------------------------------------------------
 
 
-![image](../../static/img/dedicated-saas.png)
+![Dedicated SaaS: one control plane and a separate Kubernetes cluster for each customer](../../static/img/dedicated-saas.png)
 
 -----------------------------------------------------------------------------------------------
 
@@ -92,7 +91,7 @@ The service provisioning layer creates the infra and deploys agents, which pull 
 
 -----------------------------------------------------------------------------------------------
 
-![image](../../static/img/byoc-saas.png)
+![Private SaaS: each customer’s own network runs the Kubernetes cluster, with an agent that connects back to the control plane](../../static/img/byoc-saas.png)
 
 -----------------------------------------------------------------------------------------------
 

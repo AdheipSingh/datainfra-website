@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+# Checks the built site. Usage: npm run build && scripts/build-check.sh
+# Prints one FAIL line per problem and exits 1 if there is any.
+set -u
+B="${1:-build}"; fail=0
+bad() { echo "FAIL $*"; fail=1; }
+robots() { grep -o '<meta[^>]*name="robots"[^>]*>' "$1"; }
+# Pages that belong in the index: everything except the 404 page and tag pages.
+PAGES=$(ls "$B"/*.html "$B"/blog/*.html "$B"/case-studies/*.html | grep -v -e '/404\.html$' -e '/blog/tags\.html$')
+
+# Tag pages and the tag index: one robots tag, and it says noindex, follow.
+for f in "$B"/blog/tags.html "$B"/blog/tags/*.html; do
+  { [ "$(robots "$f" | wc -l)" -eq 1 ] && robots "$f" | grep -q 'content="noindex, follow"'; } || bad "robots tag on $f"
+  grep -q '"@type":"BlogPosting"' "$f" && bad "BlogPosting markup on list page $f"
+done
+grep -q '"@type":"BlogPosting"' "$B/blog.html" && bad "BlogPosting markup on $B/blog.html"
+# The 404 page is noindex. The archive page is not built.
+robots "$B/404.html" | grep -q 'content="noindex"' || bad "404 page is indexable"
+[ ! -e "$B/blog/archive.html" ] || bad "/blog/archive is still built"
+
+for f in $PAGES; do
+  # One robots tag saying index, follow. One h1. A PNG social image. No inlined image.
+  { [ "$(robots "$f" | wc -l)" -eq 1 ] && robots "$f" | grep -q 'content="index, follow"'; } || bad "robots tag on $f"
+  [ "$(grep -o '<h1' "$f" | wc -l)" -eq 1 ] || bad "$f does not have exactly one h1"
+  grep -q 'property="og:image" content="[^"]*\.png"' "$f" || bad "og:image is not a PNG on $f"
+  grep -q 'src="data:image' "$f" && bad "inlined image in $f"
+  # The old banner and the link to a page that never existed are gone.
+  grep -qF 'BaaZ now specializes' "$f" && bad "old banner text in $f"
+  grep -qF 'saas-infra-part-2' "$f" && bad "dead link in $f"
+  grep -qF '{/<em>' "$f" && bad "an MDX comment shows as text in $f"
+done
+# No two indexable pages share a description.
+dup=$(grep -oh '<meta[^>]*name="description"[^>]*>' $PAGES | sort | uniq -d)
+[ -z "$dup" ] || bad "shared description: $dup"
+# No site-wide keywords tag.
+grep -q 'name="keywords"' "$B/index.html" && bad "keywords tag on the home page"
+# The stylesheet does not point at hashed copies of the fonts.
+grep -q 'woff2' "$B"/assets/css/*.css && bad "font url inside the built css"
+# Headline words are separated.
+grep -q 'data centers</span> <span' "$B/index.html" || bad "home headline runs together"
+grep -q 'energy sites</span> <span' "$B/distributed-gpu-compute.html" || bad "energy headline runs together"
+grep -q 'cluster,</span> <span' "$B/networking.html" || bad "networking headline runs together"
+
+[ "$fail" -eq 0 ] && echo "build-check: ok"
+exit "$fail"

@@ -15,7 +15,7 @@ const organizationSchema = {
     "@type": "Organization",
     "name": "BaaZ",
     "url": "https://baaz.dev",
-    "logo": "https://baaz.dev/img/logo-vector.png",
+    "logo": "https://baaz.dev/img/logo-square.png",
     "description": DESCRIPTION,
     "founder": {
         "@type": "Person",
@@ -65,7 +65,7 @@ export default function Home() {
                         <div className={`container ${styles.heroInner}`}>
                             <span className={styles.eyebrow}>GPU infrastructure engineering</span>
                             <h1 className={styles.title}>
-                                <span>BaaZ designs GPU data centers</span>
+                                <span>BaaZ designs GPU data centers</span>{" "}
                                 <span className={styles.accentLine}>and builds the software that runs them.</span>
                             </h1>
                             <p className={styles.lead}>Which hardware, where it sits, how it is powered, cooled and connected, and everything from the operating system up.</p>

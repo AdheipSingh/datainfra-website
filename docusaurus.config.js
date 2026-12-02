@@ -4,12 +4,14 @@
 const lightCodeTheme = require("prism-react-renderer/themes/github")
 const darkCodeTheme = require("prism-react-renderer/themes/dracula")
 
+// One description for the blog: the /blog page and the RSS and Atom feeds.
+const BLOG_DESCRIPTION = "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads."
+
 /** @type {import('@docusaurus/types').Config} */
 const config = {
     title: "BaaZ",
     titleDelimiter: "|",
-    tagline: "GPU Infrastructure Consulting",
-    favicon: "img/logo-vector.png",
+    favicon: "img/favicon.png",
 
     // Set the production url of your site here
     url: "https://baaz.dev",
@@ -50,6 +52,15 @@ const config = {
                 crossorigin: "anonymous",
             },
         },
+        // The fonts' @font-face rules live here, where webpack does not rewrite
+        // their URLs, so each font loads once, from /fonts/, as preloaded.
+        {
+            tagName: "style",
+            attributes: {},
+            innerHTML:
+                '@font-face{font-family:"Geist";src:url("/fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}' +
+                '@font-face{font-family:"Geist Mono";src:url("/fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}',
+        },
         // Organization structured data lives on the home page only
         // (src/pages/index.js), so the home page carries exactly one block.
         // WebSite structured data
@@ -74,14 +85,16 @@ const config = {
                 docs: false,
                 blog: {
                     showReadingTime: true,
+                    // No /blog/archive page: it repeats the post list. 301 to /blog in vercel.json.
+                    archiveBasePath: null,
                     blogSidebarCount: 0,
                     postsPerPage: 21,
                     blogTitle: "GPU Infrastructure Blog",
-                    blogDescription: "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads.",
+                    blogDescription: BLOG_DESCRIPTION,
                     feedOptions: {
                         type: "all",
                         title: "BaaZ GPU Infrastructure Blog",
-                        description: "Technical insights on GPU infrastructure, AI factories, and distributed training optimization.",
+                        description: BLOG_DESCRIPTION,
                         copyright: `Copyright ${new Date().getFullYear()} BaaZ`,
                     },
                 },
@@ -117,136 +130,10 @@ const config = {
             },
             // Social card for link previews (OpenGraph/Twitter). 1200x630.
             image: "img/og-default.png",
-            // navbar: {
-            //     title: "BaaZ",
-            //     hideOnScroll: true,
-            //     logo: {
-            //         alt: "BaaZ Logo",
-            //         src: "img/logo-white.png",
-            //     },
-            //     items: [
-            //         // {
-            //         //     type: "dropdown",
-            //         //     // sidebarId: "tutorialSidebar",
-            //         //     position: "left",
-            //         //     label: "​",
-            //         //     className: "service-dropdown",
-            //         //     items: [
-            //         //         {
-            //         //             label: "Druid Kubernetes Operator",
-            //         //             to: "docs/druid-on-kubernetes",
-            //         //             className: "druid",
-            //         //         },
-            //         //         {
-            //         //             label: "Pinot Kubernetes Operator",
-            //         //             to: "docs/pinot-on-kubernetes",
-            //         //             className: "pinot",
-            //         //         },
-            //         //         {
-            //         //             label: "Distributed systems operator interface",
-            //         //             to: "docs/distributed-systems-operator-interface",
-            //         //             className: "dsoi",
-            //         //         },
-            //         //         {
-            //         //             label: "Operator runtime",
-            //         //             to: "docs/operator-runtime",
-            //         //             className: "operator",
-            //         //         },
-            //         //     ],
-            //         // },
-            //         {
-            //             to: "/#features",
-            //             label: "Features",
-            //             position: "right",
-            //         },
-            //         { to: "/blog", label: "Blogs", position: "right" },
-            //         {
-            //             to: "/",
-            //             label: "Home",
-            //             position: "right",
-            //             className: "navbar-home-link",
-            //         },
-            //     ],
-            // },
-            // footer: {
-            //     style: "dark",
-            //     links: [
-            //         {
-            //             title: "Docs",
-            //             items: [
-            //                 {
-            //                     label: "Tutorial",
-            //                     to: "/documentation",
-            //                 },
-            //             ],
-            //         },
-            //         {
-            //             title: "Community",
-            //             items: [
-            //                 {
-            //                     label: "Stack Overflow",
-            //                     href: "https://stackoverflow.com/questions/tagged/datainfra",
-            //                 },
-            //                 {
-            //                     label: "Discord",
-            //                     href: "https://discordapp.com/invite/docusaurus",
-            //                 },
-            //                 {
-            //                     label: "Twitter",
-            //                     href: "https://twitter.com/docusaurus",
-            //                 },
-            //             ],
-            //         },
-            //         {
-            //             title: "More",
-            //             items: [
-            //                 {
-            //                     label: "Blogs",
-            //                     to: "/blog",
-            //                 },
-            //                 {
-            //                     label: "GitHub",
-            //                     href: "https://github.com/facebook/docusaurus",
-            //                 },
-            //             ],
-            //         },
-            //     ],
-            //     copyright: `Copyright © ${new Date().getFullYear()} My Project, Inc. Built with Docusaurus.`,
-            // },
             prism: {
                 theme: lightCodeTheme,
                 darkTheme: darkCodeTheme,
             },
-            // algolia: {
-            //     // The application ID provided by Algolia
-            //     appId: "YOUR_APP_ID",
-
-            //     // Public API key: it is safe to commit it
-            //     apiKey: "YOUR_SEARCH_API_KEY",
-
-            //     indexName: "YOUR_INDEX_NAME",
-
-            //     // Optional: see doc section below
-            //     contextualSearch: true,
-
-            //     // Optional: Specify domains where the navigation should occur through window.location instead on history.push. Useful when our Algolia config crawls multiple documentation sites and we want to navigate with window.location.href to them.
-            //     externalUrlRegex: "external\\.com|domain\\.com",
-
-            //     // Optional: Replace parts of the item URLs from Algolia. Useful when using the same search index for multiple deployments using a different baseUrl. You can use regexp or string in the `from` param. For example: localhost:3000 vs myCompany.com/docs
-            //     replaceSearchResultPathname: {
-            //         from: "/docs/", // or as RegExp: /\/docs\//
-            //         to: "/",
-            //     },
-
-            //     // Optional: Algolia search parameters
-            //     searchParameters: {},
-
-            //     // Optional: path for search page that enabled by default (`false` to disable it)
-            //     searchPagePath: "search",
-
-            //     //... other Algolia params
-            // },
-
             metadata: [
                 {
                     name: "google-site-verification",
@@ -255,10 +142,6 @@ const config = {
                 {
                     name: "description",
                     content: "BaaZ designs GPU data centers and builds the software that runs them: networking inside GPU clusters on Kubernetes, and distributed GPU compute at energy sites.",
-                },
-                {
-                    name: "keywords",
-                    content: "GPU networking on Kubernetes, RDMA fabric, NVIDIA Network Operator, distributed GPU compute, energy sites, GPU fleet management, edge inference",
                 },
                 {
                     property: "og:type",

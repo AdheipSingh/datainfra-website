@@ -7,7 +7,7 @@ export default function Contact() {
     return (
         <Layout
             title="Contact Us"
-            description="Get in touch with BaaZ for GPU infrastructure consulting. Schedule a free call to discuss your GPU cluster, distributed training, or AI infrastructure challenges."
+            description="Contact BaaZ about a GPU cluster's network or GPU compute at your sites. One line about the deployment is enough to start."
         >
             <Navbar />
             <main className={styles.main}>

@@ -37,3 +37,8 @@
 .doorLink:hover {
     text-decoration: underline;
 }
+
+.doorLinkPair {
+    display: inline-block;
+    margin-right: 24px;
+}
