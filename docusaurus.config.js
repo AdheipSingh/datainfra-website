@@ -122,9 +122,9 @@ const config = {
     themeConfig:
         /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
         ({
-            // Light-only. No colour-mode toggle.
+            // Dark only. No color-mode toggle.
             colorMode: {
-                defaultMode: "light",
+                defaultMode: "dark",
                 disableSwitch: true,
                 respectPrefersColorScheme: false,
             },

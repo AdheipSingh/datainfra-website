@@ -8,103 +8,138 @@
    webpack rewrites font URLs in CSS to hashed copies, which made every page
    fetch the preloaded /fonts/ file and then a second copy. */
 
-/* ---- Design tokens (baaz-ui.css §1) ---- */
-[data-theme="dark"] {
-    --bg:            #0A0D12;
-    --bg-2:          #0E1219;
-    --surface:       #12171F;
-    --surface-2:     #181E28;
-    --line:          rgba(255,255,255,0.08);
-    --line-strong:   rgba(255,255,255,0.16);
-    --text:          #E8ECF1;
-    --text-2:        #A4AEBB;
-    --text-3:        #7B8694;
-    --accent:        #1959FF;
-    --accent-hover:  #3D73FF;
-    --accent-text:   #7AA2FF;
-    --accent-soft:   rgba(25,89,255,0.14);
-    --accent-ring:   rgba(25,89,255,0.45);
-    --ok:            #34D399;
-    --warn:          #FBBF24;
-    --terminal-bg:   #0B0E13;
-    --terminal-line: rgba(255,255,255,0.10);
+/* ---- Design tokens ----
+   The whole site is dark, so there is no light variant. Every new style
+   uses these --bz-* names. */
+:root {
+  /* surfaces */
+  --bz-bg: #0A0E15;          /* page */
+  --bz-panel: #0E131C;       /* cards, table header */
+  --bz-panel-deep: #0B1019;  /* framed illustrations, alternating sections */
+  --bz-panel-hover: #111826; /* card hover */
+  --bz-footer: #070A10;
+  /* text */
+  --bz-ink: #E9EDF3;         /* headings, primary text   16.4:1 on bg */
+  --bz-ink-2: #C9D1DC;       /* emphasized body          12.5:1 */
+  --bz-quiet: #A3ACB9;       /* body, nav links           8.4:1 */
+  --bz-faint: #7C8695;       /* labels, captions          5.2:1 */
+  /* lines */
+  --bz-line: rgba(255,255,255,0.08);
+  --bz-line-2: rgba(255,255,255,0.10);
+  --bz-line-3: rgba(255,255,255,0.12);
+  --bz-line-strong: rgba(255,255,255,0.18);
+  /* accent */
+  --bz-accent: #5B8CFF;                    /* 6.1:1 on bg */
+  --bz-accent-soft: #9DB6FF;               /* accent text on dark, 9.7:1 */
+  --bz-accent-line: rgba(91,140,255,0.35);
+  --bz-accent-wash: rgba(91,140,255,0.06);
+  --bz-accent-wash-2: rgba(91,140,255,0.08);
+  /* status pills (open-source table) */
+  --bz-ok: #3DDC97;  --bz-ok-wash: rgba(61,220,151,0.12);
+  --bz-warn: #F5A524; --bz-warn-wash: rgba(245,165,36,0.12);
+  /* type */
+  --bz-sans: Geist, Inter, system-ui, sans-serif;
+  --bz-mono: "Geist Mono", ui-monospace, monospace;
+  /* layout */
+  --bz-container: 1200px;
+  --bz-gutter: 32px;
+  --bz-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+body { background: var(--bz-bg); color: var(--bz-ink); font-family: var(--bz-sans); -webkit-font-smoothing: antialiased; }
+
+/* ---- Older token names, pointed at the new palette ----
+   Pages that are not rebuilt yet still read these. New code uses --bz-*. */
+:root {
+    --bg:            var(--bz-bg);
+    --bg-2:          var(--bz-panel-deep);
+    --surface:       var(--bz-panel);
+    --surface-2:     var(--bz-panel-hover);
+    --line:          var(--bz-line);
+    --line-strong:   var(--bz-line-strong);
+    --text:          var(--bz-ink);
+    --text-2:        var(--bz-quiet);
+    --text-3:        var(--bz-faint);
+    --accent:        var(--bz-accent);
+    --accent-hover:  #7AA2FF;
+    --accent-text:   var(--bz-accent-soft);
+    --accent-soft:   var(--bz-accent-wash-2);
+    --accent-ring:   var(--bz-accent-line);
+    --ok:            var(--bz-ok);
+    --warn:          var(--bz-warn);
+    --terminal-bg:   var(--bz-panel-deep);
+    --terminal-line: var(--bz-line-2);
     --shadow-card:   0 1px 0 rgba(255,255,255,0.03) inset;
     --shadow-panel:  0 24px 60px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05) inset;
-    --nav-bg:        rgba(10,13,18,0.78);
+    --nav-bg:        rgba(10,14,21,0.85);
     --watermark:     rgba(255,255,255,0.055);
     --color-scheme:  dark;
 }
-:root, [data-theme="light"] {
-    --bg:            #FFFFFF;
-    --bg-2:          #F5F7FA;
-    --surface:       #FFFFFF;
-    --surface-2:     #F0F3F7;
-    --line:          rgba(14,20,32,0.10);
-    --line-strong:   rgba(14,20,32,0.20);
-    --text:          #0E1420;
-    --text-2:        #4B5563;
-    --text-3:        #667085;
-    --accent:        #1959FF;
-    --accent-hover:  #1147D6;
-    --accent-text:   #1147D6;
-    --accent-soft:   rgba(25,89,255,0.09);
-    --accent-ring:   rgba(25,89,255,0.35);
-    --ok:            #047857;
-    --warn:          #B45309;
-    --terminal-bg:   #0E1420;
-    --terminal-line: rgba(255,255,255,0.10);
-    --shadow-card:   0 1px 2px rgba(14,20,32,0.04);
-    --shadow-panel:  0 24px 60px rgba(14,20,32,0.14);
-    --nav-bg:        rgba(255,255,255,0.82);
-    --watermark:     rgba(14,20,32,0.045);
-    --color-scheme:  light;
-}
 
 :root, .site {
-    --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --font-sans: var(--bz-sans);
+    --font-mono: var(--bz-mono);
     --container: 1200px;
     --gutter: 32px;
     --radius-sm: 6px;
     --radius: 10px;
     --radius-lg: 14px;
-    --nav-h: 64px;
+    --nav-h: 68px;
     --section-y: 80px;
     --ease: cubic-bezier(.2,.7,.2,1);
 }
 
-/* ---- Docusaurus variable mapping (blog/MDX inherit the look) ---- */
-:root, [data-theme="light"] {
-    --ifm-color-primary: #1147D6;
-    --ifm-background-color: var(--bg);
-    --ifm-background-surface-color: var(--surface);
-    --ifm-font-color-base: var(--text);
-    --ifm-font-family-base: var(--font-sans);
-    --ifm-font-family-monospace: var(--font-mono);
-    --ifm-heading-font-family: var(--font-sans);
-    --ifm-heading-font-weight: 600;
+/* ---- Docusaurus and Infima, dark ----
+   html[data-theme="dark"] matches Infima's own dark selector, so these win
+   over it; :root covers the page before JavaScript sets data-theme. */
+:root, html[data-theme="dark"] {
+    --ifm-background-color: var(--bz-bg);
+    --ifm-background-surface-color: var(--bz-panel);
+    --ifm-font-color-base: var(--bz-ink-2);
+    --ifm-color-content: var(--bz-ink-2);
+    --ifm-color-content-secondary: var(--bz-quiet);
+    --ifm-heading-color: var(--bz-ink);
+    --ifm-color-primary: var(--bz-accent-soft);
+    --ifm-color-primary-dark: #7497FF;
+    --ifm-color-primary-darker: #5F88FF;
+    --ifm-color-primary-darkest: #215AFF;
+    --ifm-color-primary-light: #C6D5FF;
+    --ifm-color-primary-lighter: #DBE4FF;
+    --ifm-color-primary-lightest: #FFFFFF;
+    --ifm-link-color: var(--bz-accent-soft);
+    --ifm-link-hover-color: var(--bz-accent-soft);
+    --ifm-code-background: #121926;
     --ifm-code-font-size: 88%;
-    --ifm-link-color: var(--accent-text);
-    --ifm-link-hover-color: var(--accent-hover);
-    --ifm-toc-border-color: var(--line);
-    --ifm-hr-border-color: var(--line);
-    --ifm-color-emphasis-300: var(--line-strong);
-    --ifm-navbar-height: 64px;
-}
-[data-theme="dark"] {
-    --ifm-color-primary: #7AA2FF;
-    --ifm-background-color: var(--bg);
-    --ifm-background-surface-color: var(--surface);
-    --ifm-font-color-base: var(--text);
-    --docusaurus-highlighted-code-line-bg: rgba(255,255,255,.08);
+    --ifm-toc-border-color: var(--bz-line);
+    --ifm-hr-border-color: var(--bz-line);
+    --ifm-table-border-color: var(--bz-line-2);
+    --ifm-table-stripe-background: rgba(255,255,255,0.02);
+    --ifm-font-family-base: var(--bz-sans);
+    --ifm-font-family-monospace: var(--bz-mono);
+    --ifm-heading-font-family: var(--bz-sans);
+    --ifm-heading-font-weight: 600;
+    --ifm-color-emphasis-300: var(--bz-line-strong);
+    --ifm-navbar-height: 68px;
+    --docusaurus-highlighted-code-line-bg: rgba(255,255,255,0.08);
 }
 html { background: var(--bg); color-scheme: var(--color-scheme); }
 
-/* Base styles */
-body {
-    font-family: var(--ifm-font-family-base);
-    color: var(--color-text);
-    line-height: var(--ifm-line-height-base);
+/* Code blocks: the Prism dracula colors on a BaaZ panel. The theme sets
+   --prism-background-color inline, so it needs !important to be replaced. */
+html .theme-code-block {
+    --prism-background-color: var(--bz-panel-deep) !important;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 10px;
+    box-shadow: none;
+}
+
+/* Keyboard focus on every interactive element */
+:focus-visible {
+    outline: 2px solid var(--bz-accent);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
 }
 
 /* Hide default navbar - we use custom */
@@ -115,26 +150,28 @@ body {
 /* Typography */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--ifm-heading-font-family);
-    color: var(--color-primary);
-    font-weight: 700;
+    color: var(--ifm-heading-color);
+    font-weight: 600;
 }
 
 p {
     font-size: 1rem;
     margin: 0 0 var(--ifm-paragraph-margin-bottom);
-    color: var(--color-text);
 }
 
-/* Links */
+/* Links: no color of their own; each component sets one */
 a {
-    color: var(--color-accent);
+    color: inherit;
     text-decoration: none;
-    transition: color 0.2s ease;
 }
 
 a:hover {
-    color: var(--color-primary);
+    color: inherit;
     text-decoration: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    a { transition: color 0.2s ease; }
 }
 
 /* Custom Navbar */
@@ -1045,3 +1082,161 @@ a:hover {
 }
 .site .anchor-h:hover::after { opacity: 0.7; }
 .site [id] { scroll-margin-top: 84px; }
+
+/* ====================================================================
+   Shared building blocks for the redesign (bz- prefix). Pages use these
+   class names directly, without a .site wrapper.
+   - Phone sizes apply below 640px.
+   - Hover rules sit inside (hover: hover) and (pointer: fine);
+     transitions inside prefers-reduced-motion: no-preference.
+   - Every modifier wins by specificity (.bz-btn.bz-btn--ghost), never by
+     source order: the production CSS minifier reorders rules.
+   ==================================================================== */
+
+/* Layout */
+.bz-container {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--bz-container);
+    margin: 0 auto;
+    padding: 0 var(--bz-gutter);
+}
+.bz-section { padding: 96px 0; }
+.bz-section.bz-section--72 { padding: 72px 0; }
+.bz-rule { border-top: 1px solid var(--bz-line); }
+
+/* Type */
+.bz-eyebrow {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bz-faint);
+}
+.bz-eyebrow.bz-eyebrow--accent { color: var(--bz-accent); }
+.bz-label {
+    font-family: var(--bz-mono);
+    font-size: 11px;
+    line-height: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bz-faint);
+}
+.bz-h1 {
+    margin: 0;
+    font-size: 56px;
+    line-height: 1.05;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    color: var(--bz-ink);
+}
+.bz-h1.bz-h1--60 { font-size: 60px; line-height: 1.04; }
+.bz-h1.bz-h1--68 { font-size: 68px; line-height: 1.02; }
+.bz-h2 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--bz-ink);
+}
+.bz-h2.bz-h2--40 { font-size: 40px; line-height: 1.1; letter-spacing: -0.025em; }
+.bz-h3 {
+    margin: 0;
+    font-size: 20px;
+    line-height: normal;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+.bz-lead {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+/* Buttons and links. Each kind repeats its color under :hover so the
+   global a:hover rule never changes it on a touch screen. */
+.bz-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-family: var(--bz-sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+}
+.bz-btn.bz-btn--primary,
+.bz-btn.bz-btn--primary:hover {
+    background: var(--bz-accent);
+    color: var(--bz-bg);
+    text-decoration: none;
+}
+.bz-btn.bz-btn--ghost,
+.bz-btn.bz-btn--ghost:hover {
+    background: transparent;
+    border-color: var(--bz-line-strong);
+    color: var(--bz-ink);
+    font-weight: 500;
+    text-decoration: none;
+}
+.bz-btn.bz-btn--sm { height: 44px; padding: 0 16px; font-size: 14px; }
+
+.bz-link-arrow,
+.bz-link-arrow:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--bz-accent);
+    text-decoration: none;
+}
+.bz-link-quiet,
+.bz-link-quiet:hover {
+    color: var(--bz-quiet);
+    text-decoration: none;
+}
+.bz-arrow { flex: none; }
+
+.bz-btn.bz-btn--primary:focus-visible { background: #7AA2FF; }
+.bz-btn.bz-btn--ghost:focus-visible { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.03); }
+.bz-btn--primary:focus-visible .bz-arrow,
+.bz-link-arrow:focus-visible .bz-arrow { transform: translateX(3px); }
+.bz-link-quiet.bz-link-quiet:focus-visible { color: var(--bz-ink); }
+
+@media (hover: hover) and (pointer: fine) {
+    .bz-btn.bz-btn--primary:hover { background: #7AA2FF; }
+    .bz-btn.bz-btn--ghost:hover { border-color: rgba(255,255,255,0.32); background: rgba(255,255,255,0.03); }
+    .bz-btn--primary:hover .bz-arrow,
+    .bz-link-arrow:hover .bz-arrow { transform: translateX(3px); }
+    .bz-link-quiet.bz-link-quiet:hover { color: var(--bz-ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .bz-btn { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
+    .bz-arrow { transition: transform 150ms var(--bz-ease-out); }
+    .bz-link-quiet { transition: color 150ms ease; }
+}
+
+/* Phone. The minifier moves every @media block after the plain rules, so
+   these override the desktop values of the same selectors. */
+@media (max-width: 639px) {
+    .bz-container { padding: 0 20px; }
+    .bz-h1,
+    .bz-h1.bz-h1--60,
+    .bz-h1.bz-h1--68 { font-size: 38px; }
+    .bz-h2,
+    .bz-h2.bz-h2--40 { font-size: 26px; }
+    .bz-h3 { font-size: 18px; }
+    .bz-lead { font-size: 17px; }
+}
