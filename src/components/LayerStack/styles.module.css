@@ -1,0 +1,259 @@
+/* The interactive stack on /services. State classes win by specificity
+   (.layer.layerActive), never by source order: the production minifier
+   reorders plain rules. */
+
+.stackSection {
+    padding: 0 0 72px;
+}
+
+/* The framed card around the drawing and its status line */
+.frame {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 32px 32px 24px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: var(--bz-panel-deep);
+}
+
+.drawing {
+    position: relative;
+}
+
+.svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* One <g> per layer. Its transform and opacity are set inline from state. */
+.layer {
+    cursor: pointer;
+}
+
+.leader {
+    stroke: #3A4352;
+}
+.layer.layerHover .leader {
+    stroke: var(--bz-faint);
+}
+.layer.layerActive .leader {
+    stroke: var(--bz-accent);
+}
+
+.name {
+    fill: var(--bz-ink);
+}
+
+/* A hovered layer slides 14px right, which could slide it out from under a
+   resting pointer, end the hover and start a loop. While hovered, the hit
+   area also covers where the layer was: an invisible slab outline shifted
+   back by 14 (.ghost), and 14 units left of the label button (.hitHover). */
+.ghost {
+    fill: transparent;
+    pointer-events: all;
+    transform: translate(-14px, 0px);
+}
+.layer.layerHover .name {
+    fill: #FFFFFF;
+}
+.layer.layerActive .name {
+    fill: var(--bz-accent);
+}
+
+/* Transparent buttons over the label blocks. left and top are set inline. */
+.hit {
+    position: absolute;
+    width: 46%;
+    height: 12%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    cursor: pointer;
+}
+.hit.hitHover::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 100%;
+    width: calc(100% * 14 / 522.56); /* 14 of the 1136 units; the button is 46% wide */
+}
+
+/* Status line. Every state is stacked in one grid cell (.statusSizer copies
+   are hidden), so its height never changes with the selection. */
+.status {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px 24px;
+    min-height: 56px; /* 40px of content under the 16px top padding */
+    padding-top: 16px;
+    border-top: 1px solid var(--bz-line);
+}
+
+.statusLeft {
+    display: grid;
+}
+
+.statusBlock {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: center;
+    gap: 8px 16px;
+}
+.statusBlock.statusSizer {
+    visibility: hidden;
+}
+
+.hint {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.06em;
+    color: var(--bz-quiet);
+}
+
+.showAll {
+    display: inline-flex;
+    align-items: center;
+    height: 32px;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--bz-line-strong);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--bz-ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.showAll.showAll:focus-visible {
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.team {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.1em;
+    color: var(--bz-faint);
+}
+
+/* The four layer cards, which are toggle buttons too */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 28px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
+    color: var(--bz-ink);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+.card.cardHover {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: var(--bz-panel-hover);
+}
+.card.cardActive {
+    border-color: var(--bz-accent);
+    background: #5B8CFF14;
+}
+
+.cardHead {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.cardNum {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    color: var(--bz-accent);
+}
+
+.cardName {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: normal;
+}
+
+.cardItem {
+    display: block;
+    padding-top: 12px;
+    border-top: 1px solid var(--bz-line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--bz-quiet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hit:hover {
+        background: rgba(255, 255, 255, 0.03);
+    }
+    .showAll.showAll:hover {
+        border-color: rgba(255, 255, 255, 0.32);
+        background: rgba(255, 255, 255, 0.03);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .layer {
+        transition: transform 500ms var(--bz-ease-out), opacity 350ms ease;
+    }
+    .hit {
+        transition: left 500ms var(--bz-ease-out), top 500ms var(--bz-ease-out);
+    }
+    .card {
+        transition: border-color 300ms ease, background-color 300ms ease;
+    }
+    .showAll {
+        transition: border-color 150ms ease, background-color 150ms ease;
+    }
+}
+
+/* Phone: the drawing frames the slabs alone (the viewBox is switched in
+   React); the labels, leader lines and overlay buttons are hidden, and the
+   cards are the controls. The aspect ratio matches the phone viewBox from
+   the first paint, so the frame does not change height on hydration. */
+@media (max-width: 719px) {
+    .svg {
+        aspect-ratio: 480 / 626;
+    }
+    .label,
+    .hit {
+        display: none;
+    }
+}
+
+@media (max-width: 639px) {
+    .cardName {
+        font-size: 18px;
+    }
+}

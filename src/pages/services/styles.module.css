@@ -1,0 +1,125 @@
+/* /services. The stack and the four layer cards live in
+   src/components/LayerStack. */
+
+/* Opening */
+.opening {
+    padding: 96px 0 56px;
+}
+.openingInner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.title {
+    max-width: 20ch;
+}
+.lead {
+    max-width: 56ch;
+}
+
+/* Solution teaser: the whole card is one link */
+.solutionSection {
+    padding: 0 0 72px;
+}
+.solution,
+.solution:hover {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 36px 40px;
+    border: 1px solid var(--bz-accent-line);
+    border-radius: 16px;
+    background: var(--bz-accent-wash);
+    color: var(--bz-ink);
+    text-decoration: none;
+}
+.solutionText {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.solutionTitle {
+    font-size: 26px;
+    font-weight: 600;
+    line-height: normal;
+    letter-spacing: -0.015em;
+    color: var(--bz-ink);
+}
+.solutionLine {
+    font-size: 15px;
+    line-height: normal;
+    color: var(--bz-quiet);
+}
+.solutionMore {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: normal;
+    color: var(--bz-accent);
+}
+.solution:focus-visible .solutionTitle {
+    color: #FFFFFF;
+}
+.solution:focus-visible :global(.bz-arrow) {
+    transform: translateX(3px);
+}
+
+/* Closing */
+.closingSection {
+    padding: 0 0 96px;
+}
+.closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 48px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+.closingText {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.closingTitle {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+.closingLine {
+    margin: 0;
+    font-size: 16px;
+    line-height: normal;
+    color: var(--bz-quiet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .solution:hover .solutionTitle {
+        color: #FFFFFF;
+    }
+    .solution:hover :global(.bz-arrow) {
+        transform: translateX(3px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .solutionTitle {
+        transition: color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .closingTitle {
+        font-size: 26px;
+    }
+}
