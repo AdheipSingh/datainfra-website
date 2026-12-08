@@ -178,6 +178,15 @@ export default function LayerStack() {
     }
     const toggle = (n) => select(active === n ? 0 : n)
 
+    // "Show all layers" goes away once nothing is out, which would drop
+    // keyboard focus to <body>. Move it first to the card of the layer that
+    // was out: the cards stay on the page at every width.
+    const showAll = () => {
+        const card = active ? document.getElementById(`layer-${LAYERS[active - 1].id}`) : null
+        if (card) card.focus({ preventScroll: true })
+        select(0)
+    }
+
     const onEnter = (n) => (e) => {
         if (e.pointerType === "mouse") setHover(n)
     }
@@ -278,7 +287,7 @@ export default function LayerStack() {
                                 <div className={styles.statusBlock}>
                                     <span className={styles.hint} aria-live="polite">{hintFor(active)}</span>
                                     {active ? (
-                                        <button type="button" className={styles.showAll} onClick={() => select(0)}>
+                                        <button type="button" className={styles.showAll} onClick={showAll}>
                                             Show all layers
                                         </button>
                                     ) : null}

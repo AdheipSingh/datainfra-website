@@ -32,8 +32,16 @@
     cursor: pointer;
 }
 
+/* Labels and slabs are the hover targets (brief 6.5). The leader lines and
+   the spine marker dots (each layer's only circle) are not: both move with
+   a hovered layer, so a pointer resting on one at rest would lose it as it
+   slides and start a hover loop. */
 .leader {
     stroke: #3A4352;
+    pointer-events: none;
+}
+.layer > circle {
+    pointer-events: none;
 }
 .layer.layerHover .leader {
     stroke: var(--bz-faint);
@@ -55,6 +63,16 @@
     pointer-events: all;
     transform: translate(-14px, 0px);
 }
+
+@keyframes ghostHold {
+    from {
+        transform: translate(0px, 0px);
+    }
+    to {
+        transform: translate(-14px, 0px);
+    }
+}
+
 .layer.layerHover .name {
     fill: #FFFFFF;
 }
@@ -91,7 +109,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 12px 24px;
-    min-height: 56px; /* 40px of content under the 16px top padding */
+    min-height: 57px; /* 40px of content under the 16px top padding and 1px border */
     padding-top: 16px;
     border-top: 1px solid var(--bz-line);
 }
@@ -226,6 +244,12 @@
 @media (prefers-reduced-motion: no-preference) {
     .layer {
         transition: transform 500ms var(--bz-ease-out), opacity 350ms ease;
+    }
+    /* The ghost appears as the 14px slide starts. Moving it back on the
+       slide's own timing keeps it where the slab was for the whole slide,
+       not only at the end, so the thin tip of a slab holds its hover too. */
+    .ghost {
+        animation: ghostHold 500ms var(--bz-ease-out);
     }
     .hit {
         transition: left 500ms var(--bz-ease-out), top 500ms var(--bz-ease-out);
