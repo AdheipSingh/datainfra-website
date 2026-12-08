@@ -4,7 +4,7 @@ import styles from "./styles.module.css"
 
 /**
  * The home page drawing: power from the energy system feeds a GPU pod,
- * wattplane reads the supply and sets each GPU's power, and pods at many
+ * WattPlane reads the supply and sets each GPU's power, and pods at many
  * sites run as one fleet. Ported from the design as drawn; do not redraw it.
  *
  * Below 640px the drawing would be too small to read, so its frame scrolls
@@ -34,7 +34,7 @@ export default function HeroSystem({ className }) {
         <div className={clsx(styles.system, className)}>
             <div ref={frameRef} className={styles.frame} tabIndex={scrolls ? 0 : undefined}>
                 <div className={styles.inner}>
-                    <svg role="img" aria-label="Power from the energy system feeds a GPU pod; wattplane reads the supply and sets each GPU's power; pods at many sites run as one fleet that sells dedicated GPUs, models billed by use, or capacity for a cloud" viewBox="0 0 1136 440" className={styles.svg} fontFamily="Geist, Inter, system-ui, sans-serif">
+                    <svg role="img" aria-label="Power from the energy system feeds a GPU pod; WattPlane reads the supply and sets each GPU's power; pods at many sites run as one fleet that sells dedicated GPUs, models billed by use, or capacity for a cloud" viewBox="0 0 1136 440" className={styles.svg} fontFamily="Geist, Inter, system-ui, sans-serif">
                         <defs><pattern id="hero-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--bz-panel)" /><line x1="0" y1="0" x2="0" y2="6" stroke="#2A3240" strokeWidth="2" /></pattern></defs>
                         <rect x="40" y="190" width="200" height="140" rx="12" fill="var(--bz-panel)" stroke="#2E3644" />
                         <path d="M146 214 L124 248 H139 L132 276 L157 240 H142 Z" fill="var(--bz-ink)" opacity="0.9" />
@@ -44,7 +44,7 @@ export default function HeroSystem({ className }) {
                         <path d="M240 260 H420" stroke="var(--bz-accent)" strokeWidth="2" strokeDasharray="6 10" fill="none" opacity="0.9" />
                         <text x="300" y="286" textAnchor="middle" fontSize="11" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">POWER IN</text>
                         <rect x="500" y="40" width="180" height="48" rx="10" fill="var(--bz-accent)" fillOpacity="0.12" stroke="var(--bz-accent)" strokeWidth="1.5" />
-                        <text x="590" y="70" textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--bz-ink)">wattplane</text>
+                        <text x="590" y="70" textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--bz-ink)">WattPlane</text>
                         <path d="M530 88 V120 H380 V252" stroke="var(--bz-accent)" strokeWidth="1.5" strokeDasharray="4 5" fill="none" />
                         <text x="388" y="112" fontSize="11" fill="var(--bz-accent-soft)">reads the supply</text>
                         <path d="M650 88 V150" stroke="var(--bz-accent)" strokeWidth="1.5" strokeDasharray="4 5" fill="none" />
@@ -74,7 +74,7 @@ export default function HeroSystem({ className }) {
                         <text x="990" y="272" fontSize="12" fill="var(--bz-quiet)">Models billed by use</text>
                         <text x="990" y="290" fontSize="12" fill="var(--bz-quiet)">Capacity for a cloud</text>
                         <line x1="40" y1="396" x2="1096" y2="396" stroke="#1E2532" />
-                        <text x="568" y="424" textAnchor="middle" fontSize="12" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">BAAZ COVERS THE WHOLE PATH · ASSESS → DESIGN → BUILD → PROVE → OPERATE</text>
+                        <text x="568" y="424" textAnchor="middle" fontSize="12" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">ONCE THE PODS ARE IN PLACE · BRING-UP → CONNECT → POWER → PROVE → OPERATE</text>
                     </svg>
                 </div>
             </div>

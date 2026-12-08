@@ -47,7 +47,7 @@
 }
 
 .title {
-    max-width: 18ch;
+    max-width: 20ch;
 }
 
 .lead {
@@ -67,6 +67,89 @@
 
 .system {
     margin-top: 40px;
+}
+
+/* Two shapes */
+.shapesHead {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 720px;
+}
+
+/* min() keeps a single column from asking for 320px on a phone narrower
+   than that. */
+.shapes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 16px;
+}
+
+.shape {
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 36px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+
+/* The distributed card is the highlighted one. */
+.shape.shapeHighlight {
+    border-color: var(--bz-accent-line);
+    background: var(--bz-accent-wash);
+}
+
+.shapeLabel {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.08em;
+    color: var(--bz-accent);
+}
+
+.shapeTitle {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.shapeText {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+.shapePoints {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.shapePoint {
+    margin: 0;
+    padding: 12px 0;
+    border-top: 1px solid var(--bz-line-2);
+    font-size: 15px;
+    line-height: normal;
+    color: var(--bz-ink-2);
+}
+
+.shapePoint:last-child {
+    border-bottom: 1px solid var(--bz-line-2);
+}
+
+.shapeLink {
+    align-self: flex-start;
 }
 
 /* What changes */
@@ -213,7 +296,7 @@
     background: var(--bz-accent);
 }
 
-/* wattplane */
+/* WattPlane */
 .wattplane {
     display: flex;
     flex-wrap: wrap;
@@ -283,15 +366,15 @@
     color: var(--bz-quiet);
 }
 
-/* Team */
-.team {
+/* Layers */
+.layersSection {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
     gap: 48px 64px;
 }
 
-.teamText {
+.layersText {
     flex: 1 1 360px;
     min-width: 0;
     display: flex;
@@ -299,7 +382,7 @@
     gap: 16px;
 }
 
-.teamLink {
+.layersLink {
     align-self: flex-start;
     margin-top: 4px;
 }
@@ -411,6 +494,9 @@
 @media (max-width: 639px) {
     .lead {
         font-size: 17px;
+    }
+    .shapeTitle {
+        font-size: 18px;
     }
     /* The two columns stay side by side; a narrower gap gives each more room. */
     .changesHead,

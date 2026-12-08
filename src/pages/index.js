@@ -8,8 +8,8 @@ import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
 import HeroSystem from "@site/src/components/HeroSystem"
 import styles from "./index.module.css"
 
-const TITLE = "Distributed GPU Compute, Built Where the Power Is"
-const DESCRIPTION = "BaaZ helps companies with power build distributed GPU compute on their own sites: GPU pods, cooling and noise, the network, and the software to run them."
+const TITLE = "Distributed GPU Compute at Energy Sites and GPU Clusters"
+const DESCRIPTION = "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, with WattPlane managing GPU power."
 
 // The only Organization block on the home page.
 const organizationSchema = {
@@ -40,6 +40,35 @@ const organizationSchema = {
     "areaServed": "Worldwide",
 }
 
+// Two shapes: the two kinds of GPU compute BaaZ runs. The first card is the
+// highlighted one.
+const SHAPES = [
+    {
+        label: "01 · DISTRIBUTED",
+        title: "Distributed GPU compute at energy sites",
+        body: "GPU pods placed where the power is. Many small sites, run as one fleet.",
+        points: [
+            "Every pod brought up from one baseline",
+            "Sites joined into one fleet",
+            "WattPlane matches GPU power to each site's supply",
+        ],
+        link: { label: "See the solution", to: "/distributed-gpu-compute" },
+        highlight: true,
+    },
+    {
+        label: "02 · RACKS",
+        title: "GPU clusters",
+        body: "In a data center or on premises. Installed racks taken to running training and inference.",
+        points: [
+            "Bring-up and acceptance tests",
+            "GPU networking and Kubernetes",
+            "Training, inference and operations",
+        ],
+        link: { label: "See the services", to: "/services" },
+        highlight: false,
+    },
+]
+
 // What changes: what an energy site is like, and what we build for it.
 const CHANGES = [
     {
@@ -50,12 +79,12 @@ const CHANGES = [
     {
         title: "Nobody is on site",
         site: "No one walks over to restart a machine. A site visit is the slowest fix there is.",
-        build: "Pods a local crew can install. After that, checks, restarts, rebuilds and security all happen remotely.",
+        build: "Remote bring-up. After that, checks, restarts, rebuilds and security all happen remotely.",
     },
     {
         title: "Many small sites",
         site: "Each has its own power, space, heat and connection.",
-        build: "One pod design that repeats. Software that treats every pod as part of the same fleet.",
+        build: "Every pod on one baseline. Software that treats every pod as part of the same fleet.",
     },
     {
         title: "It has to earn",
@@ -66,9 +95,9 @@ const CHANGES = [
 
 // The five stages. Each card opens its stage on the solution page.
 const STAGES = [
-    { n: "01", id: "assess", title: "Assess", body: "Power, heat, space and connection at your site. Then whether the numbers work." },
-    { n: "02", id: "design", title: "Design", body: "GPUs, enclosure, cooling, noise and network, drawn once and repeated." },
-    { n: "03", id: "build", title: "Build", body: "A pilot pod on site: wired, configured, running." },
+    { n: "01", id: "bringup", title: "Bring-up", body: "Every pod brought up remotely from one baseline, so site two matches site one." },
+    { n: "02", id: "connect", title: "Connect", body: "Sites joined into one fleet: network, Kubernetes and remote management." },
+    { n: "03", id: "power", title: "Power", body: "WattPlane sets each GPU's power to what its site can supply." },
     { n: "04", id: "prove", title: "Prove", body: "A full day and night of real workloads, plus failures we cause on purpose." },
     { n: "05", id: "operate", title: "Operate", body: "Your team takes over with our runbooks. Or we stay on." },
 ]
@@ -80,12 +109,11 @@ const WATTPLANE_POINTS = [
     { title: "Early warning on hardware", body: "A GPU that slows down for no visible reason gets flagged before a customer notices." },
 ]
 
-// The four layers. Each row opens /services with that layer pulled out.
+// The three layers. Each row opens /services with that layer pulled out.
 const LAYERS = [
-    { n: "01", id: "power-and-cooling", label: "Power and cooling" },
-    { n: "02", id: "racks-and-gpu-systems", label: "Racks and GPU systems" },
-    { n: "03", id: "network-and-platform", label: "Network and platform" },
-    { n: "04", id: "workloads", label: "Workloads, kept running" },
+    { n: "01", id: "bare-metal-and-gpu-systems", label: "Bare metal and GPU systems" },
+    { n: "02", id: "network-and-platform", label: "Network and platform" },
+    { n: "03", id: "workloads", label: "Workloads: training and inference" },
 ]
 
 export default function Home() {
@@ -100,9 +128,9 @@ export default function Home() {
                 <section className={styles.opening}>
                     <div className={styles.grid} aria-hidden="true" />
                     <div className={clsx("bz-container", styles.openingInner)}>
-                        <span className="bz-eyebrow bz-eyebrow--accent">GPU infrastructure for energy sites</span>
-                        <h1 className={clsx("bz-h1 bz-h1--68", styles.title)}>Distributed GPU compute, built where the power is.</h1>
-                        <p className={styles.lead}>BaaZ helps companies with power build GPU compute on their own sites: the pods, their cooling and noise, the network, and the software that runs them as one fleet.</p>
+                        <span className="bz-eyebrow bz-eyebrow--accent">GPU infrastructure</span>
+                        <h1 className={clsx("bz-h1 bz-h1--68", styles.title)}>Distributed GPU compute at energy sites. GPU clusters in racks.</h1>
+                        <p className={styles.lead}>BaaZ takes installed GPUs from bare metal to running models: bring-up, networking, Kubernetes, training and inference. At energy sites, WattPlane sets each GPU's power to what the site can supply.</p>
                         <div className={styles.actions}>
                             <TalkToUs />
                             <Link className="bz-btn bz-btn--ghost" to="/distributed-gpu-compute">How we work</Link>
@@ -110,6 +138,31 @@ export default function Home() {
 
                         {/* The system */}
                         <HeroSystem className={styles.system} />
+                    </div>
+                </section>
+
+                {/* Two shapes */}
+                <section className="bz-section bz-rule">
+                    <div className={clsx("bz-container", styles.stack)}>
+                        <div className={styles.shapesHead}>
+                            <span className="bz-eyebrow">What we build</span>
+                            <h2 className="bz-h2 bz-h2--40">GPU compute in two shapes</h2>
+                        </div>
+                        <div className={styles.shapes}>
+                            {SHAPES.map((shape) => (
+                                <div key={shape.label} className={clsx(styles.shape, shape.highlight && styles.shapeHighlight)}>
+                                    <span className={styles.shapeLabel}>{shape.label}</span>
+                                    <h3 className={styles.shapeTitle}>{shape.title}</h3>
+                                    <p className={styles.shapeText}>{shape.body}</p>
+                                    <ul className={styles.shapePoints}>
+                                        {shape.points.map((point) => (
+                                            <li key={point} className={styles.shapePoint}>{point}</li>
+                                        ))}
+                                    </ul>
+                                    <Link className={clsx("bz-link-arrow", styles.shapeLink)} to={shape.link.to}>{shape.link.label}<ArrowIcon /></Link>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </section>
 
@@ -140,8 +193,8 @@ export default function Home() {
                     <div className={clsx("bz-container", styles.stack)}>
                         <div className={styles.lifecycleHead}>
                             <div className={styles.lifecycleIntro}>
-                                <h2 className="bz-h2 bz-h2--40">One team, from pod design to a running fleet</h2>
-                                <p className={styles.body}>These projects break at the handoffs. One firm designs the pods, another installs them, a third wires the network, and nobody owns the result. We take all of it.</p>
+                                <h2 className="bz-h2 bz-h2--40">From installed pods to a running fleet</h2>
+                                <p className={styles.body}>We start once the pods are in place, and stay until the fleet earns.</p>
                             </div>
                             <Link className="bz-link-arrow" to="/distributed-gpu-compute">See the solution<ArrowIcon /></Link>
                         </div>
@@ -158,17 +211,17 @@ export default function Home() {
                         </ol>
                         <p className={styles.note}>
                             <span className={styles.noteDot} aria-hidden="true" />
-                            wattplane sits under every stage. It shapes the design, runs the pilot and manages the fleet.
+                            WattPlane runs at every site, from the first pod to the whole fleet.
                         </p>
                     </div>
                 </section>
 
-                {/* wattplane */}
+                {/* WattPlane */}
                 <section className="bz-section">
                     <div className={clsx("bz-container", styles.wattplane)}>
                         <div className={styles.wattplaneText}>
                             <span className="bz-eyebrow">Open source · in development</span>
-                            <h2 className="bz-h2 bz-h2--40">wattplane</h2>
+                            <h2 className="bz-h2 bz-h2--40">WattPlane</h2>
                             <p className={styles.body}>GPU power management for distributed fleets. Each GPU gets the power its site can spare, adjusted as supply, heat and load change.</p>
                             <div className={styles.reading}>
                                 <span className={styles.readingKey}># example reading</span><br />
@@ -188,13 +241,13 @@ export default function Home() {
                     </div>
                 </section>
 
-                {/* Team */}
+                {/* Layers */}
                 <section className="bz-section bz-rule">
-                    <div className={clsx("bz-container", styles.team)}>
-                        <div className={styles.teamText}>
-                            <h2 className="bz-h2 bz-h2--40">The range one project needs</h2>
-                            <p className={styles.body}>A pod at an energy site needs all four, working from one plan. Split them across firms and the gaps show up on site.</p>
-                            <Link className={clsx("bz-link-arrow", styles.teamLink)} to="/services">See the services<ArrowIcon /></Link>
+                    <div className={clsx("bz-container", styles.layersSection)}>
+                        <div className={styles.layersText}>
+                            <h2 className="bz-h2 bz-h2--40">Three layers, in a rack or across sites</h2>
+                            <p className={styles.body}>We start once the racks or pods are in place. Bring us in for one layer, or for all three.</p>
+                            <Link className={clsx("bz-link-arrow", styles.layersLink)} to="/services">See the services<ArrowIcon /></Link>
                         </div>
                         <ul className={styles.layers}>
                             {LAYERS.map((l) => {
@@ -217,8 +270,8 @@ export default function Home() {
                     <div className="bz-container">
                         <div className={styles.closingCard}>
                             <div className={styles.closingText}>
-                                <h2 className={styles.closingTitle}>Have a site with power to spare?</h2>
-                                <p className={styles.closingLead}>Send us the location and what it supplies. We'll say what it can carry.</p>
+                                <h2 className={styles.closingTitle}>Have GPUs to bring up, or pods at energy sites?</h2>
+                                <p className={styles.closingLead}>Tell us what is installed and where. We'll say how we would run it.</p>
                             </div>
                             <TalkToUs />
                         </div>
