@@ -4,7 +4,7 @@ Docusaurus 2.4 site for BaaZ, deployed on Vercel. `npm ci`, `npm run build`, `np
 
 ## What the site says
 
-BaaZ helps companies with power build distributed GPU compute on their own sites: the GPU pods, their power, cooling and noise, the racks and GPU systems, the network and Kubernetes platform, and the workloads, run as one fleet. One team covers all four layers (power and cooling, racks and GPU systems, network and platform, workloads). wattplane is BaaZ's open-source GPU power management software, in development. Services lists the four layers; Solutions holds GPU compute at energy sites (`/distributed-gpu-compute`) and networking for GPU clusters (`/networking`). BaaZ does not find sites or do groundwork: customers bring the site and the power. The full structure and page copy are in `SITE-REVAMP-SPEC.md`; build to it, do not improvise copy.
+BaaZ runs two kinds of GPU compute: distributed GPU compute at energy sites (GPU pods placed where the power is, run as one fleet) and GPU clusters in racks (in a data center or on premises). BaaZ starts once the racks or pods are installed and takes them from bare metal to running models, in three layers: bare metal and GPU systems, network and platform, and workloads (training and inference). WattPlane is BaaZ's open-source GPU power management software, in development. Services lists the three layers; Solutions holds GPU compute at energy sites (`/distributed-gpu-compute`) and networking for GPU clusters (`/networking`). BaaZ does not find sites, design facilities, or handle power, cooling or noise at the site. Never write "one team" claims. The full structure and page copy are in `SITE-REVAMP-SPEC.md`; build to it, do not improvise copy.
 
 ## Rules for every change
 

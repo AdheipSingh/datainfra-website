@@ -153,7 +153,7 @@ const config = {
                 },
                 {
                     name: "description",
-                    content: "BaaZ builds distributed GPU compute at energy sites: GPU pods, their power, cooling and network, and the software that runs them as one fleet.",
+                    content: "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.",
                 },
                 {
                     property: "og:type",
