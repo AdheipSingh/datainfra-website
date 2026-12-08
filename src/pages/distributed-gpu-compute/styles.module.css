@@ -107,31 +107,6 @@
     background: var(--bz-accent);
 }
 
-/* ---- Inside a pod ---- */
-.pod {
-    padding: 0 0 72px;
-}
-
-.podInner {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-}
-
-.podHead {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.podNote {
-    margin: 0;
-    font-size: 15px;
-    color: var(--bz-quiet);
-}
-
 /* ---- The five stages ---- */
 /* The sticky navbar is 68px plus a 1px border. */
 .stage {
