@@ -92,13 +92,15 @@
     background: transparent;
     cursor: pointer;
 }
+/* The strip also reaches 10px into the button, a square patch over its
+   rounded left corners, so a pointer resting there keeps the hover too. */
 .hit.hitHover::before {
     content: "";
     position: absolute;
     top: 0;
     bottom: 0;
-    right: 100%;
-    width: calc(100% * 14 / 522.56); /* 14 of the 1136 units; the button is 46% wide */
+    right: calc(100% - 10px);
+    width: calc(100% * 14 / 522.56 + 10px); /* 14 of the 1136 units; the button is 46% wide */
 }
 
 /* Status line. Every state is stacked in one grid cell (.statusSizer copies
