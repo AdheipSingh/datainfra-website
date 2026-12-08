@@ -1,28 +1,12 @@
 import React from "react"
+import clsx from "clsx"
 import Layout from "@theme/Layout"
-import Link from "@docusaurus/Link"
 import Head from "@docusaurus/Head"
 import { PageMetadata } from "@docusaurus/theme-common"
 import { Navbar } from "@site/src/components/Layout"
-import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
-import LandingDiagram from "@site/src/components/LandingDiagram"
-import { ENERGY_DESKTOP, ENERGY_MOBILE } from "@site/src/components/LandingDiagram/diagrams"
-import l from "@site/src/components/Landing/styles.module.css"
+import { TalkToUs } from "@site/src/components/ui"
+import PodCutaway from "@site/src/components/PodCutaway"
 import styles from "./styles.module.css"
-
-const Arrow = () => (<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>)
-
-const ICON = {
-    pod: (<><rect x="3" y="6" width="18" height="12" rx="2" /><circle cx="9" cy="12" r="2.4" /><circle cx="15" cy="12" r="2.4" /></>),
-    site: (<><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z" /><circle cx="12" cy="10" r="2.5" /></>),
-    power: (<path d="M13 2L4 14h7l-1 8 9-12h-7z" />),
-    fleet: (<><circle cx="5" cy="12" r="2.5" /><circle cx="19" cy="6" r="2.5" /><circle cx="19" cy="18" r="2.5" /><path d="M7.3 10.9l9.4-3.8M7.3 13.1l9.4 3.8" /></>),
-    security: (<><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z" /><path d="M9 12l2 2 4-4" /></>),
-    revenue: (<path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />),
-}
-
-const H1 = "Turn your energy sites into GPU compute you can sell"
-const TALK = { label: "Talk to us", href: BOOKING_URL }
 
 const serviceSchema = {
     "@context": "https://schema.org",
@@ -33,26 +17,113 @@ const serviceSchema = {
     "areaServed": "Worldwide",
 }
 
-const PARTS = [
-    { icon: "pod", title: "The pod", body: "The right GPU hardware for your sites, ready for your suppliers to deliver." },
-    { icon: "site", title: "The site", body: "What each site must provide, and an install your own crews can do." },
-    { icon: "power", title: "Power", body: "Your energy system stays in charge. The fleet works within the limits it sets." },
-    { icon: "fleet", title: "The fleet", body: "Every pod run from one place by your team, without routine site visits." },
-    { icon: "security", title: "Security", body: "Hardware and customer workloads protected at sites nobody staffs." },
-    { icon: "revenue", title: "Revenue", body: "Compute your customers can buy, and the numbers behind every site." },
+// The five stages, in order. The stage rail links to each one by its id.
+const STAGES = [
+    {
+        id: "assess",
+        number: "01",
+        name: "Assess",
+        eyebrow: "01 · ASSESS",
+        title: "Know what your site can carry before anything is bought.",
+        get: "An assessment of your site, a go or no-go, and the pod it can support.",
+        rows: [
+            ["Power", "What your site can spare, hour by hour and across the year"],
+            ["Space", "Room for the pod, and for the next one"],
+            ["Heat and cooling", "Air temperature through the year, and how the pod stays cool"],
+            ["Connection", "The fiber or link out of the site, and what it can carry"],
+            ["Security", "How the pod is protected, and who can reach it"],
+            ["Business case", "What each site can sell and what it costs, worked from your numbers"],
+        ],
+    },
+    {
+        id: "design",
+        number: "02",
+        name: "Design",
+        eyebrow: "02 · DESIGN",
+        title: "One pod design, repeated site after site.",
+        get: "The pod design, a bill of materials tied to the business case, a site template and the fleet architecture.",
+        rows: [
+            ["GPUs", "Chosen for output per watt at each site's power"],
+            ["Enclosure and power", "Racks, power distribution and protection"],
+            ["Cooling", "Air or liquid, sized to the site's climate"],
+            ["Noise", "Fans and enclosure kept within what neighbors and local rules allow"],
+            ["Network", "Inside the pod and between sites, with each kind of traffic separated"],
+            ["Site template", "Everything a site must provide, so site two is a copy of site one"],
+            ["The fleet", "Remote management, security, and the software that runs every pod together"],
+            ["What you sell", "Dedicated GPUs, models billed by use, or capacity for a cloud"],
+        ],
+    },
+    {
+        id: "build",
+        number: "03",
+        name: "Build",
+        eyebrow: "03 · BUILD",
+        title: "A working pilot at one site.",
+        get: "The whole system running at one site, end to end.",
+        rows: [
+            ["On site", "Pods placed, powered, cooled and cabled by your suppliers and crews, or by local partners"],
+            ["Nodes", "Firmware, operating system and drivers from one baseline"],
+            ["Network and Kubernetes", "The cluster up, with training, serving and management traffic kept apart"],
+            ["Remote management", "Check, restart or rebuild any pod from anywhere"],
+            ["wattplane", "Connected to the energy system from the first day of power"],
+        ],
+    },
+    {
+        id: "prove",
+        number: "04",
+        name: "Prove",
+        eyebrow: "04 · PROVE",
+        title: "Real workloads and real failures, then the decision to scale.",
+        get: "Measured numbers from the pilot. The fleet is judged against them.",
+        rows: [
+            ["Real workloads", "Output and speed at each power level, on the models you plan to sell"],
+            ["Day and night", "How the pod behaves as supply rises and falls"],
+            ["Failure tests", "Power down to reserve, readings cut, a GPU pulled, a link dropped"],
+            ["Burn-in", "Every node under load for days while we watch heat and errors"],
+        ],
+    },
+    {
+        id: "operate",
+        number: "05",
+        name: "Operate",
+        eyebrow: "05 · OPERATE",
+        title: "Your team runs the fleet, or we do.",
+        get: "A fleet that grows one site at a time.",
+        rows: [
+            ["Who runs it", "Your team, with our runbooks, code and training, or BaaZ under an agreement"],
+            ["Power", "wattplane keeps each GPU within its site's supply"],
+            ["Health", "Heat, errors, power and use across every pod. Failing parts get flagged early."],
+            ["Updates", "Pushed to every pod remotely"],
+            ["New sites", "Built from the template and tested the same way"],
+        ],
+    },
 ]
 
-const STEPS = [
-    { n: 1, title: "A deployment design", body: "What to buy, what each site needs, and how you will know it pays." },
-    { n: 2, title: "A working pilot", body: "The whole system running end to end before you commit to a fleet." },
-    { n: 3, title: "Your platform", body: "The software, the code and the runbooks, handed over to your team." },
-]
-
-function TalkButton({ className = l.button }) {
+function Stage({ stage, alt }) {
     return (
-        <a className={className} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-            <span>Talk to us</span><Arrow />
-        </a>
+        <section
+            id={stage.id}
+            className={clsx("bz-section bz-section--72 bz-rule", styles.stage, alt && styles.stageAlt)}
+        >
+            <div className={clsx("bz-container", styles.stageInner)}>
+                <div className={styles.stageHead}>
+                    <span className="bz-eyebrow bz-eyebrow--accent">{stage.eyebrow}</span>
+                    <h2 className="bz-h2">{stage.title}</h2>
+                    <div className={styles.get}>
+                        <span className="bz-label">YOU GET</span>
+                        <p className={styles.getText}>{stage.get}</p>
+                    </div>
+                </div>
+                <dl className={styles.rows}>
+                    {stage.rows.map(([name, text]) => (
+                        <div className={styles.row} key={name}>
+                            <dt className={styles.rowName}>{name}</dt>
+                            <dd className={styles.rowText}>{text}</dd>
+                        </div>
+                    ))}
+                </dl>
+            </div>
+        </section>
     )
 }
 
@@ -60,102 +131,74 @@ export default function DistributedGpuCompute() {
     return (
         <Layout
             title="Distributed GPU Compute at Energy Sites"
-            description="BaaZ designs and builds distributed GPU compute for companies with sites and power: GPU pods at your sites, run as one fleet your team owns."
+            description="Distributed GPU compute at energy sites in five stages: assess the site, design one pod, build a pilot, prove it under real load, then run the fleet."
         >
             <PageMetadata image="/img/og-energy-sites.png" />
             <Head>
-                <meta property="og:title" content={H1} />
                 <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
             </Head>
-            <Navbar cta={TALK} />
-            <div className={`site ${l.page}`}>
-                <main>
-                    <section className={`${l.hero} ${styles.hero}`}>
-                        <div className={`${l.container} ${l.heroInner} ${styles.heroInner}`}>
-                            <div className={`${l.heroCopy} ${styles.heroCopy}`}>
-                                <span className={l.eyebrow}>Distributed GPU compute at energy sites</span>
-                                <h1 className={l.h1}>
-                                    <span>Turn your energy sites</span>{" "}
-                                    <span className={l.accentLine}>into GPU compute you can sell</span>
-                                </h1>
-                                <p className={`${l.lead} ${styles.lead}`}>
-                                    BaaZ designs and builds distributed GPU compute for companies with sites and power: GPU pods at your sites, run as one fleet your team owns.
-                                </p>
-                                <div className={styles.heroButton}><TalkButton /></div>
-                            </div>
-                            <LandingDiagram id="how" className={styles.diagram} desktop={ENERGY_DESKTOP} mobile={ENERGY_MOBILE} />
-                        </div>
-                    </section>
+            <Navbar />
+            <main className={styles.page}>
+                {/* Opening */}
+                <section className={styles.opening}>
+                    <div className={clsx("bz-container", styles.openingInner)}>
+                        <span className="bz-eyebrow bz-eyebrow--accent">Solution · Distributed GPU compute at energy sites</span>
+                        <h1 className={clsx("bz-h1 bz-h1--60", styles.h1)}>From your site's power to a running GPU fleet.</h1>
+                        <p className={clsx("bz-lead", styles.lead)}>
+                            Five stages, one team. Each stage ends with a deliverable you can check before the next one starts.
+                        </p>
+                    </div>
+                </section>
 
-                    <section id="build" className={l.sectionAlt}>
-                        <div className={`${l.container} ${l.stack} ${styles.stackWide}`}>
-                            <div className={`${l.head} ${styles.headWide}`}>
-                                <h2 className={l.h2}>What we design and build</h2>
-                                <p className={l.sub}>Everything between the power at your sites and the compute your customers buy. We configure existing software and write only what is missing.</p>
-                            </div>
-                            <div className={styles.parts}>
-                                {PARTS.map((p) => (
-                                    <div className={`${l.card} ${styles.part}`} key={p.title}>
-                                        <span className={styles.icon}>
-                                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{ICON[p.icon]}</svg>
-                                        </span>
-                                        <h3>{p.title}</h3>
-                                        <p>{p.body}</p>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </section>
+                {/* Stage rail */}
+                <section className={styles.rail}>
+                    <div className={clsx("bz-container", styles.railInner)}>
+                        <ol className={styles.railList}>
+                            {STAGES.map((s) => (
+                                <li className={styles.railItem} key={s.id}>
+                                    <a className={styles.railCard} href={`#${s.id}`}>
+                                        <span className={styles.railNumber}>{s.number}</span>
+                                        <span className={styles.railName}>{s.name}</span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                        <p className={styles.wattplane}>
+                            <span className={styles.wattplaneDot} aria-hidden="true" />
+                            wattplane runs under every stage.
+                        </p>
+                    </div>
+                </section>
 
-                    <section id="offer" className={l.section}>
-                        <div className={`${l.container} ${l.stack} ${styles.stackWide}`}>
-                            <h2 className={l.h2}>What you get</h2>
-                            <div className={styles.steps}>
-                                {STEPS.map((s) => (
-                                    <div className={styles.step} key={s.n}>
-                                        <span className={styles.stepNum}>{s.n}</span>
-                                        <h3>{s.title}</h3>
-                                        <p>{s.body}</p>
-                                    </div>
-                                ))}
-                            </div>
+                {/* Inside a pod */}
+                <section className={styles.pod}>
+                    <div className={clsx("bz-container", styles.podInner)}>
+                        <div className={styles.podHead}>
+                            <h2 className="bz-h2">Inside a pod</h2>
+                            <p className={styles.podNote}>Everything here is in scope, from the power feed to the fans.</p>
                         </div>
-                    </section>
+                        <PodCutaway />
+                    </div>
+                </section>
 
-                    <section id="proof" className={l.sectionAlt}>
-                        <div className={`${l.container} ${styles.proof}`}>
-                            <div className={styles.proofHead}>
-                                <span className={l.label}>Why BaaZ</span>
-                                <h2 className={`${l.h2} ${styles.proofTitle}`}>GPU infrastructure is all we do</h2>
-                            </div>
-                            <div className={styles.proofList}>
-                                <div className={styles.proofItem}>
-                                    <h3>We contribute to NVIDIA's open-source software</h3>
-                                    <p>Merged changes in the infrastructure software GPU clusters run on. <Link to="/open-source" className={styles.proofLink}>See the contributions</Link></p>
-                                </div>
-                                <div className={styles.proofItem}>
-                                    <h3>We work from the rack up</h3>
-                                    <p>We have built and run GPU clusters end to end, from hardware to workload.</p>
-                                </div>
-                                <div className={styles.proofItem}>
-                                    <h3>Founder-led</h3>
-                                    <p>The engineer on your first call is the engineer who does the work.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
+                {/* Stages 1 to 5, alternating backgrounds */}
+                {STAGES.map((s, i) => (
+                    <Stage stage={s} alt={i % 2 === 1} key={s.id} />
+                ))}
 
-                    <section className={`${l.closing} ${styles.closing}`}>
-                        <div className={`${l.container} ${l.closingInner}`}>
-                            <h2 className={l.closingTitle}>Planning GPU compute at your energy sites?</h2>
-                            <div className={styles.closingAction}>
-                                <TalkButton className={l.closingButton} />
-                                <span className={l.closingNote}>Tell us about the sites. In one call we will tell you what it would take.</span>
+                {/* Closing */}
+                <section className={styles.closing}>
+                    <div className="bz-container">
+                        <div className={styles.closingCard}>
+                            <div className={styles.closingText}>
+                                <h2 className={styles.closingTitle}>Start with one site.</h2>
+                                <p className={styles.closingNote}>Tell us where it is and what it supplies.</p>
                             </div>
+                            <TalkToUs />
                         </div>
-                    </section>
-                </main>
-            </div>
+                    </div>
+                </section>
+            </main>
         </Layout>
     )
 }

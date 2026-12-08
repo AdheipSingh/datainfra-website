@@ -1,221 +1,284 @@
-/* /distributed-gpu-compute: page-specific styles on top of the shared
-   landing look (src/components/Landing/styles.module.css). */
+/* /distributed-gpu-compute: GPU compute at energy sites.
+   Values from designs/SolutionEnergy.dc.html. Type, buttons and the
+   container come from the bz- classes in custom.css; this module holds the
+   layout and the sizes that have no shared class. */
 
-.hero.hero {
-    padding: 80px 0 72px;
+/* The design sets no line-height except where noted, so text sits at the
+   browser's normal line-height rather than Infima's 1.65. */
+.page {
+    line-height: normal;
 }
 
-.heroInner.heroInner {
-    gap: 56px;
+/* ---- Opening ---- */
+.opening {
+    padding: 96px 0 56px;
 }
 
-.heroCopy.heroCopy {
-    max-width: 1000px;
-}
-
-.lead.lead.lead {
-    font-size: 19px;
-    line-height: 1.6;
-    max-width: 780px;
-    text-wrap: balance;
-}
-
-.heroButton {
+.openingInner {
     display: flex;
-    margin-top: 10px;
+    flex-direction: column;
+    gap: 24px;
 }
 
-.diagram {
-    max-width: 1136px;
+.h1 {
+    max-width: 18ch;
 }
 
-.stackWide {
-    gap: 40px;
+.lead {
+    max-width: 58ch;
 }
 
-.headWide {
-    max-width: 780px;
+/* ---- Stage rail ---- */
+.rail {
+    padding: 0 0 72px;
 }
 
-/* ---- What we design and build ---- */
-.parts {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
-}
-
-.part {
-    padding: 24px;
+.railInner {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-.icon {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    margin-bottom: 6px;
+.railList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.railItem.railItem {
+    display: flex;
+    margin: 0;
+}
+
+.railCard,
+.railCard:hover {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    border: 1px solid var(--bz-line-3);
     border-radius: 10px;
-    background: #EEF3FF;
-    color: var(--accent);
+    color: var(--bz-ink);
+    text-decoration: none;
 }
 
-.icon svg {
-    width: 22px;
-    height: 22px;
+.railNumber {
+    font-family: var(--bz-mono);
+    font-size: 11px;
+    color: var(--bz-accent);
 }
 
-.part h3,
-.proofItem h3 {
-    margin: 0;
-    font-size: 19px;
-    line-height: 1.3;
+.railName {
+    font-size: 16px;
     font-weight: 600;
 }
 
-.part p,
-.proofItem p {
-    font-size: 16px;
-    line-height: 1.55;
-    color: var(--text-2);
+.railCard.railCard:focus-visible {
+    border-color: var(--bz-line-strong);
 }
 
-/* ---- What you get ---- */
-.steps {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 32px;
+.railCard:focus-visible .railName {
+    color: #FFFFFF;
 }
 
-.step {
-    border-top: 2px solid var(--text);
-    padding-top: 20px;
+.wattplane {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 14px 18px;
+    border: 1px solid var(--bz-accent-line);
+    border-radius: 10px;
+    background: var(--bz-accent-wash-2);
+    font-size: 14px;
+    color: var(--bz-ink-2);
+}
+
+.wattplaneDot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--bz-accent);
+}
+
+/* ---- Inside a pod ---- */
+.pod {
+    padding: 0 0 72px;
+}
+
+.podInner {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 24px;
 }
 
-.stepNum {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    color: var(--text-3);
+.podHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.step h3 {
+.podNote {
     margin: 0;
-    font-size: 20px;
-    line-height: 1.3;
-    font-weight: 600;
+    font-size: 15px;
+    color: var(--bz-quiet);
 }
 
-.step p {
-    font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-2);
+/* ---- The five stages ---- */
+/* The sticky navbar is 68px plus a 1px border. */
+.stage {
+    scroll-margin-top: 88px;
 }
 
-/* ---- Why BaaZ ---- */
-.proof {
+.stage.stageAlt {
+    background: var(--bz-panel);
+}
+
+.stageInner {
     display: flex;
     flex-wrap: wrap;
-    gap: 48px;
-    align-items: flex-start;
+    gap: 32px 64px;
 }
 
-.proofHead {
-    flex: 1 1 360px;
+.stageHead {
+    flex: 1 1 340px;
     min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 14px;
 }
 
-.proofTitle.proofTitle {
-    max-width: 14ch;
-}
-
-.proofList {
-    flex: 1 1 560px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    border-bottom: 1px solid rgba(14, 20, 32, 0.12);
-}
-
-.proofItem {
-    padding: 20px 0;
-    border-top: 1px solid rgba(14, 20, 32, 0.12);
+.get {
+    box-sizing: border-box;
+    margin-top: 10px;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    background: var(--bz-panel);
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.proofLink {
+.stageAlt .get {
+    background: var(--bz-bg);
+}
+
+.getText {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--bz-ink);
+}
+
+.rows {
+    flex: 1.3 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 16px;
+    padding: 16px 0;
+    border-top: 1px solid var(--bz-line-2);
+    font-size: 16px;
+}
+
+.row:last-child {
+    border-bottom: 1px solid var(--bz-line-2);
+}
+
+.rowName {
+    margin: 0;
     font-weight: 600;
-    white-space: nowrap;
+    color: var(--bz-ink);
+}
+
+.rowText {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--bz-quiet);
 }
 
 /* ---- Closing ---- */
-.closing.closing {
-    padding: 88px 0;
+.closing {
+    padding: 24px 0 96px;
 }
 
-.closingAction {
+.closingCard {
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 56px 48px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+
+.closingText {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 14px;
+    gap: 10px;
 }
 
-/* ---- Tablet and phone ---- */
-@media (max-width: 960px) {
-    .parts,
-    .steps {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+.closingTitle {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.closingNote {
+    margin: 0;
+    font-size: 16px;
+    color: var(--bz-quiet);
+}
+
+/* ---- Hover (mouse only) and motion ---- */
+@media (hover: hover) and (pointer: fine) {
+    .railCard.railCard:hover {
+        border-color: var(--bz-line-strong);
+    }
+    .railCard:hover .railName {
+        color: #FFFFFF;
     }
 }
 
-@media (max-width: 640px) {
-    .hero.hero {
-        padding: 40px 0 48px;
+@media (prefers-reduced-motion: no-preference) {
+    .railCard {
+        transition: border-color 150ms ease;
     }
-
-    .heroInner.heroInner {
-        gap: 32px;
+    .railName {
+        transition: color 150ms ease;
     }
+}
 
-    .lead.lead.lead {
-        font-size: 17px;
-        text-wrap: pretty;
+/* ---- Phone ---- */
+@media (max-width: 639px) {
+    .closingTitle {
+        font-size: 26px;
     }
-
-    .heroButton a {
-        width: 100%;
-    }
-
-    .parts,
-    .steps {
+    /* A 190px label column would leave the text about 140px, so each
+       label sits above its text instead. */
+    .row {
         grid-template-columns: minmax(0, 1fr);
-    }
-
-    .steps {
-        gap: 24px;
-    }
-
-    .proof {
-        gap: 24px;
-    }
-
-    .closing.closing {
-        padding: 56px 0;
-    }
-
-    .closingAction,
-    .closingAction a {
-        width: 100%;
+        gap: 6px;
     }
 }
