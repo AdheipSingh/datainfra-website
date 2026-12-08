@@ -306,4 +306,10 @@
     .cardTitle {
         font-size: 26px;
     }
+    /* A 150px label column would leave the value about 100px, so each
+       label sits above its value instead, as on the energy page. */
+    .fact {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
 }

@@ -77,6 +77,14 @@
     gap: 36px;
 }
 
+/* The sections that carry an id (#traffic, #layers, #audit, #open-source)
+   are link targets: keep their top clear of the sticky Navbar. */
+.section,
+.sectionAlt,
+.offerSection {
+    scroll-margin-top: 88px;
+}
+
 .head {
     max-width: 760px;
     display: flex;
