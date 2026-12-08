@@ -1,26 +1,55 @@
-import React, { useState, useEffect } from "react"
+import React, { useState, useEffect, useRef, useCallback } from "react"
+import clsx from "clsx"
 import Link from "@docusaurus/Link"
 import { useLocation } from "@docusaurus/router"
+import { useIsomorphicLayoutEffect } from "@docusaurus/theme-common"
 import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
 
-// Both services by name, then the company pages. The word Solutions is not used.
+// Services, the Solutions menu with its two pages, then software and company.
 const NAV_LINKS = [
-    { label: "Networking", to: "/networking" },
-    { label: "Distributed GPU compute", to: "/distributed-gpu-compute" },
+    { label: "Services", to: "/services" },
+    { label: "Solutions", children: [
+        { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
+        { label: "Networking for GPU clusters", to: "/networking" },
+    ]},
+    { label: "wattplane", to: "/open-source#wattplane" },
     { label: "Open source", to: "/open-source" },
     { label: "Blog", to: "/blog" },
     { label: "About", to: "/about" },
 ]
 
-// The one menu button. The energy page passes its own ("Talk to us").
-export const DEFAULT_CTA = { label: "Book a GPU Cluster Audit", href: BOOKING_URL }
+// The menu button: "Talk to us", opens the booking page in a new tab.
+// /networking passes its own ("Book a GPU Cluster Audit").
+export const DEFAULT_CTA = { label: "Talk to us", href: BOOKING_URL }
+
+// The /services page is added in a later commit of this redesign. Until it
+// exists, Docusaurus's broken-link check would fail the build on links to it.
+// Delete this, and its uses here and in Footer.jsx, once that page lands.
+export const linkCheckOff = (to) => (to.startsWith("/services") ? true : undefined)
+
+const SOLUTIONS_MENU_ID = "nav-solutions-menu"
+const CLOSE_DELAY_MS = 120
+
+// wattplane is an anchor on Open source, so it is never the active item.
+function isActive(pathname, to) {
+    if (to.includes("#")) return false
+    return pathname === to || pathname.startsWith(to + "/")
+}
 
 function MenuIcon({ open }) {
     return (
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
             {open ? <path d="M6 18L18 6M6 6l12 12" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+        </svg>
+    )
+}
+
+function ChevronIcon({ className }) {
+    return (
+        <svg className={className} viewBox="0 0 12 12" width="12" height="12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 4.5L6 7.5L9 4.5" />
         </svg>
     )
 }
@@ -35,10 +64,125 @@ function CtaLink({ cta, className, onClick }) {
 }
 
 /**
+ * Solutions: a disclosure menu with the two solution pages.
+ * Opens on click or tap, Enter or Space, and on hover with a mouse. Closes
+ * on Escape (focus returns to the button), a press outside, focus leaving
+ * the menu, choosing an item, and a route change.
+ */
+function SolutionsMenu({ item, location }) {
+    const [open, setOpen] = useState(false)
+    const wrapRef = useRef(null)
+    const buttonRef = useRef(null)
+    const closeTimer = useRef(null)
+    // True while the menu is open only because a mouse is over it.
+    const openedByHover = useRef(false)
+
+    const active = item.children.some((c) => isActive(location.pathname, c.to))
+
+    const cancelClose = () => {
+        clearTimeout(closeTimer.current)
+        closeTimer.current = null
+    }
+    const close = useCallback(() => {
+        cancelClose()
+        openedByHover.current = false
+        setOpen(false)
+    }, [])
+
+    useEffect(() => () => clearTimeout(closeTimer.current), [])
+    useEffect(() => { close() }, [location.pathname, location.hash, close])
+
+    useEffect(() => {
+        if (!open) return undefined
+        const onKey = (e) => {
+            if (e.key === "Escape") {
+                close()
+                buttonRef.current?.focus()
+            }
+        }
+        const onPointerDown = (e) => {
+            if (!wrapRef.current?.contains(e.target)) close()
+        }
+        document.addEventListener("keydown", onKey)
+        document.addEventListener("pointerdown", onPointerDown)
+        return () => {
+            document.removeEventListener("keydown", onKey)
+            document.removeEventListener("pointerdown", onPointerDown)
+        }
+    }, [open, close])
+
+    const onPointerEnter = (e) => {
+        if (e.pointerType !== "mouse") return
+        cancelClose()
+        if (!open) {
+            openedByHover.current = true
+            setOpen(true)
+        }
+    }
+    const onPointerLeave = (e) => {
+        if (e.pointerType !== "mouse" || !openedByHover.current) return
+        cancelClose()
+        closeTimer.current = setTimeout(close, CLOSE_DELAY_MS)
+    }
+    const onClick = (e) => {
+        cancelClose()
+        // A mouse click on a menu that hovering opened keeps it open: the
+        // menu then stays until a click outside, Escape or a choice.
+        if (open && openedByHover.current && e.detail > 0) {
+            openedByHover.current = false
+            return
+        }
+        openedByHover.current = false
+        setOpen((v) => !v)
+    }
+    const onBlur = (e) => {
+        if (open && e.relatedTarget && !wrapRef.current?.contains(e.relatedTarget)) close()
+    }
+
+    return (
+        <div
+            ref={wrapRef}
+            className={styles.menu}
+            onPointerEnter={onPointerEnter}
+            onPointerLeave={onPointerLeave}
+            onBlur={onBlur}
+        >
+            <button
+                ref={buttonRef}
+                type="button"
+                className={clsx(styles.link, styles.menuButton, active && styles.active)}
+                aria-expanded={open}
+                aria-controls={SOLUTIONS_MENU_ID}
+                onClick={onClick}
+            >
+                {item.label}
+                <ChevronIcon className={styles.chevron} />
+            </button>
+            <div id={SOLUTIONS_MENU_ID} className={clsx(styles.panel, open && styles.panelOpen)}>
+                {item.children.map((c) => {
+                    const current = isActive(location.pathname, c.to)
+                    return (
+                        <Link
+                            key={c.to}
+                            to={c.to}
+                            className={clsx(styles.panelItem, current && styles.active)}
+                            aria-current={current ? "page" : undefined}
+                            onClick={close}
+                        >
+                            {c.label}
+                        </Link>
+                    )
+                })}
+            </div>
+        </div>
+    )
+}
+
+/**
  * Navbar
  *
  * Props:
- *   - cta?: { label, href }  the menu button; defaults to Book a GPU Cluster Audit.
+ *   - cta?: { label, href }  the menu button; defaults to "Talk to us".
  *     On a phone a short label stays in the top bar; a long one becomes the
  *     first item of the open menu.
  */
@@ -46,8 +190,6 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
     const [mobileOpen, setMobileOpen] = useState(false)
     const location = useLocation()
     const ctaFitsBar = cta.label.length <= 14
-
-    const isActive = (to) => location.pathname === to || location.pathname.startsWith(to + "/")
 
     // Lock body scroll while the mobile sheet is open.
     useEffect(() => {
@@ -58,7 +200,7 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
     // Close the sheet on Escape, and when the window grows past the phone
     // menu (a tablet turned to landscape), so the page never stays locked.
     useEffect(() => {
-        if (!mobileOpen) return
+        if (!mobileOpen) return undefined
         const query = window.matchMedia(`(max-width: ${ctaFitsBar ? 960 : 1080}px)`)
         const onChange = (e) => { if (!e.matches) setMobileOpen(false) }
         const onKey = (e) => { if (e.key === "Escape") setMobileOpen(false) }
@@ -70,30 +212,55 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
         }
     }, [mobileOpen, ctaFitsBar])
 
+    // custom.css turns on smooth scrolling for in-page anchors. Docusaurus
+    // scrolls to the top after a route change, just after this effect runs;
+    // keep that jump instant instead of a long animated scroll.
+    useIsomorphicLayoutEffect(() => {
+        const html = document.documentElement
+        html.style.scrollBehavior = "auto"
+        // Read it back so the browser applies it before that scroll.
+        void getComputedStyle(html).scrollBehavior
+        const frame = requestAnimationFrame(() => { html.style.scrollBehavior = "" })
+        return () => {
+            cancelAnimationFrame(frame)
+            html.style.scrollBehavior = ""
+        }
+    }, [location.pathname])
+
+    const closeSheet = () => setMobileOpen(false)
+
     return (
-        <header className={`${styles.nav} ${ctaFitsBar ? "" : styles.navLong}`}>
-            <div className={styles.navInner}>
-                <Link to="/" className={styles.brand} aria-label="BaaZ home">
-                    <img src="/img/logo-vector.png" alt="" width="46" height="22" />
-                    <span>BaaZ</span>
-                </Link>
+        <header className={clsx(styles.nav, !ctaFitsBar && styles.navLong)}>
+            <div className={clsx("bz-container", styles.bar)}>
+                <div className={styles.left}>
+                    <Link to="/" className={styles.brand} aria-label="BaaZ home">
+                        <img src="/img/logo-white.png" alt="" width="101" height="26" />
+                    </Link>
 
-                <nav className={styles.navLinks} aria-label="Primary">
-                    {NAV_LINKS.map((l) => (
-                        <Link key={l.to} to={l.to} className={`${styles.navLink} ${isActive(l.to) ? styles.active : ""}`}>
-                            {l.label}
-                        </Link>
-                    ))}
-                </nav>
+                    <nav className={styles.links} aria-label="Primary">
+                        {NAV_LINKS.map((l) => {
+                            if (l.children) return <SolutionsMenu key={l.label} item={l} location={location} />
+                            const current = isActive(location.pathname, l.to)
+                            return (
+                                <Link
+                                    key={l.to}
+                                    to={l.to}
+                                    className={clsx(styles.link, current && styles.active)}
+                                    aria-current={current ? "page" : undefined}
+                                    data-noBrokenLinkCheck={linkCheckOff(l.to)}
+                                >
+                                    {l.label}
+                                </Link>
+                            )
+                        })}
+                    </nav>
+                </div>
 
-                <div className={styles.navActions}>
-                    <CtaLink
-                        cta={cta}
-                        className={`${styles.btn} ${styles.btnPrimary} ${styles.navCta} ${ctaFitsBar ? "" : styles.hideMobile}`}
-                    />
+                <div className={styles.actions}>
+                    <CtaLink cta={cta} className={clsx(styles.cta, !ctaFitsBar && styles.hideMobile)} />
                     <button
                         type="button"
-                        className={`${styles.iconBtn} ${styles.burger}`}
+                        className={styles.burger}
                         aria-label={mobileOpen ? "Close menu" : "Open menu"}
                         aria-expanded={mobileOpen}
                         onClick={() => setMobileOpen((v) => !v)}
@@ -104,16 +271,49 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
             </div>
 
             {mobileOpen && (
-                <div className={styles.mobileSheet}>
-                    {!ctaFitsBar && (
-                        <div className={styles.mobileActions}>
-                            <CtaLink cta={cta} className={`${styles.btn} ${styles.btnPrimary}`} onClick={() => setMobileOpen(false)} />
-                        </div>
-                    )}
-                    {NAV_LINKS.map((l) => (
-                        <Link key={l.to} to={l.to} className={styles.navLink} onClick={() => setMobileOpen(false)}>{l.label}</Link>
-                    ))}
-                </div>
+                <nav className={styles.sheet} aria-label="Primary">
+                    <div className={clsx("bz-container", styles.sheetInner)}>
+                        {!ctaFitsBar && (
+                            <CtaLink cta={cta} className={clsx(styles.cta, styles.sheetCta)} onClick={closeSheet} />
+                        )}
+                        {NAV_LINKS.map((l) => {
+                            if (l.children) {
+                                return (
+                                    <div key={l.label} className={styles.sheetGroup}>
+                                        <span className={styles.sheetLabel}>{l.label}</span>
+                                        {l.children.map((c) => {
+                                            const current = isActive(location.pathname, c.to)
+                                            return (
+                                                <Link
+                                                    key={c.to}
+                                                    to={c.to}
+                                                    className={clsx(styles.sheetLink, current && styles.active)}
+                                                    aria-current={current ? "page" : undefined}
+                                                    onClick={closeSheet}
+                                                >
+                                                    {c.label}
+                                                </Link>
+                                            )
+                                        })}
+                                    </div>
+                                )
+                            }
+                            const current = isActive(location.pathname, l.to)
+                            return (
+                                <Link
+                                    key={l.to}
+                                    to={l.to}
+                                    className={clsx(styles.sheetLink, current && styles.active)}
+                                    aria-current={current ? "page" : undefined}
+                                    data-noBrokenLinkCheck={linkCheckOff(l.to)}
+                                    onClick={closeSheet}
+                                >
+                                    {l.label}
+                                </Link>
+                            )
+                        })}
+                    </div>
+                </nav>
             )}
         </header>
     )

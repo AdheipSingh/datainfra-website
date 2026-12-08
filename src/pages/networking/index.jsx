@@ -105,7 +105,7 @@ export default function Networking() {
                 <meta property="og:title" content="One GPU cluster, three kinds of traffic" />
                 <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
             </Head>
-            <Navbar />
+            <Navbar cta={{ label: CTA, href: BOOKING_URL }} />
             <div className={`site ${l.page}`}>
                 <main>
                     <section className={l.hero}>
