@@ -1,4 +1,5 @@
 import React from "react"
+import clsx from "clsx"
 import Layout from "@theme/Layout"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
@@ -14,8 +15,8 @@ export default function Contact() {
                 <section className={styles.section}>
                     <div className={styles.sectionContent}>
                         <div className={styles.contactHeader}>
-                            <h1 className={styles.pageTitle}>Let's Talk</h1>
-                            <p className={styles.leadText}>
+                            <h1 className="bz-h1">Let's Talk</h1>
+                            <p className={clsx("bz-lead", styles.leadText)}>
                                 If you're dealing with GPU infrastructure challenges - utilization,
                                 performance, reliability, or building something new - we should
                                 talk.
@@ -30,32 +31,31 @@ export default function Contact() {
                             Tell us which it is: a cluster's network, or compute at sites. One line about the deployment is enough.
                         </p>
 
-                        {/* Cal.com Embed */}
+                        {/* Cal.com Embed, in its dark theme */}
                         <div className={styles.calEmbed}>
                             <iframe
-                                src="https://cal.com/baazhq?embed=true&theme=light"
+                                className={styles.calFrame}
+                                src="https://cal.com/baazhq?embed=true&theme=dark"
                                 width="100%"
                                 height="700"
                                 frameBorder="0"
                                 title="Schedule a call with BaaZ"
-                                style={{
-                                    border: "none",
-                                    borderRadius: "8px",
-                                }}
                             />
                         </div>
 
                         {/* Alternative Contact */}
                         <div className={styles.altContact}>
-                            <h3 className={styles.altTitle}>Other Ways to Reach Us</h3>
+                            <h3 className="bz-h3">Other Ways to Reach Us</h3>
                             <div className={styles.contactLinks}>
                                 <a
                                     href="https://linkedin.com/company/baazhq"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={styles.contactLink}
+                                    className={clsx("bz-btn bz-btn--ghost", styles.contactLink)}
                                 >
                                     <svg
+                                        className={styles.contactIcon}
+                                        aria-hidden="true"
                                         width="24"
                                         height="24"
                                         viewBox="0 0 24 24"
