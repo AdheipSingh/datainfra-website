@@ -8,6 +8,10 @@ import styles from "./styles.module.css"
 // December 2026. A new pull request is added as Open and changes to Merged
 // when it lands; one closed without a merge is not listed.
 const PULLS = [
+    { project: "dsx-ai-factory/run-ai", n: 6638, title: "Negative gpu.deserved rejected when node pool quota is disabled", status: "Open", month: "Dec 2026" },
+    { project: "dsx-ai-factory/run-ai", n: 6620, title: "Cluster-scope requirement named in the 403 message for scheduling resets", status: "Open", month: "Dec 2026" },
+    { project: "dsx-ai-factory/run-ai", n: 6492, title: "Frontend listens on IPv6 only where the host supports it", status: "Open", month: "Dec 2026" },
+    { project: "dsx-ai-factory/run-ai", n: 6357, title: "DRA GPU components recognized in the node readiness check", status: "Open", month: "Dec 2026" },
     { project: "Mellanox/network-operator", n: 3770, title: "Unit tests across the state package", status: "Merged", month: "Nov 2026" },
     { project: "dsx-ai-factory/run-ai", n: 6090, title: "PVC size rollback to the cluster's requested capacity", status: "Open", month: "Nov 2026" },
     { project: "Mellanox/nic-configuration-operator", n: 598, title: "Port link state in the NicDevice status", status: "Open", month: "Nov 2026" },
