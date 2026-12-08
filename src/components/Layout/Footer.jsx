@@ -1,7 +1,6 @@
 import React from "react"
 import Link from "@docusaurus/Link"
 import { TalkToUs } from "@site/src/components/ui"
-import { linkCheckOff } from "./Navbar"
 import styles from "./Footer.module.css"
 
 const GITHUB_URL = "https://github.com/baazhq"
@@ -67,7 +66,7 @@ function FooterLink({ link }) {
         )
     }
     return (
-        <Link className={styles.link} to={link.to} data-noBrokenLinkCheck={linkCheckOff(link.to)}>{link.label}</Link>
+        <Link className={styles.link} to={link.to}>{link.label}</Link>
     )
 }
 

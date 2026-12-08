@@ -4,7 +4,6 @@ import Layout from "@theme/Layout"
 import Link from "@docusaurus/Link"
 import Head from "@docusaurus/Head"
 import { Navbar } from "@site/src/components/Layout"
-import { linkCheckOff } from "@site/src/components/Layout/Navbar"
 import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
 import HeroSystem from "@site/src/components/HeroSystem"
 import styles from "./index.module.css"
@@ -195,14 +194,14 @@ export default function Home() {
                         <div className={styles.teamText}>
                             <h2 className="bz-h2 bz-h2--40">The range one project needs</h2>
                             <p className={styles.body}>A pod at an energy site needs all four, working from one plan. Split them across firms and the gaps show up on site.</p>
-                            <Link className={clsx("bz-link-arrow", styles.teamLink)} to="/services" data-noBrokenLinkCheck={linkCheckOff("/services")}>See the services<ArrowIcon /></Link>
+                            <Link className={clsx("bz-link-arrow", styles.teamLink)} to="/services">See the services<ArrowIcon /></Link>
                         </div>
                         <ul className={styles.layers}>
                             {LAYERS.map((l) => {
                                 const to = `/services#${l.id}`
                                 return (
                                     <li key={l.id} className={styles.layerItem}>
-                                        <Link className={styles.layer} to={to} data-noBrokenLinkCheck={linkCheckOff(to)}>
+                                        <Link className={styles.layer} to={to}>
                                             <span className={styles.layerNum}>{l.n}</span>
                                             {l.label}
                                         </Link>

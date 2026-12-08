@@ -60,16 +60,6 @@
     background: var(--bz-panel);
 }
 
-/* The four diagrams are drawn on a light background, so they sit on the
-   light figure panel (brief 7.3). The caption stays on the dark page. */
-.body figure img {
-    box-sizing: border-box;
-    padding: 16px;
-    border: 1px solid var(--bz-line-2);
-    border-radius: 12px;
-    background: #F3F5F8;
-}
-
 @media (hover: hover) and (pointer: fine) {
     .breadcrumb .crumb:hover {
         color: var(--bz-ink);

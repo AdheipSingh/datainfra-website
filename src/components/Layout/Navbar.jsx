@@ -24,11 +24,6 @@ const NAV_LINKS = [
 // /networking passes its own ("Book a GPU Cluster Audit").
 export const DEFAULT_CTA = { label: "Talk to us", href: BOOKING_URL }
 
-// The /services page is added in a later commit of this redesign. Until it
-// exists, Docusaurus's broken-link check would fail the build on links to it.
-// Delete this, and its uses here and in Footer.jsx, once that page lands.
-export const linkCheckOff = (to) => (to.startsWith("/services") ? true : undefined)
-
 const SOLUTIONS_MENU_ID = "nav-solutions-menu"
 const CLOSE_DELAY_MS = 120
 
@@ -247,7 +242,6 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
                                     to={l.to}
                                     className={clsx(styles.link, current && styles.active)}
                                     aria-current={current ? "page" : undefined}
-                                    data-noBrokenLinkCheck={linkCheckOff(l.to)}
                                 >
                                     {l.label}
                                 </Link>
@@ -305,7 +299,6 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
                                     to={l.to}
                                     className={clsx(styles.sheetLink, current && styles.active)}
                                     aria-current={current ? "page" : undefined}
-                                    data-noBrokenLinkCheck={linkCheckOff(l.to)}
                                     onClick={closeSheet}
                                 >
                                     {l.label}
