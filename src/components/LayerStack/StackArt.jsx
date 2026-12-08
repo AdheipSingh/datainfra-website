@@ -4,58 +4,16 @@
 // not edit them by hand. Leader lines and label text live in index.jsx.
 import React from "react"
 
-// The dashed wattplane line up the back corner, behind every layer.
+// The dashed WattPlane line up the back corner, behind every layer.
 export const SPINE = (
     <g opacity="0.9">
-        <line x1="300.0" y1="374.0" x2="300.0" y2="39.6" stroke="var(--bz-accent)" strokeWidth="2" strokeDasharray="5 6" />
+        <line x1="300.0" y1="275.0" x2="300.0" y2="39.6" stroke="var(--bz-accent)" strokeWidth="2" strokeDasharray="5 6" />
     </g>
 )
 
-// Each layer's slab, the objects on it and its spine marker dot, 1 to 4.
+// Each layer's slab, the objects on it and its spine marker dot, 1 to 3.
 export const LAYER_ART = {
     1: (
-        <>
-            <polygon points="490.5,484.0 300.0,594.0 300.0,583.0 490.5,473.0" fill="#0E131C" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="109.5,484.0 300.0,594.0 300.0,583.0 109.5,473.0" fill="#0B1019" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="300.0,363.0 490.5,473.0 300.0,583.0 109.5,473.0" fill="#121926" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
-            <line x1="319.1" y1="374.0" x2="128.5" y2="484.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="280.9" y1="374.0" x2="471.5" y2="484.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="338.1" y1="385.0" x2="147.6" y2="495.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="261.9" y1="385.0" x2="452.4" y2="495.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="357.2" y1="396.0" x2="166.6" y2="506.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="242.8" y1="396.0" x2="433.4" y2="506.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="376.2" y1="407.0" x2="185.7" y2="517.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="223.8" y1="407.0" x2="414.3" y2="517.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="395.3" y1="418.0" x2="204.7" y2="528.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="204.7" y1="418.0" x2="395.3" y2="528.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="414.3" y1="429.0" x2="223.8" y2="539.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="185.7" y1="429.0" x2="376.2" y2="539.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="433.4" y1="440.0" x2="242.8" y2="550.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="166.6" y1="440.0" x2="357.2" y2="550.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="452.4" y1="451.0" x2="261.9" y2="561.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="147.6" y1="451.0" x2="338.1" y2="561.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="471.5" y1="462.0" x2="280.9" y2="572.0" stroke="#1B2230" strokeWidth="0.8" />
-            <line x1="128.5" y1="462.0" x2="319.1" y2="572.0" stroke="#1B2230" strokeWidth="0.8" />
-            <polygon points="338.1,411.4 307.6,429.0 307.6,371.8 338.1,354.2" fill="#131A26" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="265.7,404.8 307.6,429.0 307.6,371.8 265.7,347.6" fill="#0F151F" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="296.2,330.0 338.1,354.2 307.6,371.8 265.7,347.6" fill="#1A2232" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <line x1="269.5" y1="393.8" x2="303.8" y2="413.6" stroke="#3A4352" strokeWidth="1" />
-            <line x1="269.5" y1="380.6" x2="303.8" y2="400.4" stroke="#3A4352" strokeWidth="1" />
-            <line x1="269.5" y1="367.4" x2="303.8" y2="387.2" stroke="#3A4352" strokeWidth="1" />
-            <polygon points="448.6,470.8 402.9,497.2 402.9,462.0 448.6,435.6" fill="#131A26" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="334.3,457.6 402.9,497.2 402.9,462.0 334.3,422.4" fill="#0F151F" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="380.0,396.0 448.6,435.6 402.9,462.0 334.3,422.4" fill="#1A2232" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <ellipse cx="374.3" cy="419.1" rx="18.9" ry="10.9" fill="#0E131C" stroke="#5B6575" strokeWidth="1" />
-            <ellipse cx="408.6" cy="438.9" rx="18.9" ry="10.9" fill="#0E131C" stroke="#5B6575" strokeWidth="1" />
-            <polygon points="235.2,462.0 208.5,477.4 208.5,451.0 235.2,435.6" fill="#131A26" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="181.9,462.0 208.5,477.4 208.5,451.0 181.9,435.6" fill="#0F151F" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <polygon points="208.5,420.2 235.2,435.6 208.5,451.0 181.9,435.6" fill="#1A2232" stroke="#3A4352" strokeWidth="1" strokeLinejoin="round" />
-            <line x1="322.9" y1="419.1" x2="361.0" y2="441.1" stroke="var(--bz-accent)" strokeWidth="1.6" />
-            <line x1="221.9" y1="453.2" x2="286.7" y2="415.8" stroke="var(--bz-accent)" strokeWidth="1.6" />
-            <circle cx="300.0" cy="363.0" r="4" fill="var(--bz-accent)" />
-        </>
-    ),
-    2: (
         <>
             <polygon points="490.5,385.0 300.0,495.0 300.0,484.0 490.5,374.0" fill="#0E131C" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
             <polygon points="109.5,385.0 300.0,495.0 300.0,484.0 109.5,374.0" fill="#0B1019" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
@@ -113,7 +71,7 @@ export const LAYER_ART = {
             <circle cx="300.0" cy="264.0" r="4" fill="var(--bz-accent)" />
         </>
     ),
-    3: (
+    2: (
         <>
             <polygon points="490.5,286.0 300.0,396.0 300.0,385.0 490.5,275.0" fill="#0E131C" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
             <polygon points="109.5,286.0 300.0,396.0 300.0,385.0 109.5,275.0" fill="#0B1019" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
@@ -174,7 +132,7 @@ export const LAYER_ART = {
             <circle cx="300.0" cy="165.0" r="4" fill="var(--bz-accent)" />
         </>
     ),
-    4: (
+    3: (
         <>
             <polygon points="490.5,187.0 300.0,297.0 300.0,286.0 490.5,176.0" fill="#0E131C" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
             <polygon points="109.5,187.0 300.0,297.0 300.0,286.0 109.5,176.0" fill="#0B1019" stroke="#2E3644" strokeWidth="1" strokeLinejoin="round" />
@@ -226,10 +184,10 @@ export const LAYER_ART = {
     ),
 }
 
-// The wattplane label at the top of the spine.
+// The WattPlane label at the top of the spine.
 export const WATTPLANE_LABEL = (
     <>
-        <text x="316" y="46" fontSize="15" fontWeight="600" fill="var(--bz-ink)">wattplane</text>
+        <text x="316" y="46" fontSize="15" fontWeight="600" fill="var(--bz-ink)">WattPlane</text>
         <text x="316" y="64" fontSize="12" fill="var(--bz-accent-soft)">power management through every layer</text>
     </>
 )

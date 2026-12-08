@@ -11,8 +11,8 @@ import styles from "./styles.module.css"
 export default function Services() {
     return (
         <Layout
-            title="GPU Infrastructure Services, From Power to Workloads"
-            description="One team for every layer of a GPU pod: power and cooling, racks and GPU systems, network and Kubernetes, and the workloads that run on top."
+            title="GPU Infrastructure Services, From Bare Metal to Models"
+            description="Bare metal and GPU systems, GPU networking and Kubernetes, training and inference. In a data center or across energy sites; one layer or all three."
         >
             <PageMetadata image="/img/og-default.png" />
             <Navbar />
@@ -22,15 +22,15 @@ export default function Services() {
                     <div className={clsx("bz-container", styles.openingInner)}>
                         <span className="bz-eyebrow bz-eyebrow--accent">Services</span>
                         <h1 className={clsx("bz-h1 bz-h1--60", styles.title)}>
-                            Every layer of a GPU pod, from power to running workloads.
+                            Every layer of a GPU cluster, from bare metal to running models.
                         </h1>
                         <p className={clsx("bz-lead", styles.lead)}>
-                            One team covers all four layers. Bring us in for one of them, or for the whole stack.
+                            In a data center or across energy sites. Bring us in for one layer, or for all three.
                         </p>
                     </div>
                 </section>
 
-                {/* The stack, and the four layers */}
+                {/* The stack, and the three layers */}
                 <LayerStack />
 
                 {/* Solution */}
@@ -41,7 +41,7 @@ export default function Services() {
                                 <span className="bz-eyebrow bz-eyebrow--accent">Solution</span>
                                 <span className={styles.solutionTitle}>GPU compute at energy sites</span>
                                 <span className={styles.solutionLine}>
-                                    All four layers, planned for a site where power sets the limit.
+                                    GPU pods at many sites, run as one fleet, with WattPlane managing power.
                                 </span>
                             </span>
                             <span className={styles.solutionMore}>
@@ -58,7 +58,7 @@ export default function Services() {
                         <div className={styles.closing}>
                             <div className={styles.closingText}>
                                 <h2 className={styles.closingTitle}>Tell us which layer you need.</h2>
-                                <p className={styles.closingLine}>Or all four.</p>
+                                <p className={styles.closingLine}>Or all three.</p>
                             </div>
                             <TalkToUs />
                         </div>

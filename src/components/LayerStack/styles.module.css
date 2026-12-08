@@ -84,7 +84,7 @@
 .hit {
     position: absolute;
     width: 46%;
-    height: 12%;
+    height: 14%;
     margin: 0;
     padding: 0;
     border: 0;
@@ -162,7 +162,7 @@
     background: rgba(255, 255, 255, 0.03);
 }
 
-.team {
+.where {
     font-family: var(--bz-mono);
     font-size: 12px;
     line-height: normal;
@@ -170,10 +170,10 @@
     color: var(--bz-faint);
 }
 
-/* The four layer cards, which are toggle buttons too */
+/* The three layer cards, which are toggle buttons too */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
     gap: 12px;
 }
 
@@ -270,7 +270,7 @@
    the first paint, so the frame does not change height on hydration. */
 @media (max-width: 719px) {
     .svg {
-        aspect-ratio: 480 / 626;
+        aspect-ratio: 480 / 520;
     }
     .label,
     .hit {

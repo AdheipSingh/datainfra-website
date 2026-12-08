@@ -5,13 +5,13 @@ import { LAYER_ART, SPINE, WATTPLANE_LABEL } from "./StackArt"
 import styles from "./styles.module.css"
 
 /**
- * The interactive stack on /services: an isometric GPU pod drawn as four
- * slabs, and the four layer cards below it. Both are controls over one
+ * The interactive stack on /services: an isometric GPU cluster drawn as
+ * three slabs, and the three layer cards below it. Both are controls over one
  * shared state, so hovering or selecting either one moves the other.
  *
- * - active: 0 (nothing pulled out) or 1 to 4. Selecting a layer pulls it
+ * - active: 0 (nothing pulled out) or 1 to 3. Selecting a layer pulls it
  *   out like a drawer; selecting it again, or "Show all layers", puts it back.
- * - hover: 0 or 1 to 4. Set only by a mouse pointer or keyboard focus, so a
+ * - hover: 0 or 1 to 3. Set only by a mouse pointer or keyboard focus, so a
  *   tap on a touch screen never leaves a layer nudged.
  *
  * Deep links: /services#<layer id> opens with that layer out, and the hash
@@ -21,68 +21,55 @@ import styles from "./styles.module.css"
 export const LAYERS = [
     {
         n: 1,
-        id: "power-and-cooling",
+        id: "bare-metal-and-gpu-systems",
         num: "01",
-        name: "Power and cooling",
-        line: "Power into the pod, cooling for the climate, noise kept in",
-        anchor: 478.5,
+        name: "Bare metal and GPU systems",
+        line: "Bring-up, one baseline on every node, tested before go-live",
+        anchor: 379.5,
         items: [
-            "Power distribution and protection",
-            "Air or liquid cooling sized to the climate",
-            "Noise kept within local limits",
+            "Remote bring-up through each server's management controller",
+            "Firmware, operating system and drivers from one baseline",
+            "Burn-in and acceptance tests before go-live",
         ],
     },
     {
         n: 2,
-        id: "racks-and-gpu-systems",
-        num: "02",
-        name: "Racks and GPU systems",
-        line: "GPU choice, racks, firmware, every node from one baseline",
-        anchor: 379.5,
-        items: [
-            "GPUs chosen for the power available",
-            "Rack layout and cabling",
-            "Firmware, operating system and drivers from one baseline",
-        ],
-    },
-    {
-        n: 3,
         id: "network-and-platform",
-        num: "03",
+        num: "02",
         name: "Network and platform",
-        line: "Networking inside the pod and between sites, Kubernetes on top",
+        line: "Networking in clusters and between sites, Kubernetes on top",
         anchor: 280.5,
         items: [
-            "Networking inside clusters and between sites",
+            "GPU networking inside clusters and between sites",
             "Kubernetes and GPU scheduling",
             "Remote management and security",
         ],
     },
     {
-        n: 4,
+        n: 3,
         id: "workloads",
-        num: "04",
+        num: "03",
         name: "Workloads",
-        line: "Models and jobs running, watched and kept healthy",
+        line: "Training and inference, watched and kept healthy",
         anchor: 181.5,
         items: [
-            "Model serving and training jobs",
-            "Monitoring, updates and fixes",
-            "Power managed by wattplane",
+            "Training across nodes, with RDMA and recovery from failures",
+            "Inference tuned for latency and cost per token",
+            "Power managed by WattPlane",
         ],
     },
 ]
 
 const SVG_LABEL =
-    "A GPU pod as four stacked layers: power and cooling at the base, then racks and GPU systems, then network and platform, then running workloads on top, with wattplane managing power through every layer"
+    "A GPU cluster as three stacked layers: bare metal and GPU systems at the base, then network and platform, then training and inference workloads on top, with WattPlane managing power through every layer"
 
 // Below 720px the in-drawing labels would be about 5px tall, so they are
 // hidden (CSS) and the drawing is framed on the slabs alone.
 const PHONE_QUERY = "(max-width: 719px)"
-const VIEWBOX_DESKTOP = "0 0 1136 650"
-const VIEWBOX_PHONE = "100 24 480 626"
+const VIEWBOX_DESKTOP = "0 0 1136 560"
+const VIEWBOX_PHONE = "100 24 480 520"
 const VIEW_W = 1136
-const VIEW_H = 650
+const VIEW_H = 560
 
 const REST_HINT = "Select a layer to pull it out."
 const hintFor = (n) => (n ? `${LAYERS[n - 1].num} ${LAYERS[n - 1].name}. Select it again to put it back.` : REST_HINT)
@@ -292,20 +279,20 @@ export default function LayerStack() {
                                         </button>
                                     ) : null}
                                 </div>
-                                {[0, 1, 2, 3, 4].map((n) => (
+                                {[0, ...LAYERS.map((l) => l.n)].map((n) => (
                                     <div key={n} className={clsx(styles.statusBlock, styles.statusSizer)} aria-hidden="true">
                                         <span className={styles.hint}>{hintFor(n)}</span>
                                         {n ? <span className={styles.showAll}>Show all layers</span> : null}
                                     </div>
                                 ))}
                             </div>
-                            <span className={styles.team}>ONE TEAM ACROSS ALL FOUR LAYERS</span>
+                            <span className={styles.where}>IN A RACK OR ACROSS ENERGY SITES</span>
                         </div>
                     </div>
                 </div>
             </section>
 
-            {/* The four layers */}
+            {/* The three layers */}
             <section className="bz-section bz-section--72 bz-rule">
                 <div className="bz-container">
                     <div className={styles.cards}>
