@@ -15,6 +15,7 @@ chk "$BASE/demo/" 301 "$BASE/contact"
 chk "$BASE/about/" 308 "$BASE/about"
 chk "$BASE/about" 200
 chk "$BASE/networking" 200
+chk "$BASE/services" 200
 chk "$BASE/distributed-gpu-compute" 200
 chk "$BASE/case-studies/rdma-kubernetes" 200
 chk "$BASE/open-source" 200
@@ -31,7 +32,6 @@ while read -r from to; do
   chk "$BASE$from" 301 "$BASE$to"
   chk "$BASE$from/" 301 "$BASE$to"
 done <<'EOF'
-/services /networking
 /services/ai-factory /networking#layers
 /services/distributed-training /networking#traffic
 /services/gpu-networking /networking
@@ -39,7 +39,7 @@ done <<'EOF'
 /services/gpu-monitoring /networking
 /case-studies /networking#open-source
 /audit /networking#audit
-/partners /about#partners
+/partners /about
 /solutions /distributed-gpu-compute
 /solutions/distributed-gpu-compute-energy-sites /distributed-gpu-compute
 /energy /distributed-gpu-compute

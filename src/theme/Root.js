@@ -5,6 +5,7 @@ import {useLocation} from '@docusaurus/router';
 // Breadcrumb names for page segments, matching the breadcrumbs shown on
 // the pages. Segments not listed fall back to title-cased slugs.
 const SEGMENT_NAMES = {
+    'services': 'Services',
     'networking': 'Networking',
     'distributed-gpu-compute': 'Distributed GPU compute',
     'open-source': 'Open source',

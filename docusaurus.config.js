@@ -141,7 +141,7 @@ const config = {
                 },
                 {
                     name: "description",
-                    content: "BaaZ designs GPU data centers and builds the software that runs them: networking inside GPU clusters on Kubernetes, and distributed GPU compute at energy sites.",
+                    content: "BaaZ builds distributed GPU compute at energy sites: GPU pods, their power, cooling and network, and the software that runs them as one fleet.",
                 },
                 {
                     property: "og:type",
