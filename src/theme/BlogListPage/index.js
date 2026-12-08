@@ -1,17 +1,16 @@
 import React, { useState, useMemo } from "react"
 import clsx from "clsx"
-import useDocusaurusContext from "@docusaurus/useDocusaurusContext"
 import { PageMetadata, HtmlClassNameProvider, ThemeClassNames } from "@docusaurus/theme-common"
 import BlogLayout from "@theme/BlogLayout"
 import BlogListPaginator from "@theme/BlogListPaginator"
 import SearchMetadata from "@theme/SearchMetadata"
-import Link from "@docusaurus/Link"
+import PostCard from "./PostCard"
 import styles from "./styles.module.css"
 
-// Define categories - GPU featured visually when active
+// Categories for the filter tabs. Every tab looks the same.
 const CATEGORIES = [
     { id: "all", label: "All Posts", tags: [] },
-    { id: "gpu", label: "GPU Infrastructure", tags: ["gpu", "distributed-training", "nvlink", "pcie", "power-management"], isGpu: true },
+    { id: "gpu", label: "GPU Infrastructure", tags: ["gpu", "distributed-training", "nvlink", "pcie", "power-management"] },
     { id: "networking", label: "AI Networking", tags: ["networking", "infiniband", "rdma", "mellanox", "network-analysis"] },
     { id: "kubernetes", label: "Kubernetes", tags: ["kubernetes", "operator"] },
     { id: "saas", label: "SaaS & Control Planes", tags: ["control-planes", "saas"] },
@@ -32,12 +31,13 @@ function SearchBar({ value, onChange }) {
         <div className={styles.searchWrapper}>
             <svg
                 className={styles.searchIcon}
-                width="20"
-                height="20"
+                width="18"
+                height="18"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2"
+                aria-hidden="true"
             >
                 <circle cx="11" cy="11" r="8" />
                 <path d="m21 21-4.35-4.35" />
@@ -51,11 +51,12 @@ function SearchBar({ value, onChange }) {
             />
             {value && (
                 <button
+                    type="button"
                     className={styles.searchClear}
                     onClick={() => onChange("")}
                     aria-label="Clear search"
                 >
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                         <path d="M18 6L6 18M6 6l12 12" />
                     </svg>
                 </button>
@@ -66,23 +67,22 @@ function SearchBar({ value, onChange }) {
 
 function CategoryTabs({ categories, activeCategory, onCategoryChange, postCounts }) {
     return (
-        <div className={styles.categoryWrapper}>
-            <div className={styles.categoryTabs}>
-                {categories.map((category) => (
+        <div className={styles.categoryTabs}>
+            {categories.map((category) => {
+                const active = activeCategory === category.id
+                return (
                     <button
                         key={category.id}
-                        className={clsx(
-                            styles.categoryTab,
-                            activeCategory === category.id && styles.categoryTabActive,
-                            activeCategory === category.id && category.isGpu && styles.categoryTabGpuActive
-                        )}
+                        type="button"
+                        aria-pressed={active}
+                        className={clsx(styles.categoryTab, active && styles.categoryTabActive)}
                         onClick={() => onCategoryChange(category.id)}
                     >
                         {category.label}
                         <span className={styles.categoryCount}>{postCounts[category.id] || 0}</span>
                     </button>
-                ))}
-            </div>
+                )
+            })}
         </div>
     )
 }
@@ -136,38 +136,44 @@ function BlogListPageContent({ metadata, items }) {
         return filtered
     }, [items, activeCategory, searchQuery])
 
+    const showFeatured = activeCategory === "all" && !searchQuery
+
     return (
         <BlogLayout>
-            <div className={styles.blogWrapper}>
-                {/* Hero Section */}
-                <div className={styles.blogHero}>
-                    <h1 className={styles.blogHeroTitle}>BaaZ Blogs</h1>
-                    <p className={styles.blogHeroSubtitle}>
-                        Technical deep-dives on GPU infrastructure, distributed training, and cloud-native systems.
-                    </p>
+            {/* Opening: the blog's title and description from the config */}
+            <section className={styles.opening}>
+                <div className="bz-container">
+                    <div className={styles.openingInner}>
+                        <span className="bz-eyebrow bz-eyebrow--accent">Blog</span>
+                        <h1 className={clsx("bz-h1", styles.openingTitle)}>{metadata.blogTitle}</h1>
+                        <p className={clsx("bz-lead", styles.openingLead)}>{metadata.blogDescription}</p>
+                    </div>
                 </div>
+            </section>
 
-                {/* Search and Filters */}
-                <div className={styles.filterSection}>
-                    <SearchBar value={searchQuery} onChange={setSearchQuery} />
-                    <CategoryTabs
-                        categories={CATEGORIES}
-                        activeCategory={activeCategory}
-                        onCategoryChange={setActiveCategory}
-                        postCounts={postCounts}
-                    />
-                </div>
+            <section className={styles.posts}>
+                <div className="bz-container">
+                    {/* Search and Filters */}
+                    <div className={styles.filterSection}>
+                        <SearchBar value={searchQuery} onChange={setSearchQuery} />
+                        <CategoryTabs
+                            categories={CATEGORIES}
+                            activeCategory={activeCategory}
+                            onCategoryChange={setActiveCategory}
+                            postCounts={postCounts}
+                        />
+                    </div>
 
-                {/* Results Info */}
-                {(searchQuery || activeCategory !== "all") && (
-                    <div className={styles.resultsInfo}>
-                        <span>
-                            {filteredItems.length} {filteredItems.length === 1 ? "article" : "articles"}
-                            {searchQuery && ` matching "${searchQuery}"`}
-                            {activeCategory !== "all" && ` in ${CATEGORIES.find(c => c.id === activeCategory)?.label}`}
-                        </span>
-                        {(searchQuery || activeCategory !== "all") && (
+                    {/* Results Info */}
+                    {(searchQuery || activeCategory !== "all") && (
+                        <div className={styles.resultsInfo}>
+                            <span>
+                                {filteredItems.length} {filteredItems.length === 1 ? "article" : "articles"}
+                                {searchQuery && ` matching "${searchQuery}"`}
+                                {activeCategory !== "all" && ` in ${CATEGORIES.find(c => c.id === activeCategory)?.label}`}
+                            </span>
                             <button
+                                type="button"
                                 className={styles.clearFilters}
                                 onClick={() => {
                                     setSearchQuery("")
@@ -176,46 +182,50 @@ function BlogListPageContent({ metadata, items }) {
                             >
                                 Clear filters
                             </button>
-                        )}
-                    </div>
-                )}
-
-                {/* Blog Posts */}
-                {filteredItems.length > 0 ? (
-                    <>
-                        {/* Featured post (only show when viewing all and no search) */}
-                        {activeCategory === "all" && !searchQuery && (
-                            <BlogPost post={filteredItems[0].content.metadata} featured />
-                        )}
-
-                        {/* Blog Grid */}
-                        <div className={styles.blogGrid}>
-                            {(activeCategory === "all" && !searchQuery ? filteredItems.slice(1) : filteredItems).map((item, index) => (
-                                <BlogPost post={item.content.metadata} key={index} />
-                            ))}
                         </div>
-                    </>
-                ) : (
-                    <div className={styles.noResults}>
-                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                            <circle cx="11" cy="11" r="8" />
-                            <path d="m21 21-4.35-4.35" />
-                        </svg>
-                        <h3>No articles found</h3>
-                        <p>Try adjusting your search or filter to find what you're looking for.</p>
-                        <button
-                            className={styles.resetButton}
-                            onClick={() => {
-                                setSearchQuery("")
-                                setActiveCategory("all")
-                            }}
-                        >
-                            View all articles
-                        </button>
-                    </div>
-                )}
-            </div>
-            <BlogListPaginator metadata={metadata} />
+                    )}
+
+                    {/* Blog Posts */}
+                    {filteredItems.length > 0 ? (
+                        <>
+                            {/* Featured post (only show when viewing all and no search) */}
+                            {showFeatured && (
+                                <div className={styles.featured}>
+                                    <PostCard post={filteredItems[0].content.metadata} featured />
+                                </div>
+                            )}
+
+                            {/* Blog Grid */}
+                            <div className={styles.blogGrid}>
+                                {(showFeatured ? filteredItems.slice(1) : filteredItems).map((item) => (
+                                    <PostCard post={item.content.metadata} key={item.content.metadata.permalink} />
+                                ))}
+                            </div>
+                        </>
+                    ) : (
+                        <div className={styles.noResults}>
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8" />
+                                <path d="m21 21-4.35-4.35" />
+                            </svg>
+                            <h3>No articles found</h3>
+                            <p>Try adjusting your search or filter to find what you're looking for.</p>
+                            <button
+                                type="button"
+                                className="bz-btn bz-btn--ghost bz-btn--sm"
+                                onClick={() => {
+                                    setSearchQuery("")
+                                    setActiveCategory("all")
+                                }}
+                            >
+                                View all articles
+                            </button>
+                        </div>
+                    )}
+
+                    <BlogListPaginator metadata={metadata} />
+                </div>
+            </section>
         </BlogLayout>
     )
 }
@@ -236,88 +246,5 @@ export default function BlogListPage(props) {
             <BlogListPageMetadata metadata={props.metadata} />
             <BlogListPageContent {...props} />
         </HtmlClassNameProvider>
-    )
-}
-
-function BlogPost({ post, featured = false }) {
-    const {
-        authors,
-        tags,
-        readingTime,
-        date,
-        description,
-        title,
-        permalink,
-        frontMatter,
-    } = post
-
-    const formattedDate = new Date(date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-        // Post dates are fixed UTC times. Format them in UTC, as the post page
-        // does, so a reader west of UTC does not see the day before.
-        timeZone: "UTC",
-    })
-
-    // Check if this is a GPU-related post
-    const isGpuPost = tags.some((t) =>
-        ["gpu", "distributed-training", "nvlink", "pcie", "power-management"].includes(t.label.toLowerCase())
-    )
-
-    // Get blog card image from slug-matched SVG
-    const slug = permalink.replace(/^\/blog\//, "").replace(/\/$/, "")
-    const blogImage = `/img/blog/${slug}.svg`
-
-    return (
-        <article className={clsx(styles.blogPost, featured && styles.blogPostFeatured)}>
-            <Link href={permalink} className={styles.blogImageLink}>
-                <div className={styles.blogImageWrapper}>
-                    {isGpuPost && <span className={styles.gpuBadge}>GPU</span>}
-                    <img
-                        src={blogImage}
-                        alt={title}
-                        className={styles.blogImage}
-                        width="1200"
-                        height="630"
-                        decoding="async"
-                        loading={featured ? undefined : "lazy"}
-                    />
-                </div>
-            </Link>
-
-            <div className={styles.blogMeta}>
-                <div className={styles.dateInfo}>
-                    <span>{formattedDate}</span>
-                    <span className={styles.separator}>·</span>
-                    <span>{Math.floor(readingTime)} min read</span>
-                </div>
-            </div>
-
-            <Link href={permalink} className={styles.blogTitleLink}>
-                <h2 className={clsx(styles.blogTitle, featured && styles.blogTitleFeatured)}>
-                    {title}
-                </h2>
-            </Link>
-
-            <p className={styles.blogDescription}>
-                {description.length > 150 ? description.substring(0, 150) + "..." : description}
-            </p>
-
-            {/* Tags */}
-            {tags.length > 0 && (
-                <div className={styles.tagsWrapper}>
-                    {tags.slice(0, 3).map((tag, idx) => (
-                        <Link
-                            key={idx}
-                            href={tag.permalink}
-                            className={styles.tag}
-                        >
-                            {tag.label}
-                        </Link>
-                    ))}
-                </div>
-            )}
-        </article>
     )
 }

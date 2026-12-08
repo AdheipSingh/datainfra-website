@@ -1,0 +1,52 @@
+/* Blog frame. The list and tag pages set their own sections and containers
+   inside .main. A post page gets a 720px reading column, centered, and the
+   table of contents in the right-hand column on wide screens (the TOC hides
+   itself below 997px, as it always has). */
+.layout {
+    width: 100%;
+}
+
+.main {
+    min-width: 0;
+}
+
+:global(html.blog-post-page) .layout {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px) minmax(200px, 1fr);
+    column-gap: 48px;
+    padding: 72px var(--bz-gutter) 96px;
+}
+
+:global(html.blog-post-page) .main {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+:global(html.blog-post-page) .toc {
+    grid-column: 3;
+    grid-row: 1;
+    max-width: 280px;
+}
+
+@media (max-width: 996px) {
+    :global(html.blog-post-page) .layout {
+        display: block;
+        padding: 56px var(--bz-gutter) 80px;
+    }
+
+    :global(html.blog-post-page) .main {
+        max-width: 720px;
+        margin: 0 auto;
+    }
+
+    .toc {
+        display: none;
+    }
+}
+
+@media (max-width: 639px) {
+    :global(html.blog-post-page) .layout {
+        padding: 40px 20px 72px;
+    }
+}

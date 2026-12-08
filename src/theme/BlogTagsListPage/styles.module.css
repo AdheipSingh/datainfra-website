@@ -1,0 +1,76 @@
+/* Tag index: one group per first letter, separated by a rule. */
+.letter {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 28px 0;
+    border-top: 1px solid var(--bz-line);
+}
+
+.letter:last-child {
+    border-bottom: 1px solid var(--bz-line);
+}
+
+.letterHeading {
+    margin: 0;
+    font-size: 20px;
+    line-height: normal;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.tagList {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag,
+.tag:hover {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--bz-quiet);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.tagCount {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    color: var(--bz-faint);
+}
+
+.tag:focus-visible {
+    border-color: var(--bz-line-strong);
+    color: var(--bz-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tag:hover {
+        border-color: var(--bz-line-strong);
+        color: var(--bz-ink);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tag {
+        transition: border-color 150ms ease, color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .letterHeading {
+        font-size: 18px;
+    }
+}
