@@ -44,7 +44,7 @@ export default function OpenSource() {
     return (
         <Layout
             title="Open-Source GPU Infrastructure"
-            description="wattplane, open-source GPU power management for distributed fleets, and the pull requests we send to NVIDIA networking software, KAI Scheduler and run-ai."
+            description="WattPlane, open-source GPU power management for distributed fleets, and the pull requests we send to NVIDIA networking software, KAI Scheduler and run-ai."
         >
             <Navbar />
             <main>
@@ -57,13 +57,13 @@ export default function OpenSource() {
                     </div>
                 </section>
 
-                {/* wattplane */}
+                {/* WattPlane */}
                 <section id="wattplane" className={styles.wattplane}>
                     <div className="bz-container">
                         <div className={styles.card}>
                             <div className={styles.cardText}>
                                 <div className={styles.cardHead}>
-                                    <h2 className={styles.cardTitle}>wattplane</h2>
+                                    <h2 className={styles.cardTitle}>WattPlane</h2>
                                     <span className={styles.badge}>IN DEVELOPMENT</span>
                                 </div>
                                 <p className={styles.cardBody}>GPU power management for distributed fleets. It sits between the energy system and the GPUs, and sets each GPU's power from what the site can supply.</p>

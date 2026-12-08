@@ -20,7 +20,7 @@
     max-width: 62ch;
 }
 
-/* ---- wattplane card ---- */
+/* ---- WattPlane card ---- */
 .wattplane {
     padding: 0 0 72px;
     /* The sticky navbar is 68px plus a 1px border. */
