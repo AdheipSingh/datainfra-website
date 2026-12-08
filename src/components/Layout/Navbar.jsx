@@ -72,6 +72,8 @@ function SolutionsMenu({ item, location }) {
     // True while the menu is open only because a mouse is over it.
     const openedByHover = useRef(false)
 
+    // On either solution page the button is the active item, so it carries
+    // aria-current="page" as every other active item does (brief 4.1).
     const active = item.children.some((c) => isActive(location.pathname, c.to))
 
     const cancelClose = () => {
@@ -146,6 +148,7 @@ function SolutionsMenu({ item, location }) {
                 ref={buttonRef}
                 type="button"
                 className={clsx(styles.link, styles.menuButton, active && styles.active)}
+                aria-current={active ? "page" : undefined}
                 aria-expanded={open}
                 aria-controls={SOLUTIONS_MENU_ID}
                 onClick={onClick}
@@ -194,6 +197,7 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
 
     // Close the sheet on Escape, and when the window grows past the phone
     // menu (a tablet turned to landscape), so the page never stays locked.
+    // Focus leaving the header closes it too (onHeaderBlur below).
     useEffect(() => {
         if (!mobileOpen) return undefined
         const query = window.matchMedia(`(max-width: ${ctaFitsBar ? 960 : 1080}px)`)
@@ -224,8 +228,16 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
 
     const closeSheet = () => setMobileOpen(false)
 
+    // Close the sheet when keyboard focus leaves the header, as the
+    // Solutions menu does, so focus never lands on page content the open
+    // sheet covers.
+    const headerRef = useRef(null)
+    const onHeaderBlur = (e) => {
+        if (mobileOpen && e.relatedTarget && !headerRef.current?.contains(e.relatedTarget)) setMobileOpen(false)
+    }
+
     return (
-        <header className={clsx(styles.nav, !ctaFitsBar && styles.navLong)}>
+        <header ref={headerRef} className={clsx(styles.nav, !ctaFitsBar && styles.navLong)} onBlur={onHeaderBlur}>
             <div className={clsx("bz-container", styles.bar)}>
                 <div className={styles.left}>
                     <Link to="/" className={styles.brand} aria-label="BaaZ home">

@@ -158,6 +158,8 @@
     margin: -3px;
 }
 
+/* Decorative, like the four layers above it: aria-hidden and
+   pointer-events: none (brief 4.2), so the faint logo cannot be dragged. */
 .wordmark {
     box-sizing: border-box;
     max-width: var(--bz-container);
@@ -165,6 +167,7 @@
     padding: 8px var(--bz-gutter) 0;
     height: 150px;
     overflow: hidden;
+    pointer-events: none;
 }
 .wordmark img {
     display: block;
