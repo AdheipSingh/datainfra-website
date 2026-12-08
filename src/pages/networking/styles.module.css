@@ -1,5 +1,107 @@
-/* /networking: page-specific styles on top of the shared landing look
-   (src/components/Landing/styles.module.css). */
+/* /networking on the dark tokens. Same sections and layout as before; the
+   type comes from the bz- classes, colors only from the --bz-* tokens.
+   Phone is below 640px, as in custom.css. */
+
+.page p {
+    margin: 0;
+}
+
+/* ---- Opening ---- */
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 88px 0 80px;
+}
+
+/* A faint grid behind the opening, fading out from the top. The mask only
+   reads alpha, so its color does not matter. */
+.hero::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 520px;
+    background-image: linear-gradient(var(--bz-line) 1px, transparent 1px), linear-gradient(90deg, var(--bz-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 68%);
+    mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 68%);
+    pointer-events: none;
+}
+
+.heroInner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+
+.heroCopy {
+    max-width: 1040px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 22px;
+}
+
+.h1Line {
+    display: block;
+}
+
+.accentLine {
+    color: var(--bz-accent);
+}
+
+.lead {
+    max-width: 64ch;
+    text-wrap: pretty;
+}
+
+/* ---- Sections ---- */
+.section {
+    padding: 80px 0;
+}
+
+.sectionAlt {
+    padding: 80px 0;
+    background: var(--bz-panel-deep);
+    border-top: 1px solid var(--bz-line);
+    border-bottom: 1px solid var(--bz-line);
+}
+
+.stack {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+}
+
+.head {
+    max-width: 760px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.balance {
+    text-wrap: balance;
+}
+
+.page .sub {
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+/* The networking drawing is made for a white page (brief 7.3). */
+.figurePanel {
+    box-sizing: border-box;
+    padding: 16px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: #F3F5F8;
+}
 
 /* ---- Each kind of traffic: a table on desktop, a card per row on a phone ---- */
 .trafficWrap {
@@ -10,6 +112,9 @@
 
 .traffic {
     overflow: hidden;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
 }
 
 .trafficHead,
@@ -20,11 +125,12 @@
 
 .trafficHead span,
 .cellLabel {
-    font-family: var(--font-mono);
+    font-family: var(--bz-mono);
     font-size: 12px;
+    line-height: normal;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--bz-faint);
 }
 
 .trafficHead span {
@@ -33,12 +139,12 @@
 
 .trafficHead span + span,
 .trafficCell {
-    border-left: 1px solid var(--line);
+    border-left: 1px solid var(--bz-line);
 }
 
 .trafficRow > div {
     padding: 26px 24px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--bz-line);
 }
 
 .trafficName {
@@ -47,24 +153,19 @@
     gap: 12px;
 }
 
-.trafficName h3 {
-    margin: 0;
-    font-size: 21px;
-    line-height: 1.3;
-    font-weight: 600;
-}
-
 .trafficTag {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-family: var(--font-mono);
+    font-family: var(--bz-mono);
     font-size: 12px;
+    line-height: normal;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--text-3);
+    color: var(--bz-faint);
 }
 
+/* The traffic number: dark text on the accent (brief 3.3). */
 .num {
     display: inline-flex;
     align-items: center;
@@ -73,9 +174,9 @@
     width: 28px;
     height: 28px;
     border-radius: 999px;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-sans);
+    background: var(--bz-accent);
+    color: var(--bz-bg);
+    font-family: var(--bz-sans);
     font-size: 14px;
     font-weight: 600;
     letter-spacing: 0;
@@ -85,21 +186,22 @@
     display: none;
 }
 
-.trafficCell p {
+.page .carries,
+.page .needs {
     font-size: 16px;
     line-height: 1.55;
-    color: var(--text-2);
+    color: var(--bz-quiet);
 }
 
-.trafficCell p.needs {
-    color: var(--text);
+.page .needs {
+    color: var(--bz-ink);
     font-weight: 500;
 }
 
-.note.note {
+.page .note {
     font-size: 16px;
     line-height: 1.55;
-    color: var(--text-2);
+    color: var(--bz-quiet);
 }
 
 /* ---- What we configure ---- */
@@ -110,10 +212,14 @@
 }
 
 .layer {
+    box-sizing: border-box;
     padding: 28px;
     display: flex;
     flex-direction: column;
     gap: 20px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
 }
 
 .layerHead {
@@ -122,27 +228,33 @@
     gap: 8px;
 }
 
-.layerHead h3 {
-    margin: 0;
-    font-size: 21px;
-    line-height: 1.3;
-    font-weight: 600;
+.cardLabel {
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: normal;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bz-accent);
 }
 
-.dots.dots {
+.dots {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+    margin: 0;
+    padding: 20px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--bz-line);
     font-size: 16px;
     line-height: 1.5;
+    color: var(--bz-quiet);
 }
 
 .dots li {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    margin: 0;
 }
 
 .dots li::before {
@@ -152,7 +264,7 @@
     height: 6px;
     margin-top: 9px;
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--bz-accent);
 }
 
 /* ---- The offer ---- */
@@ -161,14 +273,15 @@
 }
 
 .offer {
+    box-sizing: border-box;
     display: flex;
     flex-wrap: wrap;
     gap: 56px;
     align-items: center;
     padding: 56px;
-    border-radius: 20px;
-    background: #EEF3FF;
-    border: 1px solid rgba(25, 89, 255, 0.20);
+    border-radius: 16px;
+    border: 1px solid var(--bz-accent-line);
+    background: var(--bz-accent-wash);
 }
 
 .offerCopy {
@@ -179,53 +292,48 @@
     gap: 16px;
 }
 
-.offerTitle.offerTitle {
-    margin: 0;
-    font-size: 40px;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    font-weight: 700;
-}
-
-.offerCopy p {
+.page .offerText {
     font-size: 18px;
     line-height: 1.6;
-    color: #364152;
+    color: var(--bz-ink-2);
     max-width: 50ch;
 }
 
 .offerCard {
+    box-sizing: border-box;
     flex: 0 1 392px;
     min-width: 0;
     padding: 28px;
-    box-shadow: 0 1px 2px rgba(14, 20, 32, 0.04), 0 12px 32px rgba(14, 20, 32, 0.06);
     display: flex;
     flex-direction: column;
     gap: 20px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
 }
 
-.youGet.youGet {
+.youGet {
     margin: 0;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     font-weight: 500;
-    color: var(--text-3);
 }
 
-.checks.checks {
+.checks {
     display: flex;
     flex-direction: column;
     gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
     font-size: 16px;
     line-height: 1.5;
+    color: var(--bz-ink-2);
 }
 
 .checks li {
     display: flex;
     align-items: flex-start;
     gap: 12px;
+    margin: 0;
 }
 
 .checks svg {
@@ -233,7 +341,7 @@
     height: 20px;
     flex: 0 0 auto;
     margin-top: 2px;
-    color: var(--ok);
+    color: var(--bz-ok);
 }
 
 .offerButton {
@@ -250,42 +358,38 @@
 
 .listLabel {
     display: block;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-2);
     padding-bottom: 14px;
 }
 
-.rows.rows {
+.rows {
     display: flex;
     flex-direction: column;
-    border-bottom: 1px solid rgba(14, 20, 32, 0.12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-bottom: 1px solid var(--bz-line-2);
 }
 
 .rows li {
-    border-top: 1px solid rgba(14, 20, 32, 0.12);
+    margin: 0;
+    border-top: 1px solid var(--bz-line-2);
 }
 
-.rowLink {
+/* Links repeat their color under :hover so a tap never changes it; the
+   hover color is in the hover media query below. */
+.rowLink,
+.rowLink:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding: 17px 0;
-    color: var(--text);
+    color: var(--bz-ink);
+    text-decoration: none;
 }
 
-.rowLink:hover {
-    color: var(--accent-text);
-}
-
-.rowLink svg {
-    width: 16px;
-    height: 16px;
-    flex: 0 0 auto;
-    color: var(--text-3);
+.rowArrow {
+    color: var(--bz-faint);
 }
 
 .rowTitle {
@@ -305,14 +409,13 @@
     align-items: center;
     height: 22px;
     padding: 0 8px;
-    border: 1px solid rgba(14, 20, 32, 0.12);
+    border: 1px solid var(--bz-line-2);
     border-radius: 6px;
-    background: var(--bg);
-    font-family: var(--font-mono);
+    font-family: var(--bz-mono);
     font-size: 11px;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--text-2);
+    color: var(--bz-quiet);
 }
 
 .repoRow {
@@ -324,9 +427,9 @@
 
 .repo {
     flex: 0 0 148px;
-    font-family: var(--font-mono);
+    font-family: var(--bz-mono);
     font-size: 12px;
-    color: var(--text-2);
+    color: var(--bz-quiet);
 }
 
 .changes {
@@ -336,15 +439,13 @@
     line-height: 1.5;
 }
 
-.changes a {
-    color: var(--text);
+.change,
+.change:hover {
+    color: var(--bz-ink);
+    text-decoration: none;
 }
 
-.changes a:hover {
-    color: var(--accent-text);
-}
-
-.fullList.fullList {
+.page .fullList {
     margin-top: 16px;
     display: flex;
     flex-wrap: wrap;
@@ -352,27 +453,60 @@
     gap: 6px 14px;
     font-size: 15px;
     line-height: 1.55;
-    color: var(--text-2);
-}
-
-.fullListLink {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-weight: 600;
-}
-
-.fullListLink svg {
-    width: 15px;
-    height: 15px;
+    color: var(--bz-quiet);
 }
 
 /* ---- Closing: the button alone ---- */
-.closingBig.closingBig {
-    height: 60px;
-    padding: 0 30px;
-    border-radius: 12px;
-    font-size: 18px;
+.closing {
+    position: relative;
+    overflow: hidden;
+    padding: 72px 0;
+    background: var(--bz-panel);
+}
+
+.closing::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(var(--bz-line) 1px, transparent 1px), linear-gradient(90deg, var(--bz-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    -webkit-mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 70%);
+    mask-image: radial-gradient(ellipse at 50% 100%, #000 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.closingInner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* ---- Hover and focus ---- */
+.rows .rowLink:focus-visible,
+.changes .change:focus-visible {
+    color: var(--bz-accent-soft);
+}
+
+.rows .rowLink:focus-visible .rowArrow {
+    color: var(--bz-accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rows .rowLink:hover,
+    .changes .change:hover,
+    .rowLink:hover .rowArrow {
+        color: var(--bz-accent-soft);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rowLink,
+    .rowArrow,
+    .change {
+        transition: color 150ms ease;
+    }
 }
 
 /* ---- Tablet and phone ---- */
@@ -387,9 +521,34 @@
     }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 639px) {
+    .hero {
+        padding: 40px 0 44px;
+    }
+
+    .heroInner,
+    .heroCopy {
+        align-items: stretch;
+        text-align: left;
+        gap: 20px;
+    }
+
+    .section,
+    .sectionAlt {
+        padding: 56px 0;
+    }
+
+    .stack {
+        gap: 28px;
+    }
+
+    .page .sub {
+        font-size: 17px;
+    }
+
     .traffic {
         border: 0;
+        border-radius: 0;
         background: transparent;
         overflow: visible;
         display: flex;
@@ -404,14 +563,14 @@
     .trafficRow {
         display: flex;
         flex-direction: column;
-        border: 1px solid var(--line);
-        border-radius: 14px;
-        background: var(--bg);
+        border: 1px solid var(--bz-line-2);
+        border-radius: 12px;
+        background: var(--bz-panel);
     }
 
     .trafficRow > div {
         padding: 18px 20px;
-        border-top: 1px solid var(--line);
+        border-top: 1px solid var(--bz-line);
     }
 
     .trafficRow > div:first-child {
@@ -439,11 +598,7 @@
         gap: 28px;
     }
 
-    .offerTitle.offerTitle {
-        font-size: 30px;
-    }
-
-    .offerCopy p {
+    .page .offerText {
         font-size: 17px;
     }
 
@@ -456,9 +611,7 @@
         flex: none;
     }
 
-    .closingBig.closingBig {
-        width: 100%;
-        height: 56px;
-        font-size: 17px;
+    .closing {
+        padding: 56px 0;
     }
 }
