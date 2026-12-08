@@ -14,7 +14,7 @@ const NAV_LINKS = [
         { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
         { label: "Networking for GPU clusters", to: "/networking" },
     ]},
-    { label: "wattplane", to: "/open-source#wattplane" },
+    { label: "WattPlane", to: "/open-source#wattplane" },
     { label: "Open source", to: "/open-source" },
     { label: "Blog", to: "/blog" },
     { label: "About", to: "/about" },
@@ -27,7 +27,7 @@ export const DEFAULT_CTA = { label: "Talk to us", href: BOOKING_URL }
 const SOLUTIONS_MENU_ID = "nav-solutions-menu"
 const CLOSE_DELAY_MS = 120
 
-// wattplane is an anchor on Open source, so it is never the active item.
+// WattPlane is an anchor on Open source, so it is never the active item.
 function isActive(pathname, to) {
     if (to.includes("#")) return false
     return pathname === to || pathname.startsWith(to + "/")

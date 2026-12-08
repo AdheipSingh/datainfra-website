@@ -11,10 +11,9 @@ const COLUMNS = [
     {
         heading: "Services",
         links: [
-            { label: "Power and cooling", to: "/services#power-and-cooling" },
-            { label: "Racks and GPU systems", to: "/services#racks-and-gpu-systems" },
+            { label: "Bare metal and GPU systems", to: "/services#bare-metal-and-gpu-systems" },
             { label: "Network and platform", to: "/services#network-and-platform" },
-            { label: "Workloads", to: "/services#workloads" },
+            { label: "Training and inference", to: "/services#workloads" },
         ],
     },
     {
@@ -27,7 +26,7 @@ const COLUMNS = [
     {
         heading: "Software",
         links: [
-            { label: "wattplane", to: "/open-source#wattplane" },
+            { label: "WattPlane", to: "/open-source#wattplane" },
             { label: "Open source", to: "/open-source" },
             { label: "GitHub", href: GITHUB_URL },
         ],
@@ -86,7 +85,7 @@ export default function Footer() {
                     <div className={styles.brand}>
                         <img className={styles.logo} src="/img/logo-white.png" alt="BaaZ" width="109" height="28" />
                         <p className={styles.tagline}>
-                            Distributed GPU compute at energy sites: GPU pods, their power, cooling and noise, and the software that runs them.
+                            Distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.
                         </p>
                         <TalkToUs variant="ghost" small />
                     </div>
