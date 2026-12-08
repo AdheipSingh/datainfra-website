@@ -7,9 +7,9 @@ import TerminalWindow from "@site/src/components/TerminalWindow/index.jsx"
 export default function GoInstallation({ children }) {
     return (
         <div className={styles.main}>
-            <div style={{ display: "flex", justifyContent: "center" }}>
+            <div className={styles.titleRow}>
                 {/* Title */}
-                <h1 style={{ fontSize: "2.25rem" }}>{children[0]}</h1>
+                <h1 className={styles.title}>{children[0]}</h1>
             </div>
 
             <Tabs className={styles.tabs}>
@@ -27,15 +27,7 @@ export default function GoInstallation({ children }) {
 // ** Styled Components
 function Select({ children }) {
     return (
-        <select
-            style={{
-                height: "50px",
-                borderRadius: "16px",
-                fontSize: "1rem",
-                padding: "14px",
-                border: "1px solid #c7c7c7",
-            }}
-        >
+        <select className={styles.select}>
             {children}
         </select>
     )
