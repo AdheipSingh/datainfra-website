@@ -138,6 +138,8 @@ export default function LayerStack() {
     const frameRef = useRef(null)
     const drawingRef = useRef(null)
     const mounted = useRef(false)
+    // The layer a mouse pointer is over (0 for none), whatever has focus.
+    const mouseOn = useRef(0)
 
     const scrollToDiagram = (behavior) => {
         if (frameRef.current) frameRef.current.scrollIntoView({ block: "center", behavior })
@@ -175,11 +177,22 @@ export default function LayerStack() {
     }
 
     const onEnter = (n) => (e) => {
-        if (e.pointerType === "mouse") setHover(n)
+        if (e.pointerType !== "mouse") return
+        mouseOn.current = n
+        setHover(n)
     }
-    const onLeave = (n) => () => setHover((h) => (h === n ? 0 : h))
+    const onLeave = (n) => () => {
+        if (mouseOn.current === n) mouseOn.current = 0
+        setHover((h) => (h === n ? 0 : h))
+    }
     const onFocus = (n) => (e) => {
         if (isKeyboardFocus(e.currentTarget)) setHover(n)
+    }
+    // Blur ends a hover that focus started, never one the mouse still holds.
+    // A click on a slab first blurs that layer's focused label button; ending
+    // the hover there would slide the slab out from under the click and lose it.
+    const onBlur = (n) => () => {
+        if (mouseOn.current !== n) setHover((h) => (h === n ? 0 : h))
     }
 
     // A card click changes nothing visible if the drawing is off screen, so
@@ -261,7 +274,7 @@ export default function LayerStack() {
                                         onPointerEnter={onEnter(l.n)}
                                         onPointerLeave={onLeave(l.n)}
                                         onFocus={onFocus(l.n)}
-                                        onBlur={onLeave(l.n)}
+                                        onBlur={onBlur(l.n)}
                                     />
                                 )
                             })}
@@ -309,7 +322,7 @@ export default function LayerStack() {
                                     onPointerEnter={onEnter(l.n)}
                                     onPointerLeave={onLeave(l.n)}
                                     onFocus={onFocus(l.n)}
-                                    onBlur={onLeave(l.n)}
+                                    onBlur={onBlur(l.n)}
                                 >
                                     <span className={styles.cardHead}>
                                         <span className={styles.cardNum}>{l.num}</span>
