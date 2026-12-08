@@ -8,7 +8,7 @@ export default function About() {
     return (
         <Layout
             title="About"
-            description="BaaZ is an engineering team for GPU infrastructure. We build distributed GPU compute at energy sites and write the software that manages its power."
+            description="BaaZ is an engineering team for GPU infrastructure: distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to models."
         >
             <Navbar />
             <main>
@@ -17,8 +17,8 @@ export default function About() {
                     <div className={`bz-container ${styles.openingInner}`}>
                         <span className="bz-eyebrow bz-eyebrow--accent">About BaaZ</span>
                         <h1 className={`bz-h1 ${styles.title}`}>An engineering team for GPU infrastructure.</h1>
-                        <p className={styles.intro}>We build distributed GPU compute at energy sites and write the software that manages its power. Whoever you meet on the first call works on the project.</p>
-                        <p className={styles.small}>Engineering from India. Site work through local partners.</p>
+                        <p className={styles.intro}>We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project.</p>
+                        <p className={styles.small}>Engineering from India.</p>
                     </div>
                 </section>
 
