@@ -260,11 +260,13 @@
     height: auto;
 }
 
+/* Decorative: a click on it falls through to the card link. */
 .gpuBadge {
     position: absolute;
     top: 12px;
     left: 12px;
     z-index: 1;
+    pointer-events: none;
     padding: 4px 8px;
     border: 1px solid var(--bz-line-strong);
     border-radius: 4px;
@@ -348,10 +350,12 @@
     color: var(--bz-quiet);
 }
 
-/* Tags sit above the card link */
+/* Tags sit above the card link. The row itself takes no pointer events,
+   so the gaps between tags fall through to the card link. */
 .tagsWrapper {
     position: relative;
     z-index: 1;
+    pointer-events: none;
     display: flex;
     flex-wrap: wrap;
     align-self: flex-start;
@@ -366,6 +370,7 @@
     align-items: center;
     height: 24px;
     padding: 0 10px;
+    pointer-events: auto;
     border: 1px solid var(--bz-line-2);
     border-radius: 999px;
     font-family: var(--bz-mono);

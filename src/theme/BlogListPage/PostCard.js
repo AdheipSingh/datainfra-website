@@ -47,7 +47,8 @@ export default function PostCard({ post, featured = false }) {
                 <div className={styles.dateInfo}>
                     <span>{formattedDate}</span>
                     <span className={styles.separator} aria-hidden="true">·</span>
-                    <span>{Math.floor(readingTime)} min read</span>
+                    {/* Rounded up, as the post page's header rounds it. */}
+                    <span>{Math.ceil(readingTime)} min read</span>
                 </div>
 
                 <h2 className={clsx(styles.cardTitle, featured && styles.cardTitleFeatured)}>
