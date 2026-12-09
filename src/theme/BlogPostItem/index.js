@@ -4,6 +4,7 @@ import ArticleEndBlock from "@site/src/components/ArticleEndBlock"
 import Head from "@docusaurus/Head"
 import { useBlogPost } from "@docusaurus/theme-common/internal"
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext"
+import styles from "./styles.module.css"
 
 // Tags whose posts should be excluded from search indexing.
 // Empty since 2026-09: the legacy SaaS/control-plane posts are full
@@ -117,7 +118,7 @@ function PostEndBlock() {
     )
 
     return (
-        <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 16px 48px" }}>
+        <div className={styles.endBlock}>
             <ArticleEndBlock tags={tags} currentUrl={metadata.permalink} />
         </div>
     )

@@ -1,0 +1,113 @@
+/* Post header: tag pills, H1, meta line. */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tag,
+.tag:hover {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 10px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 999px;
+    font-family: var(--bz-mono);
+    font-size: 12px;
+    line-height: 1;
+    color: var(--bz-faint);
+    text-decoration: none;
+}
+
+.tag:focus-visible {
+    border-color: var(--bz-line-strong);
+    color: var(--bz-ink);
+}
+
+.title {
+    margin: 0;
+    font-size: 44px;
+    line-height: 1.1;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: var(--bz-ink);
+}
+
+.title.titleList {
+    font-size: 28px;
+}
+
+.titleLink,
+.titleLink:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 10px;
+    font-family: var(--bz-mono);
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--bz-faint);
+}
+
+/* A separator dot stays with the item after it when the line wraps */
+.metaItem {
+    display: inline-flex;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.authorLink,
+.authorLink:hover {
+    color: var(--bz-faint);
+    text-decoration: none;
+}
+
+.authorLink:focus-visible {
+    color: var(--bz-ink);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .tag:hover {
+        border-color: var(--bz-line-strong);
+        color: var(--bz-ink);
+    }
+
+    .authorLink:hover {
+        color: var(--bz-ink);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .tag,
+    .authorLink {
+        transition: border-color 150ms ease, color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .header {
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .title {
+        font-size: 32px;
+    }
+}

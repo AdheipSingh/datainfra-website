@@ -1,0 +1,27 @@
+import React from "react"
+import clsx from "clsx"
+import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
+import ArrowIcon from "./ArrowIcon"
+
+/**
+ * The "Talk to us" button. Opens the booking page in a new tab.
+ *
+ * Props:
+ *   - variant: "primary" (accent, page openings and closings) or "ghost"
+ *     (outlined, the footer). Default "primary".
+ *   - small: 44px tall, 14px text (the footer). Default 48px, 15px.
+ *   - className: extra classes, for margins or layout.
+ */
+export default function TalkToUs({ variant = "primary", small = false, className }) {
+    return (
+        <a
+            href={BOOKING_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={clsx("bz-btn", `bz-btn--${variant}`, small && "bz-btn--sm", className)}
+        >
+            Talk to us
+            <ArrowIcon size={small ? 15 : 16} />
+        </a>
+    )
+}

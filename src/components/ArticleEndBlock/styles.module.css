@@ -4,41 +4,64 @@
 
 .cta {
     padding: 28px 32px;
-    background: #f7fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
 }
 
 .lead {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #1a365d;
-    margin-bottom: 8px;
+    margin: 0 0 8px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: var(--bz-ink);
 }
 
 .text {
-    color: #4a5568;
-    line-height: 1.6;
     margin: 0;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
 }
 
 .doorLine {
-    margin-top: 16px;
-    margin-bottom: 0;
-    color: #4a5568;
+    margin: 16px 0 0;
+    font-size: 16px;
+    color: var(--bz-quiet);
 }
 
-.doorLink {
-    font-weight: 600;
-    color: #2b6cb0;
-    text-decoration: none;
-}
-
+.doorLink,
 .doorLink:hover {
+    font-weight: 600;
+    color: var(--bz-accent-soft);
     text-decoration: underline;
+    text-decoration-color: rgba(157, 182, 255, 0.4);
+    text-underline-offset: 3px;
+}
+
+.doorLink:focus-visible {
+    text-decoration-color: currentColor;
 }
 
 .doorLinkPair {
     display: inline-block;
     margin-right: 24px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .doorLink:hover {
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .doorLink {
+        transition: text-decoration-color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .cta {
+        padding: 24px 20px;
+    }
 }

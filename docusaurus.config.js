@@ -40,13 +40,25 @@ const config = {
         locales: ["en"],
     },
 
-    // Self-hosted Geist (preloaded) + SEO tags
+    // Self-hosted Geist and Geist Mono (both preloaded) + SEO tags
     headTags: [
         {
             tagName: "link",
             attributes: {
                 rel: "preload",
                 href: "/fonts/Geist-Variable.woff2",
+                as: "font",
+                type: "font/woff2",
+                crossorigin: "anonymous",
+            },
+        },
+        // Geist Mono too: the mono eyebrows and labels use line-height
+        // normal, so a late swap would move the content below them.
+        {
+            tagName: "link",
+            attributes: {
+                rel: "preload",
+                href: "/fonts/GeistMono-Variable.woff2",
                 as: "font",
                 type: "font/woff2",
                 crossorigin: "anonymous",
@@ -122,9 +134,9 @@ const config = {
     themeConfig:
         /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
         ({
-            // Light-only. No colour-mode toggle.
+            // Dark only. No color-mode toggle.
             colorMode: {
-                defaultMode: "light",
+                defaultMode: "dark",
                 disableSwitch: true,
                 respectPrefersColorScheme: false,
             },
@@ -141,7 +153,7 @@ const config = {
                 },
                 {
                     name: "description",
-                    content: "BaaZ designs GPU data centers and builds the software that runs them: networking inside GPU clusters on Kubernetes, and distributed GPU compute at energy sites.",
+                    content: "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.",
                 },
                 {
                     property: "og:type",

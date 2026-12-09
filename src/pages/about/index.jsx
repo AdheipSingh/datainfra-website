@@ -1,36 +1,37 @@
 import React from "react"
 import Layout from "@theme/Layout"
-import Link from "@docusaurus/Link"
 import { Navbar } from "@site/src/components/Layout"
+import { TalkToUs } from "@site/src/components/ui"
 import styles from "./styles.module.css"
-
-const Arrow = () => (<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>)
 
 export default function About() {
     return (
         <Layout
             title="About"
-            description="BaaZ is a founder-led GPU infrastructure boutique. The engineer you talk to on the first call is the engineer doing the work."
+            description="BaaZ is an engineering team for GPU infrastructure: distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to models."
         >
             <Navbar />
-            <div className="site">
-                <main className={styles.main}>
-                    <div className="container">
-                        <div className={styles.row}>
-                            <h1 className={styles.title}>About BaaZ</h1>
-                            <p className={styles.intro}>BaaZ is a founder-led GPU infrastructure boutique. The engineer you talk to on the first call is the engineer doing the work. We have run these systems in production and we contribute to the software we run.</p>
-                        </div>
-                        <div id="partners" className={`${styles.row} ${styles.partners}`}>
-                            <h2 className={styles.subtitle}>Working with partners</h2>
-                            <p className={styles.body}>Integrators, resellers and GPU cloud providers bring us in for the layer between the hardware and the workloads, under their name or ours.</p>
-                        </div>
-                        <div className={`${styles.row} ${styles.action}`}>
-                            <span />
-                            <Link to="/contact" className={styles.talk}>Talk to us <Arrow /></Link>
+            <main>
+                {/* Opening */}
+                <section className={styles.opening}>
+                    <div className={`bz-container ${styles.openingInner}`}>
+                        <span className="bz-eyebrow bz-eyebrow--accent">About BaaZ</span>
+                        <h1 className={`bz-h1 ${styles.title}`}>An engineering team for GPU infrastructure.</h1>
+                        <p className={styles.intro}>We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project.</p>
+                        <p className={styles.small}>Engineering from India.</p>
+                    </div>
+                </section>
+
+                {/* Closing */}
+                <section className={styles.closing}>
+                    <div className="bz-container">
+                        <div className={styles.card}>
+                            <h2 className={styles.cardTitle}>Talk to the engineers who would build it.</h2>
+                            <TalkToUs />
                         </div>
                     </div>
-                </main>
-            </div>
+                </section>
+            </main>
         </Layout>
     )
 }

@@ -1,10 +1,12 @@
 import React from "react"
+import { ArrowIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 /**
  * ServiceCTA
  *
- * Dark-themed call-to-action banner for in-article / in-page placement.
+ * Call-to-action panel for in-article / in-page placement. The button is
+ * the site's primary button (bz-btn--primary: dark text on the accent).
  *
  * Props:
  *   - service?:  string  (short name of the relevant service, shown as eyebrow label)
@@ -29,11 +31,11 @@ export default function ServiceCTA({
             <p className={styles.text}>{text}</p>
             <a
                 href={link}
-                className={styles.button}
+                className="bz-btn bz-btn--primary"
                 {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
                 {buttonLabel}
-                <span className={styles.arrow} aria-hidden="true">→</span>
+                <ArrowIcon />
             </a>
         </aside>
     )

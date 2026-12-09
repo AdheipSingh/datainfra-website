@@ -1,0 +1,193 @@
+/* ============================================================
+   Footer, ported from the redesign's Footer design. Uses the
+   --bz-* tokens from custom.css. The decorative layers are
+   aria-hidden and take no pointer events.
+   ============================================================ */
+
+.footer {
+    position: relative;
+    width: 100%;
+    font-family: var(--bz-sans);
+    color: var(--bz-ink);
+    background: var(--bz-footer);
+    border-top: 1px solid var(--bz-line);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---- Decorative layers ---- */
+.dots,
+.glow,
+.hairline,
+.ringLarge,
+.ringSmall {
+    position: absolute;
+    pointer-events: none;
+}
+.dots {
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.10) 1px, transparent 1.2px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 55%);
+    mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.15), #000 55%);
+}
+.glow {
+    left: 0;
+    right: 0;
+    bottom: -180px;
+    height: 520px;
+    background: radial-gradient(ellipse 55% 60% at 50% 70%, rgba(91, 140, 255, 0.20), rgba(91, 140, 255, 0.06) 45%, transparent 72%);
+}
+.hairline {
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(91, 140, 255, 0.7) 50%, transparent);
+}
+.ringLarge,
+.ringSmall {
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.ringLarge {
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+}
+.ringSmall {
+    right: -40px;
+    top: -40px;
+    width: 260px;
+    height: 260px;
+}
+
+/* ---- Content ---- */
+.content {
+    position: relative;
+}
+.top {
+    box-sizing: border-box;
+    max-width: var(--bz-container);
+    margin: 0 auto;
+    padding: 64px var(--bz-gutter) 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px 64px;
+}
+
+.brand {
+    flex: 1.4 1 300px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+}
+.logo {
+    display: block;
+    height: 28px;
+    width: auto;
+}
+.tagline {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+.columns {
+    flex: 3 1 600px;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 32px;
+}
+.column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+}
+.heading {
+    font-family: var(--bz-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bz-faint);
+}
+
+/* Footer links: quiet, ink on hover. Each state repeats its color so the
+   global a:hover rule never changes it. */
+.link,
+.link:hover,
+.icon,
+.icon:hover {
+    color: var(--bz-quiet);
+    text-decoration: none;
+}
+.link:focus-visible,
+.icon:focus-visible { color: var(--bz-ink); }
+
+.bottom {
+    box-sizing: border-box;
+    max-width: var(--bz-container);
+    margin: 56px auto 0;
+    padding: 20px var(--bz-gutter);
+    border-top: 1px solid var(--bz-line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    font-size: 13px;
+    color: var(--bz-faint);
+}
+.bottomRight {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+/* 18px icons with a 24px target; the negative margin keeps the drawn spacing. */
+.icon {
+    display: inline-flex;
+    padding: 3px;
+    margin: -3px;
+}
+
+/* Decorative, like the four layers above it: aria-hidden and
+   pointer-events: none (brief 4.2), so the faint logo cannot be dragged. */
+.wordmark {
+    box-sizing: border-box;
+    max-width: var(--bz-container);
+    margin: 0 auto;
+    padding: 8px var(--bz-gutter) 0;
+    height: 150px;
+    overflow: hidden;
+    pointer-events: none;
+}
+.wordmark img {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.09;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .link:hover,
+    .icon:hover { color: var(--bz-ink); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .link,
+    .icon { transition: color 150ms ease; }
+}
+
+@media (max-width: 639px) {
+    .top { padding: 64px 20px 0; }
+    .bottom { padding: 20px; }
+    .wordmark { padding: 8px 20px 0; }
+}

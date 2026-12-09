@@ -1,0 +1,44 @@
+/* The home page system drawing (designs/Landing.dc.html, "The system"). */
+
+.system {
+    display: flex;
+    flex-direction: column;
+}
+
+.frame {
+    box-sizing: border-box;
+    padding: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    background: var(--bz-panel-deep);
+}
+
+.svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Only shown below 640px, where the frame scrolls. */
+.hint {
+    display: none;
+}
+
+/* Phone: the drawing would be too small to read, so the frame scrolls
+   sideways and keeps the drawing at 720px or wider. */
+@media (max-width: 639px) {
+    .frame {
+        overflow-x: auto;
+        padding: 20px;
+    }
+    .inner {
+        min-width: 720px;
+    }
+    .hint {
+        display: block;
+        margin: 12px 0 0;
+        font-size: 13px;
+        line-height: normal;
+        color: var(--bz-faint);
+    }
+}

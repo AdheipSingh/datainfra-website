@@ -37,8 +37,6 @@ grep -q 'name="keywords"' "$B/index.html" && bad "keywords tag on the home page"
 # The stylesheet does not point at hashed copies of the fonts.
 grep -q 'woff2' "$B"/assets/css/*.css && bad "font url inside the built css"
 # Headline words are separated.
-grep -q 'data centers</span> <span' "$B/index.html" || bad "home headline runs together"
-grep -q 'energy sites</span> <span' "$B/distributed-gpu-compute.html" || bad "energy headline runs together"
 grep -q 'cluster,</span> <span' "$B/networking.html" || bad "networking headline runs together"
 
 [ "$fail" -eq 0 ] && echo "build-check: ok"

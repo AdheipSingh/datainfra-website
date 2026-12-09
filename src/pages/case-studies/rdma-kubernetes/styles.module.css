@@ -1,0 +1,93 @@
+/* The RDMA case study on the dark tokens. The opening uses the bz- type
+   classes; the write-up keeps the .site prose styles, with its cards,
+   tables and figures moved onto the new tokens here. */
+
+/* ---- Opening ---- */
+.opening {
+    padding: 80px 0 56px;
+    border-bottom: 1px solid var(--bz-line);
+}
+
+.openingInner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.title {
+    max-width: 18ch;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--bz-mono);
+    font-size: 13px;
+    line-height: normal;
+    color: var(--bz-faint);
+}
+
+.breadcrumb svg {
+    width: 12px;
+    height: 12px;
+    flex: none;
+}
+
+/* Repeats its color under :hover so a tap never changes it. */
+.crumb,
+.crumb:hover {
+    color: var(--bz-faint);
+    text-decoration: none;
+}
+
+.breadcrumb .crumb:focus-visible {
+    color: var(--bz-ink);
+}
+
+/* ---- The write-up ---- */
+.body {
+    padding: 80px 0;
+    /* The write-up's cards, tables and figures draw their borders with
+       --line: here that is --bz-line-2 (cards on --bz-panel). */
+    --line: var(--bz-line-2);
+}
+
+/* Table header row on --bz-panel (brief 7.2). */
+.body table th {
+    background: var(--bz-panel);
+}
+
+/* Write-up H2s on the type scale (brief 3.2): 32px, 26px on a phone. The
+   section carries both .site and .body, so this beats .site .prose h2. */
+.body:global(.site) :global(.prose) h2 {
+    font-size: 32px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .breadcrumb .crumb:hover {
+        color: var(--bz-ink);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .crumb {
+        transition: color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .opening {
+        padding: 48px 0 36px;
+    }
+
+    .body {
+        padding: 56px 0;
+    }
+
+    .body:global(.site) :global(.prose) h2 {
+        font-size: 26px;
+    }
+}
