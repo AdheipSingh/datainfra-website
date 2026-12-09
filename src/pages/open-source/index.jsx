@@ -9,7 +9,6 @@ import styles from "./styles.module.css"
 // when it lands; one closed without a merge is not listed.
 const PULLS = [
     { project: "dsx-ai-factory/run-ai", n: 6638, title: "Negative gpu.deserved rejected when node pool quota is disabled", status: "Open", month: "Dec 2026" },
-    { project: "dsx-ai-factory/run-ai", n: 6620, title: "Cluster-scope requirement named in the 403 message for scheduling resets", status: "Open", month: "Dec 2026" },
     { project: "dsx-ai-factory/run-ai", n: 6492, title: "Frontend listens on IPv6 only where the host supports it", status: "Open", month: "Dec 2026" },
     { project: "dsx-ai-factory/run-ai", n: 6357, title: "DRA GPU components recognized in the node readiness check", status: "Open", month: "Dec 2026" },
     { project: "Mellanox/network-operator", n: 3770, title: "Unit tests across the state package", status: "Merged", month: "Nov 2026" },
@@ -37,7 +36,6 @@ const WATTPLANE = [
     { label: "Reads", value: "Energy systems over SunSpec and vendor register maps" },
     { label: "Sets", value: "Each GPU's power limit, within its own range" },
     { label: "Runs on", value: "Any Linux node; Kubernetes next" },
-    { label: "License", value: "Apache-2.0" },
 ]
 
 export default function OpenSource() {
@@ -64,10 +62,8 @@ export default function OpenSource() {
                             <div className={styles.cardText}>
                                 <div className={styles.cardHead}>
                                     <h2 className={styles.cardTitle}>WattPlane</h2>
-                                    <span className={styles.badge}>IN DEVELOPMENT</span>
                                 </div>
                                 <p className={styles.cardBody}>GPU power management for distributed fleets. It sits between the energy system and the GPUs, and sets each GPU's power from what the site can supply.</p>
-                                <p className={styles.cardNote}>The repository opens when the first version runs end to end.</p>
                             </div>
                             <dl className={styles.facts}>
                                 {WATTPLANE.map((f) => (

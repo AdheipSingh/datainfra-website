@@ -61,32 +61,11 @@
     color: var(--bz-ink);
 }
 
-.badge {
-    display: inline-flex;
-    align-items: center;
-    height: 26px;
-    padding: 0 10px;
-    border: 1px solid var(--bz-line-strong);
-    border-radius: 999px;
-    font-family: var(--bz-mono);
-    font-size: 11px;
-    line-height: normal;
-    letter-spacing: 0.08em;
-    color: var(--bz-ink-2);
-}
-
 .cardBody {
     margin: 0;
     font-size: 17px;
     line-height: 1.6;
     color: var(--bz-ink-2);
-}
-
-.cardNote {
-    margin: 0;
-    font-size: 14px;
-    line-height: normal;
-    color: var(--bz-quiet);
 }
 
 .facts {

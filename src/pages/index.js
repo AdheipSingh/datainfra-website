@@ -220,7 +220,7 @@ export default function Home() {
                 <section className="bz-section">
                     <div className={clsx("bz-container", styles.wattplane)}>
                         <div className={styles.wattplaneText}>
-                            <span className="bz-eyebrow">Open source · in development</span>
+                            <span className="bz-eyebrow">Open source</span>
                             <h2 className="bz-h2 bz-h2--40">WattPlane</h2>
                             <p className={styles.body}>GPU power management for distributed fleets. Each GPU gets the power its site can spare, adjusted as supply, heat and load change.</p>
                             <div className={styles.reading}>
