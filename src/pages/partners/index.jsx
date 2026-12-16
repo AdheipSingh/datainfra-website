@@ -6,8 +6,7 @@ import { ArrowIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 // Each partner: what they do, their logo (shown on a light plate, as drawn),
-// who leads it, with a link to their LinkedIn profile, and, where we have
-// it, their site. A partner without a site has no Visit link.
+// who leads it, with a link to their LinkedIn profile, and their site.
 const PARTNERS = [
     {
         area: "Site management and cooling",
@@ -15,6 +14,7 @@ const PARTNERS = [
         logo: { src: "/img/partners/factryze.png", width: 181, height: 26 },
         body: "Data center planning, cooling and chilling, and site management for GPU deployments.",
         lead: { name: "Akash Borate", url: "https://www.linkedin.com/in/akashborate/" },
+        url: "https://factryze.ai/",
     },
     {
         area: "Observability",
@@ -22,7 +22,7 @@ const PARTNERS = [
         logo: { src: "/img/partners/parseable.png", width: 195, height: 30 },
         body: "Observability data lake for agents, apps and systems.",
         lead: { name: "Nitish Tiwari", url: "https://www.linkedin.com/in/tiwarinitish/" },
-        url: "https://www.parseable.com",
+        url: "https://www.parseable.com/",
     },
 ]
 
