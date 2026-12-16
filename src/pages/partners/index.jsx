@@ -20,7 +20,7 @@ const PARTNERS = [
         area: "Observability",
         name: "Parseable",
         logo: { src: "/img/partners/parseable.png", width: 195, height: 30 },
-        body: "Logs, metrics and traces from the whole cluster, in one place.",
+        body: "Observability data lake for agents, apps and systems.",
         lead: { name: "Nitish Tiwari", url: "https://www.linkedin.com/in/tiwarinitish/" },
         url: "https://www.parseable.com",
     },
