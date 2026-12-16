@@ -209,10 +209,6 @@ export default function Home() {
                                 </li>
                             ))}
                         </ol>
-                        <p className={styles.note}>
-                            <span className={styles.noteDot} aria-hidden="true" />
-                            WattPlane runs at every site, from the first pod to the whole fleet.
-                        </p>
                     </div>
                 </section>
 

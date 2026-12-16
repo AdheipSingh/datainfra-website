@@ -86,27 +86,6 @@
     color: #FFFFFF;
 }
 
-.wattplane {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0;
-    padding: 14px 18px;
-    border: 1px solid var(--bz-accent-line);
-    border-radius: 10px;
-    background: var(--bz-accent-wash-2);
-    font-size: 14px;
-    color: var(--bz-ink-2);
-}
-
-.wattplaneDot {
-    flex: 0 0 auto;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--bz-accent);
-}
-
 /* ---- The five stages ---- */
 /* The sticky navbar is 68px plus a 1px border. */
 .stage {

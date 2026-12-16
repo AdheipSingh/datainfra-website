@@ -155,10 +155,6 @@ export default function DistributedGpuCompute() {
                                 </li>
                             ))}
                         </ol>
-                        <p className={styles.wattplane}>
-                            <span className={styles.wattplaneDot} aria-hidden="true" />
-                            WattPlane runs at every site, from the first pod to the whole fleet.
-                        </p>
                     </div>
                 </section>
 

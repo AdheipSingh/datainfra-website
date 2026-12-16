@@ -274,28 +274,6 @@
     color: var(--bz-quiet);
 }
 
-.note {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0;
-    padding: 16px 20px;
-    border: 1px solid var(--bz-accent-line);
-    border-radius: 12px;
-    background: var(--bz-accent-wash-2);
-    font-size: 14px;
-    line-height: normal;
-    color: var(--bz-ink-2);
-}
-
-.noteDot {
-    flex: 0 0 auto;
-    width: 8px;
-    height: 8px;
-    border-radius: 999px;
-    background: var(--bz-accent);
-}
-
 /* WattPlane */
 .wattplane {
     display: flex;
