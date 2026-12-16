@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from "react"
 import clsx from "clsx"
 import { useLocation } from "@docusaurus/router"
-import { LAYER_ART, SPINE, WATTPLANE_LABEL } from "./StackArt"
+import { BASE_ART, LAYER_ART, SPINE, WATTPLANE_LABEL } from "./StackArt"
 import styles from "./styles.module.css"
 
 /**
  * The interactive stack on /services: an isometric GPU cluster drawn as
- * three slabs, and the three layer cards below it. Both are controls over one
+ * three slabs on a dashed, partner-led base, and the three layer cards below
+ * it. Both are controls over one
  * shared state, so hovering or selecting either one moves the other.
  *
  * - active: 0 (nothing pulled out) or 1 to 3. Selecting a layer pulls it
@@ -61,15 +62,23 @@ export const LAYERS = [
 ]
 
 const SVG_LABEL =
-    "A GPU cluster as three stacked layers: bare metal and GPU systems at the base, then network and platform, then training and inference workloads on top, with WattPlane managing power through every layer"
+    "A GPU cluster as three stacked layers: bare metal and GPU systems, then network and platform, then training and inference workloads on top, with WattPlane managing power through all three. Under them, drawn with a dashed outline, a partner-led base: site and cooling"
+
+// The partner-led base sits one layer below layer 1. It is not a control.
+const BASE = {
+    anchor: 478.5,
+    tag: "PARTNER-LED",
+    name: "Site and cooling",
+    line: "Data center planning, cooling and chilling, site management",
+}
 
 // Below 720px the in-drawing labels would be about 5px tall, so they are
 // hidden (CSS) and the drawing is framed on the slabs alone.
 const PHONE_QUERY = "(max-width: 719px)"
-const VIEWBOX_DESKTOP = "0 0 1136 560"
-const VIEWBOX_PHONE = "100 24 480 520"
+const VIEWBOX_DESKTOP = "0 0 1136 660"
+const VIEWBOX_PHONE = "100 24 480 620"
 const VIEW_W = 1136
-const VIEW_H = 560
+const VIEW_H = 660
 
 const REST_HINT = "Select a layer to pull it out."
 const hintFor = (n) => (n ? `${LAYERS[n - 1].num} ${LAYERS[n - 1].name}. Select it again to put it back.` : REST_HINT)
@@ -227,6 +236,19 @@ export default function LayerStack() {
                                 fontFamily="Geist, Inter, system-ui, sans-serif"
                             >
                                 {SPINE}
+                                {/* Moves down and fades with the layers above it while one is out. */}
+                                <g
+                                    className={styles.base}
+                                    style={{ transform: `translate(0px, ${active ? 44 : 0}px)`, opacity: active ? 0.28 : 1 }}
+                                >
+                                    {BASE_ART}
+                                    <g className={styles.label}>
+                                        <line className={styles.leader} x1="500" y1={BASE.anchor} x2="556" y2={BASE.anchor} strokeWidth="1" strokeDasharray="4 4" />
+                                        <text x="572" y={BASE.anchor - 16} fontSize="12" letterSpacing="1" fill="var(--bz-quiet)" fontFamily="Geist Mono, ui-monospace, monospace">{BASE.tag}</text>
+                                        <text className={styles.name} x="572" y={BASE.anchor + 4} fontSize="18" fontWeight="600">{BASE.name}</text>
+                                        <text x="572" y={BASE.anchor + 25} fontSize="13" fill="var(--bz-quiet)">{BASE.line}</text>
+                                    </g>
+                                </g>
                                 {LAYERS.map((l) => {
                                     const s = states[l.n]
                                     return (

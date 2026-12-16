@@ -7,29 +7,32 @@ import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
 
-// Services, the Solutions menu with its two pages, then software and company.
+// Services, then three menus grouped as the footer's columns are:
+// Solutions, Software and Company.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
     { label: "Solutions", children: [
         { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
         { label: "Networking for GPU clusters", to: "/networking" },
     ]},
-    { label: "WattPlane", to: "/open-source#wattplane" },
-    { label: "Open source", to: "/open-source" },
-    { label: "Blog", to: "/blog" },
-    { label: "About", to: "/about" },
+    { label: "Software", children: [
+        { label: "WattPlane", to: "/wattplane" },
+        { label: "Open source", to: "/open-source" },
+    ]},
+    { label: "Company", children: [
+        { label: "About", to: "/about" },
+        { label: "Partners", to: "/partners" },
+        { label: "Blog", to: "/blog" },
+    ]},
 ]
 
 // The menu button: "Talk to us", opens the booking page in a new tab.
 // /networking passes its own ("Book a GPU Cluster Audit").
 export const DEFAULT_CTA = { label: "Talk to us", href: BOOKING_URL }
 
-const SOLUTIONS_MENU_ID = "nav-solutions-menu"
 const CLOSE_DELAY_MS = 120
 
-// WattPlane is an anchor on Open source, so it is never the active item.
 function isActive(pathname, to) {
-    if (to.includes("#")) return false
     return pathname === to || pathname.startsWith(to + "/")
 }
 
@@ -59,12 +62,12 @@ function CtaLink({ cta, className, onClick }) {
 }
 
 /**
- * Solutions: a disclosure menu with the two solution pages.
+ * A disclosure menu for one group of pages (Solutions, Software, Company).
  * Opens on click or tap, Enter or Space, and on hover with a mouse. Closes
  * on Escape (focus returns to the button), a press outside, focus leaving
  * the menu, choosing an item, and a route change.
  */
-function SolutionsMenu({ item, location }) {
+function NavMenu({ item, location }) {
     const [open, setOpen] = useState(false)
     const wrapRef = useRef(null)
     const buttonRef = useRef(null)
@@ -72,9 +75,10 @@ function SolutionsMenu({ item, location }) {
     // True while the menu is open only because a mouse is over it.
     const openedByHover = useRef(false)
 
-    // On either solution page the button is the active item, so it carries
+    // On any page in the menu the button is the active item, so it carries
     // aria-current="page" as every other active item does (brief 4.1).
     const active = item.children.some((c) => isActive(location.pathname, c.to))
+    const menuId = `nav-${item.label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-menu`
 
     const cancelClose = () => {
         clearTimeout(closeTimer.current)
@@ -150,13 +154,13 @@ function SolutionsMenu({ item, location }) {
                 className={clsx(styles.link, styles.menuButton, active && styles.active)}
                 aria-current={active ? "page" : undefined}
                 aria-expanded={open}
-                aria-controls={SOLUTIONS_MENU_ID}
+                aria-controls={menuId}
                 onClick={onClick}
             >
                 {item.label}
                 <ChevronIcon className={styles.chevron} />
             </button>
-            <div id={SOLUTIONS_MENU_ID} className={clsx(styles.panel, open && styles.panelOpen)}>
+            <div id={menuId} className={clsx(styles.panel, open && styles.panelOpen)}>
                 {item.children.map((c) => {
                     const current = isActive(location.pathname, c.to)
                     return (
@@ -229,7 +233,7 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
     const closeSheet = () => setMobileOpen(false)
 
     // Close the sheet when keyboard focus leaves the header, as the
-    // Solutions menu does, so focus never lands on page content the open
+    // dropdown menus do, so focus never lands on page content the open
     // sheet covers.
     const headerRef = useRef(null)
     const onHeaderBlur = (e) => {
@@ -241,12 +245,12 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
             <div className={clsx("bz-container", styles.bar)}>
                 <div className={styles.left}>
                     <Link to="/" className={styles.brand} aria-label="BaaZ home">
-                        <img src="/img/logo-white.png" alt="" width="101" height="26" />
+                        <img src="/img/logo-mark-white.png" alt="" width="59" height="28" />
                     </Link>
 
                     <nav className={styles.links} aria-label="Primary">
                         {NAV_LINKS.map((l) => {
-                            if (l.children) return <SolutionsMenu key={l.label} item={l} location={location} />
+                            if (l.children) return <NavMenu key={l.label} item={l} location={location} />
                             const current = isActive(location.pathname, l.to)
                             return (
                                 <Link

@@ -17,6 +17,83 @@
     max-width: 56ch;
 }
 
+/* Partner-led: a dashed box, like the base in the drawing */
+.partnerSection {
+    padding: 0 0 72px;
+}
+.partnerBox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 28px 64px;
+    padding: 40px;
+    border: 1px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 16px;
+}
+.partnerText {
+    flex: 1 1 320px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.partnerTag {
+    align-self: flex-start;
+    padding: 6px 10px;
+    border: 1px solid var(--bz-line-strong);
+    border-radius: 6px;
+    font-family: var(--bz-mono);
+    font-size: 11px;
+    line-height: normal;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--bz-ink-2);
+}
+.partnerTitle {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+.partnerLink {
+    align-self: flex-start;
+    margin-top: 4px;
+}
+.partnerRows {
+    flex: 1.6 1 480px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+}
+.partnerRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--bz-line-2);
+}
+.partnerRow:last-child {
+    border-bottom: 1px solid var(--bz-line-2);
+}
+.partnerRowTitle {
+    flex: 0 0 210px;
+    margin: 0;
+    font-size: 16px;
+    line-height: normal;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+.partnerRowText {
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
 /* Solution teaser: the whole card is one link */
 .solutionSection {
     padding: 0 0 72px;
@@ -121,5 +198,14 @@
 @media (max-width: 639px) {
     .closingTitle {
         font-size: 26px;
+    }
+    .partnerBox {
+        padding: 28px 24px;
+    }
+    .partnerTitle {
+        font-size: 26px;
+    }
+    .partnerRows {
+        flex-basis: 100%;
     }
 }

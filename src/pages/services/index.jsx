@@ -8,6 +8,13 @@ import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
 import LayerStack from "@site/src/components/LayerStack"
 import styles from "./styles.module.css"
 
+// Work around the cluster that partners lead.
+const PARTNER_LED = [
+    { title: "Data center planning", body: "Layout, power and capacity, planned before the hardware arrives." },
+    { title: "Cooling and chilling", body: "Air and liquid cooling sized for the density of the GPUs." },
+    { title: "Site management", body: "Day-to-day running of the site once it is live." },
+]
+
 export default function Services() {
     return (
         <Layout
@@ -32,6 +39,30 @@ export default function Services() {
 
                 {/* The stack, and the three layers */}
                 <LayerStack />
+
+                {/* Partner-led: the base under the stack */}
+                <section className={styles.partnerSection}>
+                    <div className="bz-container">
+                        <div className={styles.partnerBox}>
+                            <div className={styles.partnerText}>
+                                <span className={styles.partnerTag}>Partner-led</span>
+                                <h2 className={styles.partnerTitle}>The site around the cluster.</h2>
+                                <Link className={clsx("bz-link-arrow", styles.partnerLink)} to="/partners">
+                                    See our partners
+                                    <ArrowIcon />
+                                </Link>
+                            </div>
+                            <div className={styles.partnerRows}>
+                                {PARTNER_LED.map((r) => (
+                                    <div key={r.title} className={styles.partnerRow}>
+                                        <h3 className={styles.partnerRowTitle}>{r.title}</h3>
+                                        <p className={styles.partnerRowText}>{r.body}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
 
                 {/* Solution */}
                 <section className={styles.solutionSection}>

@@ -26,7 +26,7 @@ const COLUMNS = [
     {
         heading: "Software",
         links: [
-            { label: "WattPlane", to: "/open-source#wattplane" },
+            { label: "WattPlane", to: "/wattplane" },
             { label: "Open source", to: "/open-source" },
             { label: "GitHub", href: GITHUB_URL },
         ],
@@ -35,6 +35,7 @@ const COLUMNS = [
         heading: "Company",
         links: [
             { label: "About", to: "/about" },
+            { label: "Partners", to: "/partners" },
             { label: "Blog", to: "/blog" },
             { label: "Contact", to: "/contact" },
             { label: "LinkedIn", href: LINKEDIN_URL },
@@ -83,7 +84,7 @@ export default function Footer() {
             <div className={styles.content}>
                 <div className={styles.top}>
                     <div className={styles.brand}>
-                        <img className={styles.logo} src="/img/logo-white.png" alt="BaaZ" width="109" height="28" />
+                        <img className={styles.logo} src="/img/logo-mark-white.png" alt="BaaZ" width="67" height="32" />
                         <p className={styles.tagline}>
                             Distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.
                         </p>
@@ -113,9 +114,9 @@ export default function Footer() {
                     </div>
                 </div>
 
-                {/* The large wordmark, clipped to 150px */}
+                {/* The large mark, clipped to 150px */}
                 <div aria-hidden="true" className={styles.wordmark}>
-                    <img src="/img/logo-white.png" alt="" width="490" height="126" loading="lazy" />
+                    <img src="/img/logo-mark-white.png" alt="" width="234" height="111" loading="lazy" />
                 </div>
             </div>
         </footer>

@@ -19,6 +19,8 @@ chk "$BASE/services" 200
 chk "$BASE/distributed-gpu-compute" 200
 chk "$BASE/case-studies/rdma-kubernetes" 200
 chk "$BASE/open-source" 200
+chk "$BASE/wattplane" 200
+chk "$BASE/partners" 200
 chk "$BASE/contact" 200
 chk "$BASE/blog" 200
 chk "$BASE/blog/rss.xml" 200
@@ -39,7 +41,6 @@ done <<'EOF'
 /services/gpu-monitoring /networking
 /case-studies /networking#open-source
 /audit /networking#audit
-/partners /about
 /solutions /distributed-gpu-compute
 /solutions/distributed-gpu-compute-energy-sites /distributed-gpu-compute
 /energy /distributed-gpu-compute

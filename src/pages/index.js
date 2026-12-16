@@ -209,10 +209,6 @@ export default function Home() {
                                 </li>
                             ))}
                         </ol>
-                        <p className={styles.note}>
-                            <span className={styles.noteDot} aria-hidden="true" />
-                            WattPlane runs at every site, from the first pod to the whole fleet.
-                        </p>
                     </div>
                 </section>
 
@@ -220,7 +216,7 @@ export default function Home() {
                 <section className="bz-section">
                     <div className={clsx("bz-container", styles.wattplane)}>
                         <div className={styles.wattplaneText}>
-                            <span className="bz-eyebrow">Open source</span>
+                            <span className="bz-eyebrow">Built by BaaZ</span>
                             <h2 className="bz-h2 bz-h2--40">WattPlane</h2>
                             <p className={styles.body}>GPU power management for distributed fleets. Each GPU gets the power its site can spare, adjusted as supply, heat and load change.</p>
                             <div className={styles.reading}>
@@ -229,6 +225,7 @@ export default function Home() {
                                 <span className={styles.readingKey}>node</span>{"   2 GPUs · 61 °C · busy"}<br />
                                 <span className={styles.readingSet}>{"set "}</span>{"   900 W per GPU"}
                             </div>
+                            <Link className={clsx("bz-link-arrow", styles.layersLink)} to="/wattplane">See WattPlane<ArrowIcon /></Link>
                         </div>
                         <div className={styles.points}>
                             {WATTPLANE_POINTS.map((p) => (

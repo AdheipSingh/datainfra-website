@@ -1,5 +1,7 @@
-import React from "react"
+import React, { useEffect } from "react"
 import Layout from "@theme/Layout"
+import Head from "@docusaurus/Head"
+import { useHistory, useLocation } from "@docusaurus/router"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
 
@@ -32,18 +34,24 @@ const COUNTERS = [
     { label: "PROJECTS", value: new Set(PULLS.map((p) => p.project)).size },
 ]
 
-const WATTPLANE = [
-    { label: "Reads", value: "Energy systems over SunSpec and vendor register maps" },
-    { label: "Sets", value: "Each GPU's power limit, within its own range" },
-    { label: "Runs on", value: "Any Linux node; Kubernetes next" },
-]
-
 export default function OpenSource() {
+    // WattPlane used to be a section here; old links to it go to its page.
+    // The head script handles a page load before anything paints; the
+    // effect handles a navigation inside the site.
+    const location = useLocation()
+    const history = useHistory()
+    useEffect(() => {
+        if (location.hash === "#wattplane") history.replace("/wattplane")
+    }, [location.hash, history])
+
     return (
         <Layout
             title="Open-Source GPU Infrastructure"
-            description="WattPlane, open-source GPU power management for distributed fleets, and the pull requests we send to NVIDIA networking software, KAI Scheduler and run-ai."
+            description="The pull requests we send upstream to the tools GPU clusters depend on: NVIDIA networking software, the KAI Scheduler and run-ai."
         >
+            <Head>
+                <script>{`if(location.hash==="#wattplane")location.replace("/wattplane")`}</script>
+            </Head>
             <Navbar />
             <main>
                 {/* Opening */}
@@ -51,29 +59,7 @@ export default function OpenSource() {
                     <div className={`bz-container ${styles.openingInner}`}>
                         <span className="bz-eyebrow bz-eyebrow--accent">Open source</span>
                         <h1 className={`bz-h1 ${styles.title}`}>Open-source GPU infrastructure</h1>
-                        <p className={`bz-lead ${styles.lead}`}>We publish what we build for fleets, and send fixes upstream to the tools we run.</p>
-                    </div>
-                </section>
-
-                {/* WattPlane */}
-                <section id="wattplane" className={styles.wattplane}>
-                    <div className="bz-container">
-                        <div className={styles.card}>
-                            <div className={styles.cardText}>
-                                <div className={styles.cardHead}>
-                                    <h2 className={styles.cardTitle}>WattPlane</h2>
-                                </div>
-                                <p className={styles.cardBody}>GPU power management for distributed fleets. It sits between the energy system and the GPUs, and sets each GPU's power from what the site can supply.</p>
-                            </div>
-                            <dl className={styles.facts}>
-                                {WATTPLANE.map((f) => (
-                                    <div className={styles.fact} key={f.label}>
-                                        <dt className={styles.factLabel}>{f.label}</dt>
-                                        <dd className={styles.factValue}>{f.value}</dd>
-                                    </div>
-                                ))}
-                            </dl>
-                        </div>
+                        <p className={`bz-lead ${styles.lead}`}>We send fixes upstream to the tools we run.</p>
                     </div>
                 </section>
 

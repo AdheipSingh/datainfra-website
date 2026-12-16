@@ -184,6 +184,35 @@ export const LAYER_ART = {
     ),
 }
 
+// The partner-led base under the three layers: site and cooling. Drawn with
+// a dashed outline and never pulled out; it moves down and fades with the
+// layers above it while one is out.
+export const BASE_ART = (
+    <>
+            <polygon points="490.5,484.0 300.0,594.0 300.0,583.0 490.5,473.0" fill="#0B1019" stroke="#56607A" strokeWidth="1" strokeDasharray="5 5" strokeLinejoin="round" />
+            <polygon points="109.5,484.0 300.0,594.0 300.0,583.0 109.5,473.0" fill="#0A0E15" stroke="#56607A" strokeWidth="1" strokeDasharray="5 5" strokeLinejoin="round" />
+            <polygon points="300.0,363.0 490.5,473.0 300.0,583.0 109.5,473.0" fill="#0D121B" stroke="#56607A" strokeWidth="1" strokeDasharray="5 5" strokeLinejoin="round" />
+            <line x1="319.1" y1="374.0" x2="128.6" y2="484.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="280.9" y1="374.0" x2="471.4" y2="484.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="338.1" y1="385.0" x2="147.6" y2="495.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="261.9" y1="385.0" x2="452.4" y2="495.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="357.1" y1="396.0" x2="166.7" y2="506.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="242.8" y1="396.0" x2="433.4" y2="506.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="376.2" y1="407.0" x2="185.7" y2="517.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="223.8" y1="407.0" x2="414.3" y2="517.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="395.2" y1="418.0" x2="204.8" y2="528.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="204.8" y1="418.0" x2="395.2" y2="528.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="414.3" y1="429.0" x2="223.8" y2="539.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="185.7" y1="429.0" x2="376.2" y2="539.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="433.4" y1="440.0" x2="242.8" y2="550.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="166.7" y1="440.0" x2="357.1" y2="550.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="452.4" y1="451.0" x2="261.9" y2="561.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="147.6" y1="451.0" x2="338.1" y2="561.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="471.5" y1="462.0" x2="281.0" y2="572.0" stroke="#1B2230" strokeWidth="0.8" />
+            <line x1="128.5" y1="462.0" x2="319.0" y2="572.0" stroke="#1B2230" strokeWidth="0.8" />
+    </>
+)
+
 // The WattPlane label at the top of the spine.
 export const WATTPLANE_LABEL = (
     <>
