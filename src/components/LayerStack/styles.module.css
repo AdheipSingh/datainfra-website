@@ -31,6 +31,10 @@
 .layer {
     cursor: pointer;
 }
+/* The partner-led base is a picture, not a control. */
+.base {
+    pointer-events: none;
+}
 
 /* Labels and slabs are the hover targets (brief 6.5). The leader lines and
    the spine marker dots (each layer's only circle) are not: both move with
@@ -84,7 +88,7 @@
 .hit {
     position: absolute;
     width: 46%;
-    height: 14%;
+    height: 11.9%; /* 78.5 of the 660 units */
     margin: 0;
     padding: 0;
     border: 0;
@@ -244,7 +248,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-    .layer {
+    .layer,
+    .base {
         transition: transform 500ms var(--bz-ease-out), opacity 350ms ease;
     }
     /* The ghost appears as the 14px slide starts. Moving it back on the
@@ -270,7 +275,7 @@
    the first paint, so the frame does not change height on hydration. */
 @media (max-width: 719px) {
     .svg {
-        aspect-ratio: 480 / 520;
+        aspect-ratio: 480 / 620;
     }
     .label,
     .hit {
