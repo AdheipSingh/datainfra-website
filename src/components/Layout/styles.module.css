@@ -86,7 +86,7 @@
     top: calc(100% + 23px);
     left: -20px;
     z-index: 1;
-    min-width: 260px;
+    min-width: 200px;
     padding: 8px;
     display: flex;
     flex-direction: column;
