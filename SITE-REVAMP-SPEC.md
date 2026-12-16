@@ -57,7 +57,7 @@
 | Open source | /open-source | One table of pull requests, merged and open, newest first, with three counters counted from the table |
 | Partners | /partners | The partners BaaZ brings in for the work around the cluster (site management and cooling, observability), then Partner with BaaZ. One action: Connect with us (the booking page). Names, logos, leads and links live in the PARTNERS array in src/pages/partners/index.jsx |
 | About | /about | Who we are, in one paragraph. One action: Talk to us |
-| Contact | /contact | Let's Talk, then the booking calendar with one line above it, and a LinkedIn link |
+| Contact | /contact | The H1 "Let's talk.", then the booking calendar with one line above it, and a LinkedIn link |
 | Blog | /blog | GPU Infrastructure Blog: every post, with a search box and filter tabs. Every post is tagged networking, energy-sites or archive. New posts only on the first two topics. |
 
 **Menu.** A sticky bar, 68 px tall, at the top of every page, including the blog and the 404 page. Left to right:
@@ -253,7 +253,7 @@ How the stack works:
 - **Select.** Clicking or tapping a slab, its label or its card pulls that layer out to the right like a drawer. The layers below it and the base drop down to open a gap, and the other layers and the base fade. The WattPlane line and its label do not move or fade. Selecting it again, or the "Show all layers" button, puts it back.
 - **Hover.** A mouse hover on a slab, label or card, or keyboard focus on a label's button or a card, nudges that layer a little to the right and highlights its card. The layer that is pulled out is not nudged. A tap never leaves a layer nudged.
 - **Status line** under the drawing. Left: "Select a layer to pull it out." at rest. With a layer out, the number and name of that layer and "Select it again to put it back.", for example "01 Bare metal and GPU systems. Select it again to put it back.", followed by a "Show all layers" button. Right: IN A RACK OR ACROSS ENERGY SITES.
-- **Address.** The address follows the selection: /services#bare-metal-and-gpu-systems, /services#network-and-platform, /services#workloads, replaced in place with no new history entries. Opening one of these links, as the home page's layer list and the footer's Services column do, loads the page with that layer out and the drawing scrolled into view.
+- **Address.** The address follows the selection: /services#bare-metal-and-gpu-systems, /services#network-and-platform, /services#workloads, replaced in place with no new history entries. Opening one of these links, as the home page's layer list and the footer's Services column do, loads the page with that layer out and the drawing scrolled into view. Each layer id is also an empty anchor at the top of the drawing's frame, so without JavaScript the link still lands on the drawing, and link checkers find the target.
 - **Cards.** Clicking a card while less than half of the drawing is on screen scrolls the drawing into view.
 - **Keyboard.** Each label carries an invisible button, top layer first, named "Pull out layer 01, Bare metal and GPU systems" (and so on for 02 and 03).
 - **Phone.** Below 720 px the drawing is cropped to the slabs. The labels, leader lines, base label and label buttons are hidden; the slabs and the cards are the controls. The WattPlane label stays.
@@ -289,7 +289,7 @@ Reader: a CEO or technology executive at a company with sites and power who has 
 Title tag: Distributed GPU Compute at Energy Sites \| BaaZ  
 Meta description: Distributed GPU compute at energy sites in five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, then run it.  
 og:title: not set separately. It repeats the title tag.  
-og image: /img/og-energy-sites.png. The file still shows the old light design, the old headline "Turn your energy sites / into GPU compute you can sell" and the old site-to-fleet drawing. It does not match the page.  
+og image: /img/og-energy-sites.png, 1200 × 630, on the dark design: the BaaZ mark, the eyebrow DISTRIBUTED GPU COMPUTE AT ENERGY SITES, the H1, the line "We start once the pods are in place." and the five stages as a row of cards (01 Bring-up to 05 Operate).  
 Structured data: Service, name "Distributed GPU compute at energy sites", url https://baaz.dev/distributed-gpu-compute, provider BaaZ, areaServed Worldwide. The site-wide BreadcrumbList (src/theme/Root.js) names the page "Distributed GPU compute".
 
 **Eyebrow:** Solution · Distributed GPU compute at energy sites
@@ -594,23 +594,21 @@ Nothing else is on the page. No element has the id partners: the old "Working wi
 
 ### 4.9 Contact (/contact)
 
-Title tag: Contact Us \| BaaZ  
-Meta description: Contact BaaZ about a GPU cluster's network or GPU compute at your sites. One line about the deployment is enough to start.  
+Title tag: Contact \| BaaZ  
+Meta description: Contact BaaZ about GPU clusters in racks or GPU compute at energy sites. One line about the deployment is enough to start.  
 og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).
 
 Menu button: Talk to us (the default), opens the booking page.
 
-**H1:** Let's Talk
+**H1:** Let's talk.
 
-**Lead:** If you're dealing with GPU infrastructure challenges - utilization, performance, reliability, or building something new - we should talk.
+**Lead:** No sales pitch. Just a conversation about what you're trying to do and whether we can help.
 
-Under it: No sales pitch. Just a conversation about what you're trying to do and whether we can help.
-
-Above the booking page: Tell us which it is: a cluster's network, or compute at sites. One line about the deployment is enough.
+Above the booking page: Tell us which it is: GPU clusters in racks, or GPU compute at energy sites. One line about the deployment is enough.
 
 Booking page: the booking page (cal.com/baazhq) embedded in its dark theme, 700 px tall, with the frame title "Schedule a call with BaaZ".
 
-**H3:** Other Ways to Reach Us  
+**H2 (set in the small heading size):** Other ways to reach us  
 Button: LinkedIn, with the LinkedIn icon. It goes to linkedin.com/company/baazhq in a new tab. The button is centered. On a phone it is as wide as the column, up to 200 px.
 
 There is no email-capture block on the page.
@@ -665,7 +663,7 @@ Please contact the owner of the site that linked you to the original URL and let
   - /distributed-gpu-compute: Service with name "Distributed GPU compute at energy sites", url https://baaz.dev/distributed-gpu-compute, provider BaaZ and areaServed Worldwide.
   - BreadcrumbList on every page except the home page, blog posts, tag pages and the 404 page, from src/theme/Root.js. It starts with Home, then adds one item per path segment, named from `SEGMENT_NAMES`: services › Services, networking › Networking, distributed-gpu-compute › Distributed GPU compute, open-source › Open source, wattplane › WattPlane, partners › Partners, about › About, contact › Contact, blog › Blog. A segment that is not listed is title-cased from its slug. `TRAILS` overrides the case study to Home › Networking › Case study, which matches its visible breadcrumb.
   - Each blog post, on the post's own page only (src/theme/BlogPostItem): BlogPosting and a BreadcrumbList of Home › Blog › the post title. BlogPosting carries the headline, the description, the image from the post's `image` (the site default if it has none), datePublished, dateModified (from an optional `updated` date, else the publish date), the author from blog/authors.yml, and BaaZ as publisher with logo-square.png.
-  - FAQPage: six posts render src/components/FAQSection, which shows a visible "Frequently Asked Questions" section and adds FAQPage markup. They are secondary-networks-gpu-kubernetes, dac-vs-aoc-intra-rack-gpu-cluster, understanding-rx-tx-network-traffic-direction, ecmp-hash-collisions-fat-tree-ai-clusters, network-bottleneck-distributed-training and understanding-power-management-in-gpu-via-pcie. They go against the "No FAQ sections" rule; see section 9.
+  - FAQPage: none. No page or post has an FAQ section (section 1), and scripts/build-check.sh fails on FAQPage markup or a "Frequently Asked Questions" heading.
 - **Open Graph.** Every page gets og:type website, og:site_name BaaZ, og:locale en_US, twitter:card summary_large_image and twitter:site @baazhq (`themeConfig.metadata`). A blog post gets og:type article instead, from the blog theme. The default image is img/og-default.png (`themeConfig.image`). A page's og:title is its title tag unless the page sets its own, and only /networking does. Pages set their image with `<PageMetadata image=... />`.
 
 | Page | og:image | og:title |
@@ -682,7 +680,7 @@ All four files are in static/img at 1200 × 630.
 
 - og-default.png: the white BaaZ bird mark in a blue circle on navy.
 - og-networking.png: a light card with the BaaZ logo, "GPU CLUSTER NETWORKING ON KUBERNETES", the headline "One GPU cluster, / three kinds of traffic" and the traffic drawing from the page.
-- og-energy-sites.png: a light card with the logo, "DISTRIBUTED GPU COMPUTE AT ENERGY SITES", the headline "Turn your energy sites / into GPU compute you can sell", and a drawing of site, fleet and customers captioned "Power you already have", "One fleet, run by your team" and "Compute your customers buy". The page's H1 has since changed, so the card no longer matches it.
+- og-energy-sites.png: a dark card with the mark, "DISTRIBUTED GPU COMPUTE AT ENERGY SITES", "GPU pods at energy sites, run as one fleet.", "We start once the pods are in place." and the five stages as cards, 01 Bring-up to 05 Operate.
 - og-wattplane.png: a dark card with the mark, "WATTPLANE", "More work from every kWh.", "The power and efficiency layer for GPU fleets." and the top of the console's power chart.
 
 - **Primary terms.** Use each one where it reads naturally, and nowhere else.
@@ -700,12 +698,12 @@ All four files are in static/img at 1200 × 630.
   - /wattplane: to /distributed-gpu-compute (See the solution).
   - The case study: its breadcrumb, to / and /networking.
   - /open-source, /partners, /about and /contact: no in-page links to other pages.
-  - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. The six posts with an FAQ section also carry a ServiceCTA panel whose button goes to /networking, /networking#layers or /networking#traffic; one of them is the energy-sites post.
-  - /services#\<layer id\> works by script: the page pulls that layer out and scrolls to the drawing. No element carries that id.
+  - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. The end block is a post's only call to action.
+  - /services#\<layer id\> lands on an empty anchor at the top of the drawing, and the page's script pulls that layer out and scrolls the drawing into view.
 
 ## 6. Forms
 
-No form is on the site: no page or component renders a `<form>`. Every Talk to us, Book a GPU Cluster Audit and Connect with us button opens the booking page in a new tab. The booking page is `BOOKING_URL` in src/components/Layout/Navbar.jsx (https://cal.com/baazhq). The same address is also written out in the /contact iframe, the home page's Organization markup, ServiceCTA's default link, and the closing line of four archive posts (the three Centralised Control Planes for SaaS posts and State Management for Infra Products Part 1). /contact embeds the booking page in an iframe (dark theme) titled "Schedule a call with BaaZ", with the page's one line above it. The only input on the site is the search box on the blog list. It filters the posts in the browser and sends nothing.
+No form is on the site: no page or component renders a `<form>`. Every Talk to us, Book a GPU Cluster Audit and Connect with us button opens the booking page in a new tab. The booking page is `BOOKING_URL` in src/components/Layout/Navbar.jsx (https://cal.com/baazhq). The same address is also written out in the /contact iframe, the home page's Organization markup and the closing line of four archive posts (the three Centralised Control Planes for SaaS posts and State Management for Infra Products Part 1). /contact embeds the booking page in an iframe (dark theme) titled "Schedule a call with BaaZ", with the page's one line above it. The only input on the site is the search box on the blog list. It filters the posts in the browser and sends nothing.
 
 ## 7. Build notes for the coding agent
 
@@ -725,7 +723,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - **Shared components (src/components).**
   - In use: Layout (Navbar and Footer), ui (ArrowIcon and TalkToUs), HeroSystem (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
   - TerminalWindow, Installation and GoInstallation are registered for MDX in src/theme/MDXComponents.js, but no post uses them now.
-  - FAQSection and ServiceCTA are used by no page under src/pages. Six blog posts still import and render both: a visible FAQ section with FAQPage markup, and a call-to-action panel (section 5).
+  - FAQSection and ServiceCTA were removed on 16 Dec 2026, with the FAQ sections and old-service panels the blog posts used them for.
   - Do not add a technologies list, an FAQ or a process-steps component to a page. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
 - **Menu.** The menu is src/components/Layout/Navbar.jsx, not docusaurus.config.js; custom.css hides the theme navbar.
   - `NAV_LINKS`: Services, a plain link to /services, then three `NavMenu` dropdowns. Solutions holds GPU compute at energy sites and Networking for GPU clusters. Software holds WattPlane and Open source. Company holds About, Partners and Blog.
@@ -771,6 +769,8 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
     - No two pages share a description, and the home page has no keywords tag.
     - No font URL inside the built CSS.
     - No old banner text, no dead saas-infra-part-2 link and no MDX comment showing as text.
+    - No FAQPage markup, no "Frequently Asked Questions" heading, and not the 17 Nov line "designs GPU data centers".
+    - On /services, an element for each layer anchor: bare-metal-and-gpu-systems, network-and-platform and workloads.
     - The two lines of the networking headline are separated by a space.
   - **SEO script.** `scripts/seo-check.sh <base URL>` (default https://baaz.dev) runs by hand. It checks for:
     - 200 on every page, the two blog feeds, robots.txt and the sitemap, and 404 on two missing ones.
@@ -785,7 +785,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - **Blog tags.** Every post carries exactly one of networking, energy-sites or archive (the blog check). The end block, src/components/ArticleEndBlock, follows the tag:
   - Networking posts get "The GPU Cluster Audit", then "Two weeks on a cluster you already run. We test each path under load, fix what is safe to fix, and hand you the rest as a plan.", then "Networking →" to /networking#audit.
   - Energy-sites posts get "Planning GPU compute at your energy sites?", then "Tell us about the sites. In one call we will tell you what it would take.", then "Distributed GPU compute →" to /distributed-gpu-compute.
-  - Archive posts get "BaaZ now designs GPU data centers and builds the software that runs them." and both links, "Networking →" and "Distributed GPU compute →". That line is the 17 Nov positioning and needs new copy (section 9).
+  - Archive posts get "BaaZ now runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." and both links, "Networking →" and "Distributed GPU compute →".
   - Under each end block, "Related reading" lists up to three entries behind the same door, from postIndex.js. An energy-sites post is topped up from networking while there are too few energy-sites entries. Add every new post there.
 
 ## 8. Before every release
@@ -802,11 +802,6 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 
 ## 9. Known gaps between the rules and the site
 
-Found while this spec was rebuilt from the code on 16 Dec 2026. Each is a change to the site, not to this file. Remove an item once it is fixed.
+None open. List a gap here when one is found, with what to change, and remove it once it is fixed.
 
-- **Energy-sites share image.** static/img/og-energy-sites.png still shows the 17 Nov design: the headline "Turn your energy sites / into GPU compute you can sell" and the site, fleet and customers drawing. The page's H1 is now "GPU pods at energy sites, run as one fleet." The card needs a new render on the dark design, like og-wattplane.png.
-- **FAQ sections in six posts.** Six blog posts render FAQSection, a visible "Frequently Asked Questions" block with FAQPage markup, against the "No FAQ sections" rule (section 5 lists them). The same posts render ServiceCTA panels whose eyebrows name the old services (GPU Networking, AI Factory Build, GPU Observability, Distributed Training). The panel in the one energy-sites post is about GPU observability and links to /networking, not to /distributed-gpu-compute.
-- **Archive end block.** The archive end block says "BaaZ now designs GPU data centers and builds the software that runs them." BaaZ does not design facilities (section 1). scripts/build-check.sh looks only for the older "BaaZ now specializes" banner, so it does not catch this.
-- **/contact.** The page predates the redesign: title-case headings ("Contact Us", "Let's Talk", "Other Ways to Reach Us"), spaced hyphens as dashes in the lead, the two-door line "Tell us which it is: a cluster's network, or compute at sites.", and an H3 straight after the H1.
-- **/services layer links.** /services#bare-metal-and-gpu-systems, #network-and-platform and #workloads (from the footer and the home page) match no element id; the cards are id="layer-<id>". LayerStack reads the hash and pulls the layer out, so the links work with JavaScript. Without it, and for link checkers, the target is missing.
-- **Case study leftover.** RdmaWriteUp's "RoCE vs InfiniBand" table now has one row, but the decision under it still says "The slight latency penalty is negligible for large gradient payloads." The figure it refers to was removed.
+The six found while this spec was rebuilt on 16 Dec 2026 are fixed: the energy-sites share image is redrawn on the dark design; the FAQ sections are gone from the blog (six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section); the archive end block has the current line; /contact uses the site's sentence case, the current two kinds of compute and an H2; the /services layer links land on an element without JavaScript; and the case study's leftover latency sentence is gone. scripts/build-check.sh now fails on an FAQ section, on the 17 Nov "designs GPU data centers" line and on a missing /services layer anchor.

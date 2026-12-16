@@ -105,9 +105,6 @@ export default function RdmaWriteUp() {
             </div>
             <div className={styles.decision}>
                 <h4>Decision: RoCE v2</h4>
-                <p>
-                    The slight latency penalty is negligible for large gradient payloads.
-                </p>
             </div>
 
             <h3>Hardware Specification</h3>

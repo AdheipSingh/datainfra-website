@@ -16,9 +16,6 @@ keywords:
     - Spectrum-X adaptive routing
 ---
 
-import FAQSection from '@site/src/components/FAQSection'
-import ServiceCTA from '@site/src/components/ServiceCTA'
-
 The fabric looks non-blocking on paper. A k=8 fat-tree, full bisection bandwidth, sixteen equal-cost paths between any two pods, ECMP enabled everywhere to use them. Then the first real training job lands and AllReduce sustains something like 60% of line rate, with a handful of spine uplinks pinned and others barely warm.
 
 The usual explanation is that all-to-all traffic floods the fabric with so many flows that some are bound to collide. That has the mechanism backwards. ECMP copes well with many flows. It falls apart precisely because a collective gives it almost nothing to hash on.
@@ -87,36 +84,3 @@ Two things worth saying that the vendor material does not lead with. First, AR i
 - **Do not forget the storage network.** The same hashing applies to a handful of large NFS or object flows, and those collide for identical reasons.
 
 Getting this wrong is expensive in a way that does not show up as an outage. The cluster works, every link is up, and you are paying for GPUs that spend a third of each iteration waiting on one uplink. For the topology side of the same problem, see our notes on [GPU-to-GPU communication across nodes](/blog/gpu-to-gpu-communication-across-nodes) and [how to tell whether the network is bottlenecking training](/blog/network-bottleneck-distributed-training).
-
-<ServiceCTA
-    service="GPU Networking"
-    title="If AllReduce is slow and every link is up, the fabric is load-balancing badly"
-    text="We audit RDMA fabrics end to end - routing and adaptive routing configuration, uplink imbalance under real collectives, congestion control, NCCL behaviour - and report what is actually costing you GPU hours."
-    link="/networking"
-    buttonLabel="Get a fabric audit"
-/>
-
-<FAQSection
-    items={[
-        {
-            question: "Why does ECMP perform badly for AI training traffic?",
-            answer: "Because collectives produce very few, very large, long-lived flows. ECMP picks a path by hashing header fields once per flow, so with only a handful of flows per NIC there is almost no entropy to spread: two elephant flows landing on the same uplink oversubscribe it while another uplink sits idle. The Hedera paper measured an average 60.8% bisection bandwidth loss with one large flow per host on a fat-tree, but only 2.5% loss with a thousand concurrent flows per host. Flow count is what makes ECMP work, and AI collectives remove it.",
-        },
-        {
-            question: "How many equal-cost paths are there in a k=8 fat-tree?",
-            answer: "Sixteen between any pair of pods: four aggregation switches to choose from in the source pod, each connecting to four core switches that reach the destination pod, so (k/2)² = 16. The same k=8 fat-tree has 8 pods, 4 edge and 4 aggregation switches per pod, 16 core switches and 128 hosts. ECMP is correct that these paths are equal-cost; the problem is how it assigns flows to them.",
-        },
-        {
-            question: "What is the difference between ECMP and adaptive routing?",
-            answer: "ECMP hashes flow header fields to pick one path and keeps that flow on it regardless of congestion. Adaptive routing decides per packet, selecting the least loaded egress port by queue depth with a preference for shortest paths, so a single flow spreads across many paths and load follows actual congestion. The cost is out-of-order arrival, which NVIDIA handles in the adapter - hardware reordering on ConnectX-5 and later for InfiniBand, Direct Data Placement on Spectrum-X Ethernet.",
-        },
-        {
-            question: "How much performance does adaptive routing recover?",
-            answer: "NVIDIA's published figures: MPI-Graph on the CORAL benchmark improved from 10.2 TB/s with static routing (80% of maximum) to 11.8 TB/s with adaptive routing (96%), with application-level gains of roughly 10-28% on BSMBench and VASP. For Ethernet, the Spectrum-X architecture paper claims effective bandwidth rising from 60% on standard Ethernet to 95% with Spectrum-X, a 1.6x improvement. Your own gain depends on how much of your traffic is collective and how few flows carry it.",
-        },
-        {
-            question: "Does SHARP help with ECMP hash collisions?",
-            answer: "Indirectly, and more effectively than routing changes. SHARP performs reductions inside the switch hierarchy, so the gradient exchange is not carried as host-to-host elephant flows across the spine at all. Removing the traffic removes the load-balancing problem for that traffic. The same logic applies to rail-optimised topologies, where most collective traffic stays within a rail and never needs a spine path chosen for it.",
-        },
-    ]}
-/>

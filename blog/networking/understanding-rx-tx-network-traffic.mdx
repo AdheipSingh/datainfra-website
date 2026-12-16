@@ -9,9 +9,6 @@ tags: [networking, monitoring, infrastructure, troubleshooting, network-analysis
 image: /img/blog/understanding-rx-tx-network-traffic-direction.png
 ---
 
-import FAQSection from '@site/src/components/FAQSection'
-import ServiceCTA from '@site/src/components/ServiceCTA'
-
 # Understanding RX vs TX: Making Sense of Network Traffic Direction with Real Examples
 
 I was lucky to work on a computer vision setup which involved NVIDIA RTX 6000 GPUs, Mellanox ONYX switches, and high-resolution cameras. The system was designed for real-time video capture and processing, pushing massive amounts of data through our network infrastructure. Here's a gist of debugging Mellanox switch metrics that led to some surprising discoveries about network traffic flow.
@@ -228,37 +225,3 @@ Remember: These RX/TX metrics are always from the port's perspective. When troub
 ---
 
 *Pro tip: If your switch API is slow (>1 second response time), use SNMP polling instead - it's 10-100x faster for retrieving interface counters!*
-
-<ServiceCTA
-    service="GPU Observability"
-    title="Turn switch counters into GPU training insights"
-    text="RX/TX counters are a starting point. We build the end-to-end observability that correlates switch-side metrics with NCCL throughput, GPU utilization, and job SLOs - so you spot bottlenecks before training budgets vanish."
-    link="/networking"
-    buttonLabel="Get observability help"
-/>
-
-<FAQSection
-    items={[
-        {
-            question: "What do RX and TX mean on a network switch?",
-            answer: "RX (receive) counts traffic coming into a switch port from whatever is cabled to it, and TX (transmit) counts traffic leaving the port. Both counters are from the switch port's point of view, so a server sending data to the switch shows as RX on the switch port and TX on the server's NIC. Every port is full-duplex, so both can run at line rate simultaneously.",
-        },
-        {
-            question: "Why do my switch ports show such asymmetric RX vs TX traffic?",
-            answer: "Asymmetry is normal and tells you the role of the port in your topology. Ports aggregating data from many sources (collectors) show RX far larger than TX. Uplinks and fan-out ports that push data to multiple endpoints show TX far larger than RX. For GPU training clusters, well-behaved AllReduce traffic tends to be balanced - a persistent imbalance during training usually indicates a topology or NCCL ring issue.",
-        },
-        {
-            question: "How do I calculate actual bandwidth utilization from byte counters?",
-            answer: "Sample the byte counter twice at a known interval, take the delta, convert to bits, and divide by the interval to get bps. A simple 30-second polling loop gives you a bandwidth-over-time view. Compare to the port's rated capacity (e.g. 100 Gbps) to get utilization. For short bursts, poll every second or use sFlow/IPFIX - accumulated counters hide burstiness.",
-        },
-        {
-            question: "Are RX/TX counters reliable for detecting network problems?",
-            answer: "Byte and packet counters show throughput, not health. Pair them with error counters (CRC errors, discards, pause frames, ECN marks) and link-state events. A port at 80% utilization with zero errors is healthy; a port at 20% utilization with rising discards and pause frames is a much bigger problem. For RDMA/RoCE fabrics, PFC and ECN counters matter more than raw bandwidth.",
-        },
-        {
-            question: "Should I use REST/API or SNMP to poll switch counters?",
-            answer: "For high-frequency polling use SNMP - it's typically 10-100x faster than vendor REST APIs and designed for exactly this workload. Use REST/API when you need structured data (e.g. per-queue counters) or to drive automation. Many monitoring stacks combine both: SNMP for continuous counter scraping, REST for configuration and richer topology metadata.",
-        },
-    ]}
-/>
-

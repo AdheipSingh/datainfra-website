@@ -17,6 +17,8 @@ import styles from "./styles.module.css"
  *
  * Deep links: /services#<layer id> opens with that layer out, and the hash
  * follows the selection (history.replaceState, no new history entries).
+ * Each layer id is also an anchor at the top of the drawing, so the link
+ * lands on the drawing without JavaScript and link checkers find it.
  */
 
 export const LAYERS = [
@@ -227,6 +229,7 @@ export default function LayerStack() {
             <section className={styles.stackSection}>
                 <div className="bz-container">
                     <div ref={frameRef} className={styles.frame}>
+                        {LAYERS.map((l) => <span key={l.id} id={l.id} className={styles.anchor} />)}
                         <div ref={drawingRef} className={styles.drawing}>
                             <svg
                                 role="img"

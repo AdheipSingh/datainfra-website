@@ -8,9 +8,6 @@ tags: [gpu, rdma, kubernetes, networking, nccl, network-operator, sr-iov]
 image: /img/blog/secondary-networks-gpu-kubernetes.png
 ---
 
-import FAQSection from '@site/src/components/FAQSection'
-import ServiceCTA from '@site/src/components/ServiceCTA'
-
 *Macvlan, host-device, SR-IOV, and IPoIB - what they are, how they differ, and when to use each for RDMA and NCCL traffic in GPU training clusters.*
 
 <!-- truncate -->
@@ -153,37 +150,3 @@ The operator is not strictly required - for small clusters or POCs, you can depl
 ---
 
 *For a hands-on walkthrough of these network types with working manifests, see our [GH200 dual-network RDMA guide](/blog/dual-network-rdma-kubernetes-gh200) (macvlan).*
-
-<ServiceCTA
-    service="GPU Networking"
-    title="Picking the wrong secondary network costs you GPU hours"
-    text="Whether it's macvlan for a POC, host-device for production single-tenant training, or SR-IOV for multi-tenant clusters - we help GPU teams choose, deploy, and debug the Network Operator stack end to end."
-    link="/networking"
-    buttonLabel="Get RDMA networking help"
-/>
-
-<FAQSection
-    items={[
-        {
-            question: "Why does a GPU training pod need a secondary network in Kubernetes?",
-            answer: "The default pod network (Flannel, Calico, Cilium) is optimized for management traffic, not collective communication. NCCL AllReduce and AllGather between GPUs require line-rate bandwidth and microsecond latency, which means bypassing kube-proxy, the overlay, and ideally the kernel via RDMA. A secondary network attached with Multus gives the pod direct access to an RDMA-capable NIC for training traffic.",
-        },
-        {
-            question: "What is the difference between macvlan and host-device secondary networks?",
-            answer: "Macvlan creates a virtual sub-interface on top of a physical NIC and can be shared by multiple pods on the same host; isolation is software-level. Host-device moves the entire physical NIC out of the host network namespace into a single pod, giving that pod exclusive ownership of the device and its RDMA HCA. Macvlan is easier; host-device is stronger isolation.",
-        },
-        {
-            question: "When should I use SR-IOV instead of host-device for GPU training?",
-            answer: "Use SR-IOV when multiple training pods per node need hardware-isolated access to the same RDMA fabric. SR-IOV carves a physical NIC into multiple Virtual Functions (VFs), each with dedicated PCIe queues and RDMA context. Host-device only works when one pod per node takes the entire NIC, so SR-IOV is the right choice for multi-tenant clusters or multi-job per node scheduling.",
-        },
-        {
-            question: "Does IPoIB apply to RoCE clusters?",
-            answer: "No. IPoIB (IP over InfiniBand) is specific to InfiniBand fabrics managed by a Subnet Manager with PKEY-based isolation. On Ethernet/RoCE clusters - which covers most cloud, colo, and enterprise GPU deployments - you use macvlan, host-device, or SR-IOV over Ethernet. IPoIB mostly shows up in HPC environments and older DGX SuperPOD reference designs.",
-        },
-        {
-            question: "Can I mix multiple secondary network types in the same cluster?",
-            answer: "Yes. The NVIDIA Network Operator orchestrates macvlan, host-device, SR-IOV, and IPoIB together through a single `NicClusterPolicy` CR. A common pattern is host-device for training pods and macvlan for monitoring or sidecar pods on the same nodes. You can also run SR-IOV on some nodes and host-device on others to match workload shape.",
-        },
-    ]}
-/>
-
