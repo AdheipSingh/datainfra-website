@@ -5,21 +5,23 @@ import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
 import { ArrowIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
-// Each partner: what they do, their logo (shown on a light plate, as drawn)
-// and, where we have it, their site. A partner without a site has no link.
+// Each partner: what they do, their logo (shown on a light plate, as drawn),
+// who leads it, with a link to their LinkedIn profile, and, where we have
+// it, their site. A partner without a site has no Visit link.
 const PARTNERS = [
     {
         area: "Site management and cooling",
         name: "Factryze",
         logo: { src: "/img/partners/factryze.png", width: 181, height: 26 },
         body: "Data center planning, cooling and chilling, and site management for GPU deployments.",
-        lead: "Led by Akash Borate.",
+        lead: { name: "Akash Borate", url: "https://www.linkedin.com/in/akashborate/" },
     },
     {
         area: "Observability",
         name: "Parseable",
         logo: { src: "/img/partners/parseable.png", width: 195, height: 30 },
         body: "Logs, metrics and traces from the whole cluster, in one place.",
+        lead: { name: "Nitish Tiwari", url: "https://www.linkedin.com/in/tiwarinitish/" },
         url: "https://www.parseable.com",
     },
 ]
@@ -67,7 +69,21 @@ export default function Partners() {
                                     />
                                 </h2>
                                 <p className={styles.body}>{p.body}</p>
-                                {p.lead ? <p className={styles.lead2}>{p.lead}</p> : null}
+                                {p.lead ? (
+                                    <p className={styles.lead2}>
+                                        Led by{" "}
+                                        <a
+                                            className={styles.leadLink}
+                                            href={p.lead.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            aria-label={`${p.lead.name} on LinkedIn`}
+                                        >
+                                            {p.lead.name}
+                                        </a>
+                                        .
+                                    </p>
+                                ) : null}
                                 {p.url ? (
                                     <a className={`bz-link-arrow ${styles.visit}`} href={p.url} target="_blank" rel="noopener noreferrer">
                                         Visit {p.name}

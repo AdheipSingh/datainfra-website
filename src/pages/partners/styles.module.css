@@ -94,6 +94,20 @@
     color: var(--bz-ink-2);
 }
 
+/* The lead's name links to their LinkedIn profile. The color is repeated
+   under :hover so the global a:hover rule never changes it on touch. */
+.leadLink,
+.leadLink:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 3px;
+}
+.leadLink:focus-visible {
+    color: var(--bz-ink);
+    text-decoration-color: currentColor;
+}
+
 .visit.visit {
     align-self: flex-start;
     gap: 6px;
@@ -138,6 +152,19 @@
     font-size: 16px;
     line-height: 1.55;
     color: var(--bz-quiet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .leadLink.leadLink:hover {
+        color: var(--bz-ink);
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .leadLink {
+        transition: color 150ms ease, text-decoration-color 150ms ease;
+    }
 }
 
 @media (max-width: 639px) {
