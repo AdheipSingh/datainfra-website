@@ -20,7 +20,7 @@ const FITS = [
 ]
 
 const CONSOLE_ALT =
-    "WattPlane console, the result of a three-day run. The site stayed up through all three nights. 0 hours without power, 86.0 kWh to the GPUs, lowest battery charge 20.6%. A chart of GPU power over the three days and a table comparing WattPlane, the best fixed limit and full power."
+    "WattPlane console, the result of a simulated three-day run. The site stayed up through all three nights. 0 hours without power, 86.0 kWh to the GPUs, lowest battery charge 20.6%. A chart of GPU power over the three days and a table comparing WattPlane, the best fixed limit and full power."
 
 export default function WattPlane() {
     return (

@@ -1,5 +1,6 @@
 import React, { useEffect } from "react"
 import Layout from "@theme/Layout"
+import Head from "@docusaurus/Head"
 import { useHistory, useLocation } from "@docusaurus/router"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
@@ -35,6 +36,8 @@ const COUNTERS = [
 
 export default function OpenSource() {
     // WattPlane used to be a section here; old links to it go to its page.
+    // The head script handles a page load before anything paints; the
+    // effect handles a navigation inside the site.
     const location = useLocation()
     const history = useHistory()
     useEffect(() => {
@@ -46,6 +49,9 @@ export default function OpenSource() {
             title="Open-Source GPU Infrastructure"
             description="The pull requests we send upstream to the tools GPU clusters depend on: NVIDIA networking software, the KAI Scheduler and run-ai."
         >
+            <Head>
+                <script>{`if(location.hash==="#wattplane")location.replace("/wattplane")`}</script>
+            </Head>
             <Navbar />
             <main>
                 {/* Opening */}

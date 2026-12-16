@@ -66,6 +66,7 @@
 /* ---- Content ---- */
 .content {
     position: relative;
+    line-height: normal;
 }
 .top {
     box-sizing: border-box;
