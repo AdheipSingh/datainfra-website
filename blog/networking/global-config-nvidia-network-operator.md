@@ -157,19 +157,15 @@ If you're running NVIDIA Network Operator on GPU clusters - whether for RDMA, GP
 
 At [BaaZ](/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
 
-## Frequently Asked Questions
+## Compatibility and precedence
 
-**Does globalConfig work with existing NicClusterPolicy manifests?**
-Yes. The change is fully backward-compatible. Existing manifests with per-component `repository`, `version`, and `imagePullSecrets` continue to work exactly as before. `globalConfig` is purely additive - you can adopt it incrementally.
+**Existing manifests keep working.** The change is fully backward-compatible. Existing manifests with per-component `repository`, `version`, and `imagePullSecrets` continue to work exactly as before. `globalConfig` is purely additive - you can adopt it incrementally.
 
-**What happens if I set both globalConfig and component-level values?**
-Component-level values always win. The global config only fills in fields that the component leaves empty. This means you can set a global default and override specific components that need a different registry or version.
+**Component-level values win.** The global config only fills in fields that the component leaves empty. This means you can set a global default and override specific components that need a different registry or version.
 
-**What if I forget to set repository or version in both places?**
-The webhook validator and state renderers both catch this. If the effective repository or version is empty after applying global config inheritance, the resource is rejected at admission time or the renderer returns an error before producing any manifests. You won't end up with half-deployed components.
+**Missing values are caught.** The webhook validator and the state renderers both check for them. If the effective repository or version is empty after applying global config inheritance, the resource is rejected at admission time or the renderer returns an error before producing any manifests. You won't end up with half-deployed components.
 
-**Does this affect Helm-based deployments?**
-The Helm chart will need to be updated to expose `globalConfig` as a values parameter. Until then, you can use it when creating the `NicClusterPolicy` CR directly via kubectl.
+**Helm deployments.** The Helm chart will need to be updated to expose `globalConfig` as a values parameter. Until then, you can use it when creating the `NicClusterPolicy` CR directly via kubectl.
 
 ## Related
 

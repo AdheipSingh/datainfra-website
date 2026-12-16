@@ -28,6 +28,10 @@ for f in $PAGES; do
   grep -qF 'BaaZ now specializes' "$f" && bad "old banner text in $f"
   grep -qF 'saas-infra-part-2' "$f" && bad "dead link in $f"
   grep -qF '{/<em>' "$f" && bad "an MDX comment shows as text in $f"
+  # No FAQ sections (CLAUDE.md), and not the 17 Nov positioning line.
+  grep -q 'FAQPage' "$f" && bad "FAQPage markup in $f"
+  grep -qiE '<h[1-6][^>]*>[[:space:]]*(FAQs?|Frequently asked questions|Common questions)\b' "$f" && bad "FAQ heading in $f"
+  grep -qF 'designs GPU data centers' "$f" && bad "old positioning line in $f"
 done
 # No two indexable pages share a description.
 dup=$(grep -oh '<meta[^>]*name="description"[^>]*>' $PAGES | sort | uniq -d)
@@ -36,6 +40,10 @@ dup=$(grep -oh '<meta[^>]*name="description"[^>]*>' $PAGES | sort | uniq -d)
 grep -q 'name="keywords"' "$B/index.html" && bad "keywords tag on the home page"
 # The stylesheet does not point at hashed copies of the fonts.
 grep -q 'woff2' "$B"/assets/css/*.css && bad "font url inside the built css"
+# The /services layer links land on an element without JavaScript.
+for id in bare-metal-and-gpu-systems network-and-platform workloads; do
+  grep -q "id=\"$id\"" "$B/services.html" || bad "/services#$id has no element"
+done
 # Headline words are separated.
 grep -q 'cluster,</span> <span' "$B/networking.html" || bad "networking headline runs together"
 

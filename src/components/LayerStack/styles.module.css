@@ -8,6 +8,7 @@
 
 /* The framed card around the drawing and its status line */
 .frame {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 20px;
@@ -19,6 +20,17 @@
 
 .drawing {
     position: relative;
+}
+
+/* Out of flow, so the frame's gap ignores them. The margin clears the
+   sticky menu. */
+.anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    scroll-margin-top: 88px;
 }
 
 .svg {

@@ -26,13 +26,7 @@
 
 .leadText {
     max-width: 62ch;
-}
-
-.main .subText {
-    margin-top: -8px;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--bz-faint);
+    text-wrap: balance;
 }
 
 /* The one line above the calendar embed */
