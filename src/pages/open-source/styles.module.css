@@ -20,87 +20,6 @@
     max-width: 62ch;
 }
 
-/* ---- WattPlane card ---- */
-.wattplane {
-    padding: 0 0 72px;
-    /* The sticky navbar is 68px plus a 1px border. */
-    scroll-margin-top: 88px;
-}
-
-.card {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 32px 56px;
-    padding: 40px;
-    border: 1px solid var(--bz-accent-line);
-    border-radius: 16px;
-    background: var(--bz-accent-wash);
-}
-
-.cardText {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-}
-
-.cardHead {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.cardTitle {
-    margin: 0;
-    font-size: 32px;
-    line-height: normal;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    color: var(--bz-ink);
-}
-
-.cardBody {
-    margin: 0;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--bz-ink-2);
-}
-
-.facts {
-    flex: 1 1 380px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-}
-
-.fact {
-    display: grid;
-    grid-template-columns: 150px minmax(0, 1fr);
-    gap: 16px;
-    padding: 14px 0;
-    border-top: 1px solid var(--bz-line-3);
-    font-size: 15px;
-    line-height: normal;
-}
-
-.fact:last-child {
-    border-bottom: 1px solid var(--bz-line-3);
-}
-
-.factLabel {
-    margin: 0;
-    font-weight: 400;
-    color: var(--bz-quiet);
-}
-
-.factValue {
-    margin: 0;
-    color: var(--bz-ink);
-}
-
 /* ---- Contributions ---- */
 .contributions {
     padding: 72px 0 96px;
@@ -278,17 +197,5 @@
 
     .row:hover .pr {
         color: var(--bz-ink);
-    }
-}
-
-@media (max-width: 639px) {
-    .cardTitle {
-        font-size: 26px;
-    }
-    /* A 150px label column would leave the value about 100px, so each
-       label sits above its value instead, as on the energy page. */
-    .fact {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 4px;
     }
 }

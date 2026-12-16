@@ -1,0 +1,248 @@
+/* /wattplane, from the WattPlane artboard of the design canvas. Colors come
+   from the --bz-* tokens, except the screen frame, its fade and the source
+   line, which are as drawn. Phone is below 640px. */
+
+/* ---- Opening, then the result screen ---- */
+.opening {
+    padding: 88px 0 80px;
+}
+
+.openingInner {
+    display: flex;
+    flex-direction: column;
+    gap: 52px;
+}
+
+.openingText {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.lead {
+    max-width: 54ch;
+    text-wrap: pretty;
+}
+
+.figure {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.screen {
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    background: var(--bz-bg);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.scroller {
+    overflow-x: auto;
+}
+.scroller:focus-visible {
+    outline: 2px solid var(--bz-accent);
+    outline-offset: -2px;
+}
+
+.shot {
+    position: relative;
+    min-width: 720px;
+    aspect-ratio: 2880 / 1692;
+}
+
+.shotImg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* The screenshot is cut off at the bottom; it fades into the frame. */
+.shotFade {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 9%;
+    background: linear-gradient(to bottom, rgba(10, 14, 21, 0), var(--bz-bg));
+    pointer-events: none;
+}
+
+.caption {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.captionMain {
+    margin: 0;
+    max-width: 78ch;
+    font-size: 17px;
+    line-height: 1.5;
+    color: var(--bz-ink-2);
+    text-wrap: pretty;
+}
+
+.captionSource {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: #8690A2;
+}
+.captionSource a,
+.captionSource a:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* ---- What you get ---- */
+.gainsInner {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.gains {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 32px 36px;
+}
+
+.gain {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.gainTitle {
+    margin: 0;
+    font-size: 19px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.gainText {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+/* ---- Where it fits ---- */
+.fitInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 32px 64px;
+}
+
+.fitText {
+    flex: 1 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.fitLine {
+    margin: 0;
+    max-width: 40ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+.fitLink {
+    align-self: flex-start;
+    margin-top: 4px;
+}
+
+.fits {
+    flex: 1.6 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-size: 16px;
+}
+
+.fit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding: 18px 0;
+    border-top: 1px solid var(--bz-line-2);
+}
+.fit:last-child {
+    border-bottom: 1px solid var(--bz-line-2);
+}
+
+.fitLabel {
+    flex: 0 0 150px;
+    margin: 0;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--bz-ink);
+}
+
+.fitValue {
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+/* ---- Closing ---- */
+.closingSection {
+    padding: 24px 0 96px;
+}
+
+.closing {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 48px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+
+.closingText {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.closingLine {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+@media (max-width: 639px) {
+    .opening {
+        padding: 64px 0 56px;
+    }
+    .openingInner {
+        gap: 40px;
+    }
+    .fits {
+        flex-basis: 100%;
+    }
+    .closing {
+        padding: 32px 24px;
+    }
+}

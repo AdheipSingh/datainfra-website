@@ -9,6 +9,8 @@ const SEGMENT_NAMES = {
     'networking': 'Networking',
     'distributed-gpu-compute': 'Distributed GPU compute',
     'open-source': 'Open source',
+    'wattplane': 'WattPlane',
+    'partners': 'Partners',
     'about': 'About',
     'contact': 'Contact',
     'blog': 'Blog',

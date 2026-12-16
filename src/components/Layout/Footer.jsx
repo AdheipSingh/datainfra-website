@@ -26,7 +26,7 @@ const COLUMNS = [
     {
         heading: "Software",
         links: [
-            { label: "WattPlane", to: "/open-source#wattplane" },
+            { label: "WattPlane", to: "/wattplane" },
             { label: "Open source", to: "/open-source" },
             { label: "GitHub", href: GITHUB_URL },
         ],
@@ -35,6 +35,7 @@ const COLUMNS = [
         heading: "Company",
         links: [
             { label: "About", to: "/about" },
+            { label: "Partners", to: "/partners" },
             { label: "Blog", to: "/blog" },
             { label: "Contact", to: "/contact" },
             { label: "LinkedIn", href: LINKEDIN_URL },
