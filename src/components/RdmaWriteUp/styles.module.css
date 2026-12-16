@@ -84,6 +84,12 @@
     border-left: 3px solid var(--bz-accent);
 }
 
+/* Even padding top and bottom, whatever the box ends with. */
+.decision > :last-child,
+.warning > :last-child {
+    margin-bottom: 0;
+}
+
 .warning {
     border-left: 3px solid var(--bz-warn);
 }

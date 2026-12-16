@@ -35,7 +35,7 @@ The performance implications seemed significant at first glance. PCIe Gen 1 prov
 
 ## Verifying the Configuration
 
-To ensure this wasn't a hardware misconfiguration, we proceeded with a thorough investigation using standard Linux diagnostic tools. This kind of low-level verification is one of the signals we rely on when building a [GPU observability and reliability stack](/networking) - a single downgraded link can otherwise hide behind green dashboards for weeks.
+To ensure this wasn't a hardware misconfiguration, we proceeded with a thorough investigation using standard Linux diagnostic tools. This kind of low-level check is part of how we [bring up GPU pods at energy sites](/distributed-gpu-compute#bringup): a single downgraded link can otherwise hide behind green dashboards for weeks.
 
 ### PCIe Link Status Verification
 

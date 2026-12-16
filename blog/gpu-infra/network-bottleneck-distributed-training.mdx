@@ -18,7 +18,7 @@ image: /img/blog/network-bottleneck-distributed-training.png
 
 You've set up distributed training across multiple GPU servers. PyTorch DDP is configured. The job is running. But something's wrong - it's not faster than single-node training. It might even be slower.
 
-Before you blame the framework, the drivers, or the model, check your network. In most cases, **the network is the bottleneck**. This is exactly the class of problem our [distributed training optimization](/networking#traffic) engagements were built around.
+Before you blame the framework, the drivers, or the model, check your network. In most cases, **the network is the bottleneck**. This is exactly the class of problem our [networking work for GPU clusters](/networking#traffic) starts from.
 
 This post will teach you how to calculate whether your network is limiting your distributed training performance, and by how much.
 

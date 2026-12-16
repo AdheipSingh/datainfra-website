@@ -30,7 +30,7 @@ for f in $PAGES; do
   grep -qF '{/<em>' "$f" && bad "an MDX comment shows as text in $f"
   # No FAQ sections (CLAUDE.md), and not the 17 Nov positioning line.
   grep -q 'FAQPage' "$f" && bad "FAQPage markup in $f"
-  grep -qi 'Frequently Asked Questions' "$f" && bad "FAQ section in $f"
+  grep -qiE '<h[1-6][^>]*>[[:space:]]*(FAQs?|Frequently asked questions|Common questions)\b' "$f" && bad "FAQ heading in $f"
   grep -qF 'designs GPU data centers' "$f" && bad "old positioning line in $f"
 done
 # No two indexable pages share a description.

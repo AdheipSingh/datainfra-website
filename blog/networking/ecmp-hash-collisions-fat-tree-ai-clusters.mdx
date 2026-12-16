@@ -28,7 +28,7 @@ The usual explanation is that all-to-all traffic floods the fabric with so many 
 
 The topology does its job. In a k-ary fat-tree every host-to-host path through the spine is the same length, so all of them are genuinely equal-cost. For k=8 that means 8 pods, 4 edge and 4 aggregation switches per pod, (k/2)² = 16 core switches, k³/4 = 128 hosts, and 4 × 4 = 16 distinct paths between a pair of pods.
 
-ECMP's view of that is correct and its mechanism is cheap: hash some header fields - typically source and destination IP plus ports - and use the result to index the path set. Same flow, same path, for the life of the flow. No per-packet state, no reordering, no signalling.
+ECMP's view of that is correct and its mechanism is cheap: hash some header fields - typically source and destination IP plus ports - and use the result to index the path set. Same flow, same path, for the life of the flow. No per-packet state, no reordering, no signaling.
 
 The cost of that cheapness is that the decision is made once, from fields that say nothing about load, and is never revisited.
 
@@ -36,7 +36,7 @@ The cost of that cheapness is that the decision is made once, from fields that s
 
 This is where AI traffic differs from the web-serving workload ECMP was designed around. NVIDIA's own [Spectrum-X architecture paper](https://www.virtualgraffiti.com.au/datasheets/Nvidia/pdf7.pdf) puts it directly: AI and storage workloads "tend to generate very few, but very large flows," which "dominate the bandwidth usage per link, significantly reducing the total number of flows and resulting in very low entropy."
 
-A ring or tree AllReduce is exactly that. Each GPU opens a small number of long-lived queue pairs to a small number of neighbours and drives them at line rate for the whole gradient exchange. One NIC, a couple of elephant flows, four uplinks to choose from - and a hash function that has four bits of useful input.
+A ring or tree AllReduce is exactly that. Each GPU opens a small number of long-lived queue pairs to a small number of neighbors and drives them at line rate for the whole gradient exchange. One NIC, a couple of elephant flows, four uplinks to choose from - and a hash function that has four bits of useful input.
 
 ![Four elephant flows hashed onto four uplinks, two colliding on one uplink while another sits idle](/img/blog/ecmp-hash-collision-uplinks.svg)
 
@@ -73,12 +73,12 @@ This also explains why the real symptom is rarely a flat 40% loss. Spectrum-X's 
 
 On Ethernet, Spectrum-X does the same per-packet selection and pushes the reordering problem to the NIC, where Direct Data Placement writes payloads into host or GPU memory in the right order so applications never see the spraying. Their claim for the combination is effective bandwidth rising "from 60 percent on standard Ethernet to 95 percent with Spectrum-X (1.6X)".
 
-Two things worth saying that the vendor material does not lead with. First, AR is not free: per-packet spraying only works when the receiving adapter can reorder, which is why AR can be disabled per Service Level for traffic that needs strict ordering on adapters that cannot. Second, routing is the wrong layer to fix some of this. **SHARP** performs the reduction inside the switches, so the all-to-all exchange never crosses the spine as host-to-host traffic at all, and a **rail-optimised** topology keeps most collective traffic on a single rail where there is no spine hop to load-balance. Both remove traffic instead of scheduling it better.
+Two things worth saying that the vendor material does not lead with. First, AR is not free: per-packet spraying only works when the receiving adapter can reorder, which is why AR can be disabled per Service Level for traffic that needs strict ordering on adapters that cannot. Second, routing is the wrong layer to fix some of this. **SHARP** performs the reduction inside the switches, so the all-to-all exchange never crosses the spine as host-to-host traffic at all, and a **rail-optimized** topology keeps most collective traffic on a single rail where there is no spine hop to load-balance. Both remove traffic instead of scheduling it better.
 
 ## What to check on a fabric you already run
 
-- **Look at per-uplink counters, not aggregate utilisation.** Skew across the uplinks of one leaf during a training step is the signature. An average that looks healthy hides it by construction.
-- **Confirm AR is actually on.** It is enabled by default on recent InfiniBand systems, but "default" is not evidence - verify it in the SM configuration or UFM, and on Ethernet verify it in the switch config rather than assuming Spectrum hardware implies Spectrum-X behaviour.
+- **Look at per-uplink counters, not aggregate utilization.** Skew across the uplinks of one leaf during a training step is the signature. An average that looks healthy hides it by construction.
+- **Confirm AR is actually on.** It is enabled by default on recent InfiniBand systems, but "default" is not evidence - verify it in the SM configuration or UFM, and on Ethernet verify it in the switch config rather than assuming Spectrum hardware implies Spectrum-X behavior.
 - **Check the adapters can reorder.** AR without NIC-side out-of-order handling is not a configuration you want to discover during a job.
 - **Measure with `all_reduce_perf` and compare bus bandwidth against what the topology should give you.** A 1.5-2x gap between measured and expected, with idle uplinks, is a load-balancing problem, not a NCCL tuning problem.
 - **Do not forget the storage network.** The same hashing applies to a handful of large NFS or object flows, and those collide for identical reasons.

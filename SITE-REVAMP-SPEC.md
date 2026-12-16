@@ -663,7 +663,7 @@ Please contact the owner of the site that linked you to the original URL and let
   - /distributed-gpu-compute: Service with name "Distributed GPU compute at energy sites", url https://baaz.dev/distributed-gpu-compute, provider BaaZ and areaServed Worldwide.
   - BreadcrumbList on every page except the home page, blog posts, tag pages and the 404 page, from src/theme/Root.js. It starts with Home, then adds one item per path segment, named from `SEGMENT_NAMES`: services › Services, networking › Networking, distributed-gpu-compute › Distributed GPU compute, open-source › Open source, wattplane › WattPlane, partners › Partners, about › About, contact › Contact, blog › Blog. A segment that is not listed is title-cased from its slug. `TRAILS` overrides the case study to Home › Networking › Case study, which matches its visible breadcrumb.
   - Each blog post, on the post's own page only (src/theme/BlogPostItem): BlogPosting and a BreadcrumbList of Home › Blog › the post title. BlogPosting carries the headline, the description, the image from the post's `image` (the site default if it has none), datePublished, dateModified (from an optional `updated` date, else the publish date), the author from blog/authors.yml, and BaaZ as publisher with logo-square.png.
-  - FAQPage: none. No page or post has an FAQ section (section 1), and scripts/build-check.sh fails on FAQPage markup or a "Frequently Asked Questions" heading.
+  - FAQPage: none. No page or post has an FAQ section (section 1), and scripts/build-check.sh fails on FAQPage markup or on a heading that reads FAQ, FAQs, Frequently asked questions or Common questions.
 - **Open Graph.** Every page gets og:type website, og:site_name BaaZ, og:locale en_US, twitter:card summary_large_image and twitter:site @baazhq (`themeConfig.metadata`). A blog post gets og:type article instead, from the blog theme. The default image is img/og-default.png (`themeConfig.image`). A page's og:title is its title tag unless the page sets its own, and only /networking does. Pages set their image with `<PageMetadata image=... />`.
 
 | Page | og:image | og:title |
@@ -698,7 +698,7 @@ All four files are in static/img at 1200 × 630.
   - /wattplane: to /distributed-gpu-compute (See the solution).
   - The case study: its breadcrumb, to / and /networking.
   - /open-source, /partners, /about and /contact: no in-page links to other pages.
-  - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. The end block is a post's only call to action.
+  - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. Apart from the end block, four archive posts close with a line that links to the booking page (section 6).
   - /services#\<layer id\> lands on an empty anchor at the top of the drawing, and the page's script pulls that layer out and scrolls the drawing into view.
 
 ## 6. Forms
@@ -769,7 +769,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
     - No two pages share a description, and the home page has no keywords tag.
     - No font URL inside the built CSS.
     - No old banner text, no dead saas-infra-part-2 link and no MDX comment showing as text.
-    - No FAQPage markup, no "Frequently Asked Questions" heading, and not the 17 Nov line "designs GPU data centers".
+    - No FAQPage markup, no heading that reads FAQ, FAQs, Frequently asked questions or Common questions, and not the 17 Nov line "designs GPU data centers".
     - On /services, an element for each layer anchor: bare-metal-and-gpu-systems, network-and-platform and workloads.
     - The two lines of the networking headline are separated by a space.
   - **SEO script.** `scripts/seo-check.sh <base URL>` (default https://baaz.dev) runs by hand. It checks for:
@@ -802,6 +802,8 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 
 ## 9. Known gaps between the rules and the site
 
-None open. List a gap here when one is found, with what to change, and remove it once it is fixed.
+List a gap here when one is found, with what to change, and remove it once it is fixed.
 
-The six found while this spec was rebuilt on 16 Dec 2026 are fixed: the energy-sites share image is redrawn on the dark design; the FAQ sections are gone from the blog (six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section); the archive end block has the current line; /contact uses the site's sentence case, the current two kinds of compute and an H2; the /services layer links land on an element without JavaScript; and the case study's leftover latency sentence is gone. scripts/build-check.sh now fails on an FAQ section, on the 17 Nov "designs GPU data centers" line and on a missing /services layer anchor.
+- **UK spelling in the archive posts.** The archive posts under blog/SAAS/ and blog/kubernetes/ use UK spelling (centralised, organisation, behaviour, utilise, favour, centres and others), including the titles of the three Centralised Control Planes for SaaS posts. To change: US spelling in the text and titles. The URLs keep their slugs.
+
+Fixed on 16 Dec 2026, from the first list: the energy-sites share image is redrawn on the dark design. The FAQ sections are gone from the blog: six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section. The sentences in post bodies that pitched the old services now point at the current pages. The archive end block has the current line. /contact uses the site's sentence case, the current two kinds of compute and an H2. The /services layer links land on an element without JavaScript. The case study's leftover latency sentence is gone. The networking posts that were edited now use US spelling and no exclamation marks. scripts/build-check.sh now fails on FAQPage markup or an FAQ heading, on the 17 Nov "designs GPU data centers" line, and on a missing /services layer anchor.
