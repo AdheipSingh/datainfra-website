@@ -240,7 +240,7 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
             <div className={clsx("bz-container", styles.bar)}>
                 <div className={styles.left}>
                     <Link to="/" className={styles.brand} aria-label="BaaZ home">
-                        <img src="/img/logo-white.png" alt="" width="101" height="26" />
+                        <img src="/img/logo-mark-white.png" alt="" width="59" height="28" />
                     </Link>
 
                     <nav className={styles.links} aria-label="Primary">
