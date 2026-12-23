@@ -1,6 +1,6 @@
 # baaz.dev: structure and page copy
 
-*Spec for the site: ten pages plus the blog. It describes the site as built on main on 16 Dec 2026, after the dark redesign, the Services stack, the dropdown menu and the WattPlane and Partners pages. Build notes for the coding agent are in section 7; known gaps between the rules and the site are in section 9.*
+*Spec for the site: ten pages plus the blog. It describes the site as built on main on 23 Dec 2026, after the dark redesign, the Services stack, the dropdown menu, the WattPlane and Partners pages, and the 23 Dec title, founder-line and structured-data changes. Build notes for the coding agent are in section 7; known gaps between the rules and the site are in section 9.*
 
 *Rebuilt 16 Dec 2026 from the code. It replaces the 17 Nov version, which described an earlier site. A copy change starts here: change this file and the page in the same pull request, so the two never drift apart again.*
 
@@ -125,7 +125,7 @@ scripts/seo-check.sh checks every page in section 2 for a 200. It checks every r
 
 ## 4. Page copy
 
-Copy below is as built on main (16 Dec 2026). Eyebrows and small labels are typed in sentence case and set in capitals by CSS; text typed in capitals in the source is given in capitals here. In "- **Title.** text" lines the period after the bold title belongs to this spec, not to the page. Every "Talk to us" button opens the booking page (cal.com/baazhq) in a new tab.
+Copy below is as built on main (23 Dec 2026). Eyebrows and small labels are typed in sentence case and set in capitals by CSS; text typed in capitals in the source is given in capitals here. In "- **Title.** text" lines the period after the bold title belongs to this spec, not to the page. Every "Talk to us" button opens the booking page (cal.com/baazhq) in a new tab.
 
 ### 4.1 Home (/)
 
@@ -665,7 +665,7 @@ Please contact the owner of the site that linked you to the original URL and let
 - **Robots.** Every page carries robots "index, follow" (`themeConfig.metadata`). The tag index and the tag pages carry "noindex, follow". The 404 page carries "noindex". `NOINDEX_TAGS` in src/theme/BlogPostItem is empty, so every post is indexable. static/robots.txt allows everything and names the sitemap. static/llms.txt, served at /llms.txt, sums up BaaZ in one line and links the main pages, the blog, the case study and /contact, each with one line, for language models that read the site.
 - **Sitemap.** The classic preset's sitemap at /sitemap.xml: changefreq weekly, priority 0.5, ignoring /blog/tags, /blog/tags/** and /blog/archive. The plugin also leaves out the 404 page and any page whose robots tag says noindex. The archive page is not built (`archiveBasePath: null`), and /blog/archive returns a 301 to /blog. The sitemap lists every page under src/pages and every post: /, /services, /networking, /distributed-gpu-compute, /case-studies/rdma-kubernetes, /wattplane, /open-source, /partners, /about, /contact and /blog. Confirm that none of the retired URLs in section 3 is in it.
 - **Feeds.** The blog publishes an RSS feed at /blog/rss.xml and an Atom feed at /blog/atom.xml (`feedOptions` type all). Both are titled "BaaZ GPU Infrastructure Blog" and use the blog description. Their copyright line is "Copyright <current year> BaaZ".
-- **Structured data.** All of it is JSON-LD. BaaZ is described once, in the home page's Organization block, @id https://baaz.dev/#organization. Every other block that refers to BaaZ points at that @id; where a block also names BaaZ, it adds only the name and url. The founder is https://baaz.dev/#founder.
+- **Structured data.** All of it is JSON-LD. BaaZ is described once, in the home page's Organization block, @id https://baaz.dev/#organization. Every other block that refers to BaaZ points at that @id. Where a block also names BaaZ, it repeats only the name and url; the BlogPosting publisher also keeps the logo. The founder is https://baaz.dev/#founder.
   - Every page: WebSite (@id https://baaz.dev/#website, name BaaZ, url https://baaz.dev, publisher BaaZ by its @id), from `headTags` in docusaurus.config.js.
   - Home only: Organization, in src/pages/index.js, @id https://baaz.dev/#organization. It carries the name BaaZ, the url, the logo /img/logo-square.png and the page's meta description. It also carries the founder as a Person (@id https://baaz.dev/#founder, jobTitle "Founder and Principal Engineer, GPU Engineering", url https://baaz.dev/about) with LinkedIn and GitHub profiles, the company's LinkedIn and GitHub pages, a sales contactPoint at the booking page, and areaServed Worldwide.
   - /services: Service with name "GPU infrastructure consulting and services", serviceType "GPU infrastructure consulting", url https://baaz.dev/services, provider BaaZ (by its @id) and areaServed Worldwide.
@@ -723,17 +723,17 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 
 - **Pages.** Each page is a React component with its own CSS module. Each renders `<Navbar />` itself inside the theme `Layout`; the footer comes from the theme.
   - src/pages/index.js and index.module.css (home): HeroSystem (the home drawing), TalkToUs and ArrowIcon. The page holds the Organization JSON-LD.
-  - src/pages/services/: LayerStack (the stack drawing, in LayerStack/StackArt.jsx, and the three layer cards), TalkToUs and ArrowIcon. The partner-led rows are the `PARTNER_LED` array.
-  - src/pages/networking/: LandingDiagram with `NETWORKING_DESKTOP` and `NETWORKING_MOBILE` from LandingDiagram/diagrams.js, ArrowIcon and `BOOKING_URL`. The page has its own `BookButton`, and passes its own menu button through `<Navbar cta={...} />`.
-  - src/pages/distributed-gpu-compute/: TalkToUs. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id.
+  - src/pages/services/: LayerStack (the stack drawing, in LayerStack/StackArt.jsx, and the three layer cards), TalkToUs and ArrowIcon. The partner-led rows are the `PARTNER_LED` array. The page holds the Service JSON-LD.
+  - src/pages/networking/: LandingDiagram with `NETWORKING_DESKTOP` and `NETWORKING_MOBILE` from LandingDiagram/diagrams.js, ArrowIcon, trackCtaClick and `BOOKING_URL`. The page has its own `BookButton`, and passes its own menu button through `<Navbar cta={...} />`.
+  - src/pages/distributed-gpu-compute/: TalkToUs and ArrowIcon. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id. A stage with a `link` shows it under its YOU GET box (stage 03, See WattPlane). The page holds the Service JSON-LD.
   - src/pages/wattplane/: TalkToUs and ArrowIcon. The console screenshot is in static/img/wattplane/.
   - src/pages/open-source/: no shared component. The table is the `PULLS` array, and the three counters count it. A `#wattplane` hash goes to /wattplane: a head script handles a page load, and an effect handles navigation inside the site.
   - src/pages/partners/: ArrowIcon and `BOOKING_URL`. The partners are the `PARTNERS` array: area, name, logo (under static/img/partners/), the one-line body, the lead with a link, and the partner's site. The names live there and nowhere else in the spec.
-  - src/pages/about/: TalkToUs.
+  - src/pages/about/: TalkToUs and ArrowIcon. The page holds the founder's Person JSON-LD.
   - src/pages/contact/: the booking embed, and no shared component.
   - src/pages/case-studies/rdma-kubernetes/: RdmaWriteUp (the case study body and its diagrams), inside a `.site` wrapper.
 - **Shared components (src/components).**
-  - In use: Layout (Navbar and Footer), ui (ArrowIcon and TalkToUs), HeroSystem (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
+  - In use: Layout (Navbar and Footer), ui (ArrowIcon, TalkToUs and trackCtaClick), HeroSystem (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
   - TerminalWindow, Installation and GoInstallation are registered for MDX in src/theme/MDXComponents.js, but no post uses them now.
   - FAQSection and ServiceCTA were removed on 16 Dec 2026, with the FAQ sections and old-service panels the blog posts used them for.
   - Do not add a technologies list, an FAQ or a process-steps component to a page. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
@@ -752,7 +752,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - MDXComponents puts every post image on a light panel (`.blog-figure`).
   - Blog options in docusaurus.config.js: 21 posts per list page (`postsPerPage`), no blog sidebar (`blogSidebarCount: 0`), and a reading time on every post (`showReadingTime`).
 - **NotFound and Root.** src/theme/NotFound.js is Docusaurus's own 404 text ("Page Not Found") with the site Navbar, set to noindex. src/theme/Root.js adds the BreadcrumbList (section 5) and a gtag stub.
-- **Analytics.** Google Analytics comes through the preset's gtag option (anonymized IP), and Vercel Analytics through src/theme/Footer. A click on a booking button sends one Google Analytics event, `gtag("event", "cta_click", { cta_label, page_path })`, with the button text and `window.location.pathname`. Three buttons send it: Talk to us (src/components/ui/TalkToUs.jsx), the menu button (CtaLink in src/components/Layout/Navbar.jsx, in the bar and in the phone menu) and BookButton on /networking. They share src/components/ui/trackCtaClick.js, which never prevents or delays the click.
+- **Analytics.** Google Analytics comes through the preset's gtag option (anonymized IP), and Vercel Analytics through src/theme/Footer. Three booking buttons send one Google Analytics event on each click, `gtag("event", "cta_click", { cta_label, page_path })`, with the button text and `window.location.pathname`: Talk to us (src/components/ui/TalkToUs.jsx, wherever it appears, the footer included), the menu button (CtaLink in src/components/Layout/Navbar.jsx, in the bar and in the phone menu) and BookButton on /networking. Connect with us on /partners also opens the booking page but sends no event. The three share src/components/ui/trackCtaClick.js, which never prevents or delays the click.
 - **Design tokens and global classes.** These live in src/css/custom.css. The site is dark only: `colorMode` is dark with no switch.
   - Tokens on `:root`, all named `--bz-*`. Surfaces: `--bz-bg`, `--bz-panel`, `--bz-panel-deep`, `--bz-panel-hover` and `--bz-footer`. Text: `--bz-ink`, `--bz-ink-2`, `--bz-quiet` and `--bz-faint`. Lines: `--bz-line` to `--bz-line-strong`. Accent: `--bz-accent` (#5B8CFF), `--bz-accent-soft`, `--bz-accent-line`, `--bz-accent-wash` and `--bz-accent-wash-2`. Status: `--bz-ok` and `--bz-warn`, each with a `-wash` variant (the open-source pills use them). Type: `--bz-sans` (Geist) and `--bz-mono` (Geist Mono). Layout: `--bz-container` (1200px) and `--bz-gutter` (32px).
   - Older token names (`--bg`, `--text`, `--accent` and others) point at the `--bz-*` tokens for older styles, and the Infima variables are set to them as well.
