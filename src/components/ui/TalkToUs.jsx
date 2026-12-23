@@ -2,6 +2,9 @@ import React from "react"
 import clsx from "clsx"
 import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
 import ArrowIcon from "./ArrowIcon"
+import trackCtaClick from "./trackCtaClick"
+
+const LABEL = "Talk to us"
 
 /**
  * The "Talk to us" button. Opens the booking page in a new tab.
@@ -19,8 +22,9 @@ export default function TalkToUs({ variant = "primary", small = false, className
             target="_blank"
             rel="noopener noreferrer"
             className={clsx("bz-btn", `bz-btn--${variant}`, small && "bz-btn--sm", className)}
+            onClick={() => trackCtaClick(LABEL)}
         >
-            Talk to us
+            {LABEL}
             <ArrowIcon size={small ? 15 : 16} />
         </a>
     )

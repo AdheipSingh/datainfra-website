@@ -3,6 +3,8 @@ import clsx from "clsx"
 import Link from "@docusaurus/Link"
 import { useLocation } from "@docusaurus/router"
 import { useIsomorphicLayoutEffect } from "@docusaurus/theme-common"
+// By path, not from ui/index: ui/TalkToUs imports BOOKING_URL from this file.
+import trackCtaClick from "@site/src/components/ui/trackCtaClick"
 import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
@@ -52,12 +54,17 @@ function ChevronIcon({ className }) {
     )
 }
 
+// The menu button. Every click sends a cta_click event, then runs onClick.
 function CtaLink({ cta, className, onClick }) {
     const external = /^https?:\/\//.test(cta.href)
+    const handleClick = (e) => {
+        trackCtaClick(cta.label)
+        if (onClick) onClick(e)
+    }
     return external ? (
-        <a href={cta.href} className={className} target="_blank" rel="noopener noreferrer" onClick={onClick}>{cta.label}</a>
+        <a href={cta.href} className={className} target="_blank" rel="noopener noreferrer" onClick={handleClick}>{cta.label}</a>
     ) : (
-        <Link to={cta.href} className={className} onClick={onClick}>{cta.label}</Link>
+        <Link to={cta.href} className={className} onClick={handleClick}>{cta.label}</Link>
     )
 }
 

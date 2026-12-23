@@ -2,11 +2,22 @@ import React from "react"
 import clsx from "clsx"
 import Layout from "@theme/Layout"
 import Link from "@docusaurus/Link"
+import Head from "@docusaurus/Head"
 import { PageMetadata } from "@docusaurus/theme-common"
 import { Navbar } from "@site/src/components/Layout"
 import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
 import LayerStack from "@site/src/components/LayerStack"
 import styles from "./styles.module.css"
+
+const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "GPU infrastructure consulting and services",
+    "serviceType": "GPU infrastructure consulting",
+    "url": "https://baaz.dev/services",
+    "provider": { "@type": "Organization", "@id": "https://baaz.dev/#organization", "name": "BaaZ", "url": "https://baaz.dev" },
+    "areaServed": "Worldwide",
+}
 
 // Work around the cluster that partners lead.
 const PARTNER_LED = [
@@ -18,10 +29,13 @@ const PARTNER_LED = [
 export default function Services() {
     return (
         <Layout
-            title="GPU Infrastructure Services, From Bare Metal to Models"
-            description="Bare metal and GPU systems, GPU networking and Kubernetes, training and inference. In a data center or across energy sites; one layer or all three."
+            title="GPU Infrastructure Consulting, From Bare Metal to Models"
+            description="GPU infrastructure consulting and engineering: bare metal and GPU systems, networking and Kubernetes, training and inference. In a data center or at energy sites."
         >
             <PageMetadata image="/img/og-default.png" />
+            <Head>
+                <script type="application/ld+json">{JSON.stringify(serviceSchema)}</script>
+            </Head>
             <Navbar />
             <main>
                 {/* Opening */}

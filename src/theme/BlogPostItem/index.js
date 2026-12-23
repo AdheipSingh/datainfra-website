@@ -21,6 +21,10 @@ function hasNoindexTag(tags) {
 }
 
 const SITE = "https://baaz.dev"
+// The home page's Organization block and the /about Person block.
+const ORGANIZATION_ID = `${SITE}/#organization`
+const FOUNDER_ID = `${SITE}/#founder`
+const FOUNDER_URL = `${SITE}/about`
 const absolute = (path) => (/^https?:\/\//.test(path) ? path : `${SITE}/${String(path).replace(/^\//, "")}`)
 
 // BlogPosting and BreadcrumbList markup, on the post's own page only: list
@@ -49,15 +53,19 @@ function BlogPostStructuredData() {
         "url": url,
         "author": authors && authors.length > 0 ? {
             "@type": "Person",
+            // The founder's author entry points at the Person block on /about.
+            ...(authors[0].url === FOUNDER_URL && { "@id": FOUNDER_ID }),
             "name": authors[0].name || "BaaZ",
             "url": authors[0].url || SITE
         } : {
             "@type": "Organization",
+            "@id": ORGANIZATION_ID,
             "name": "BaaZ",
             "url": SITE
         },
         "publisher": {
             "@type": "Organization",
+            "@id": ORGANIZATION_ID,
             "name": "BaaZ",
             "url": SITE,
             "logo": {

@@ -36,9 +36,12 @@
 - Contributions are "we contribute to", never "ours" or "our code". List only merged changes, each linked. The one exception is the /open-source table, which also lists open pull requests, marked Open.
 - No figures BaaZ cannot back with its own delivery: no utilization, speed-up, cost or fleet-size numbers, and no "proven" or "in production" for the energy-sites work.
 - Never write "one team" claims.
-- WattPlane: don't say it is in development, and don't mention its license.
+- WattPlane: don't say it is in development, and don't mention its license. Once its repository is public, the WattPlane page links to it and the title tag says open-source.
 - No FAQ sections, no testimonials, no "technologies we work with" lists. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
 - Plain words. Tunnel, not overlay. Security chip, not TPM. Its own lane on the router, not VLAN. Power readings, not telemetry, when talking to the energy side. The networking page is the exception: it uses its readers' terms (underlay, overlay, RDMA, SR-IOV, PFC, ECN).
+- Two search terms are allowed in title tags and meta descriptions only, never in headings or body copy: "behind-the-meter" on /distributed-gpu-compute, and "consulting" on /services. They are the words those pages' readers search.
+- /about names the founder: name and title, with a link to /open-source. No page lists credentials, memberships or past employers.
+- Structured data names BaaZ once. Every block that refers to BaaZ points at https://baaz.dev/#organization, and the founder is https://baaz.dev/#founder. Don't write a second copy of the organization's details.
 - US spelling. Short sentences. No em dashes in headings. No exclamation marks. Nothing that reads as marketing.
 - Build to this spec. Do not improvise copy.
 - An existing URL is never changed or removed without a 301 in vercel.json. Every new page and every redirect goes into scripts/seo-check.sh.
@@ -98,7 +101,7 @@ Every retired or moved URL returns a 301, with and without a trailing slash, so 
 | /services/gpu-networking | /networking | |
 | /services/gpu-kubernetes | /networking#layers | |
 | /services/gpu-monitoring | /networking | |
-| /case-studies | /networking#open-source | |
+| /case-studies | /case-studies/rdma-kubernetes | |
 | /audit | /networking#audit | |
 | /solutions | /distributed-gpu-compute | |
 | /solutions/distributed-gpu-compute-energy-sites | /distributed-gpu-compute | |
@@ -131,7 +134,7 @@ Job of the page: says what BaaZ runs, GPU compute at energy sites and GPU cluste
 Title tag: Distributed GPU Compute at Energy Sites and GPU Clusters \| BaaZ  
 Meta description: BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, with WattPlane managing GPU power.  
 og image: the site default, /img/og-default.png. No separate og:title; the title tag is used.  
-Structured data: an Organization block (the only one on the home page), set in src/pages/index.js, with the meta description as its description.
+Structured data: an Organization block (the only one on the home page), set in src/pages/index.js, with the meta description as its description. Its @id, https://baaz.dev/#organization, is the one every other block points at (section 5).
 
 **Eyebrow:** GPU infrastructure
 
@@ -223,9 +226,10 @@ Button: Talk to us. Text and button sit in one bordered card.
 
 Job of the page: shows the three layers BaaZ takes on, from bare metal to running models, with the partner-led site work under them. One action: Talk to us, in the menu, at the end and in the footer.
 
-Title tag: GPU Infrastructure Services, From Bare Metal to Models \| BaaZ  
-Meta description: Bare metal and GPU systems, GPU networking and Kubernetes, training and inference. In a data center or across energy sites; one layer or all three.  
+Title tag: GPU Infrastructure Consulting, From Bare Metal to Models \| BaaZ  
+Meta description: GPU infrastructure consulting and engineering: bare metal and GPU systems, networking and Kubernetes, training and inference. In a data center or at energy sites.  
 og image: /img/og-default.png, set on the page (the same image as the site default). No separate og:title; the title tag is used.  
+Structured data: Service, name "GPU infrastructure consulting and services", serviceType "GPU infrastructure consulting", url https://baaz.dev/services, provider BaaZ (by its @id), areaServed Worldwide.  
 Breadcrumb data: Home › Services, from src/theme/Root.js. No breadcrumb is shown on the page.
 
 **Eyebrow:** Services
@@ -286,11 +290,11 @@ Button: Talk to us. Text and button sit in one bordered card.
 
 Reader: a CEO or technology executive at a company with sites and power who has never heard of BaaZ, arriving from a message, a referral or search. One action: Talk to us, in the menu, at the end and in the footer. Each opens the booking page (cal.com/baazhq) in a new tab. The whitepaper, site types and customer segments are kept for outreach: no solar, batteries or homes on the page, and no list of who it is built for. The energy system is the customer's. The page claims nothing about managing or controlling energy. Words not in the page's own copy (the shared footer, with its "Training and inference" link, aside): agent, tunnel, enrollment, gateway, control plane, telemetry, depot, inference.
 
-Title tag: Distributed GPU Compute at Energy Sites \| BaaZ  
-Meta description: Distributed GPU compute at energy sites in five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, then run it.  
+Title tag: Behind-the-Meter GPU Compute at Energy Sites \| BaaZ  
+Meta description: Distributed GPU compute at energy sites, behind the meter. Five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, run it.  
 og:title: not set separately. It repeats the title tag.  
 og image: /img/og-energy-sites.png, 1200 × 630, on the dark design: the BaaZ mark, the eyebrow DISTRIBUTED GPU COMPUTE AT ENERGY SITES, the H1, the line "We start once the pods are in place." and the five stages as a row of cards (01 Bring-up to 05 Operate).  
-Structured data: Service, name "Distributed GPU compute at energy sites", url https://baaz.dev/distributed-gpu-compute, provider BaaZ, areaServed Worldwide. The site-wide BreadcrumbList (src/theme/Root.js) names the page "Distributed GPU compute".
+Structured data: Service, name "Distributed GPU compute at energy sites", alternateName "Behind-the-meter GPU compute", url https://baaz.dev/distributed-gpu-compute, provider BaaZ (by its @id), areaServed Worldwide. The site-wide BreadcrumbList (src/theme/Root.js) names the page "Distributed GPU compute".
 
 **Eyebrow:** Solution · Distributed GPU compute at energy sites
 
@@ -302,7 +306,7 @@ There is no button under the headline.
 
 **Stage rail (the five-stage lifecycle):** a row of five cards under the lead. Each card shows a number and a name and links to its stage below: 01 Bring-up (#bringup) · 02 Connect (#connect) · 03 Power (#power) · 04 Prove (#prove) · 05 Operate (#operate). On narrow screens the cards wrap onto more rows. The home page's lifecycle cards link to the same five anchors, so keep them.
 
-**The five stages.** One section per stage, in order. Stages 02 and 04 sit on the panel background. On the left of each: the eyebrow, the H2 and a box labeled YOU GET. On the right: rows, each a name with its text beside it. On narrower screens the rows move below the box, and on a phone each name sits above its text. Below, rows are written "- **Name.** text". On the page the name has no period, and the text ends exactly as shown.
+**The five stages.** One section per stage, in order. Stages 02 and 04 sit on the panel background. On the left of each: the eyebrow, the H2 and a box labeled YOU GET. Stage 03 also has a link under the box. On the right: rows, each a name with its text beside it. On narrower screens the rows move below the box, and on a phone each name sits above its text. Below, rows are written "- **Name.** text". On the page the name has no period, and the text ends exactly as shown.
 
 **H2 (anchor: bringup), eyebrow "01 · BRING-UP":** Every pod on one baseline, brought up remotely.
 
@@ -326,6 +330,8 @@ You get: Every site joined to one fleet you can run from anywhere.
 **H2 (anchor: power), eyebrow "03 · POWER":** GPU power that follows each site's supply.
 
 You get: WattPlane connected to the energy system from the first day of power.
+
+Link, under the box: See WattPlane (/wattplane).
 
 - **Reads.** The energy system: what each site can supply, minute by minute
 - **Sets.** Each GPU's power limit, within its own range
@@ -364,7 +370,7 @@ Title tag: GPU Cluster Networking on Kubernetes \| BaaZ
 Meta description: Network design for GPU clusters on Kubernetes: a switch underlay for RDMA training, a pod overlay for inference and developer traffic, and a two-week audit.  
 og:title: One GPU cluster, three kinds of traffic  
 og image: /img/og-networking.png, 1200 × 630. It shows the eyebrow and the H1 above the drawing, on white, with the BaaZ logo.  
-Structured data: Service, name "GPU Cluster Audit", url https://baaz.dev/networking, provider BaaZ, areaServed Worldwide. The BreadcrumbList (Home › Networking) comes from src/theme/Root.js.
+Structured data: Service, name "GPU Cluster Audit", url https://baaz.dev/networking, provider BaaZ (by its @id), areaServed Worldwide. The BreadcrumbList (Home › Networking) comes from src/theme/Root.js.
 
 Menu button: Book a GPU Cluster Audit (the page passes its own; it opens the booking page, cal.com/baazhq, in a new tab). The label is long, so at 1080 px and below the menu folds into the phone menu and the button becomes the first item of the open menu.
 
@@ -538,7 +544,7 @@ Under the table: Status as on GitHub, December 2026.
 
 One card per partner: what they do, their logo, who leads it and their site. Then an invitation to partner with BaaZ.
 
-Title tag: Partners \| BaaZ  
+Title tag: GPU Infrastructure Partners \| BaaZ  
 Meta description: The partners BaaZ builds with: site management and cooling, and observability, around GPU clusters we take from bare metal to running models.  
 og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).
 
@@ -573,9 +579,10 @@ Button: Connect with us. It opens the booking page (cal.com/baazhq) in a new tab
 
 ### 4.8 About (/about)
 
-Title tag: About \| BaaZ  
+Title tag: About the GPU Infrastructure Engineering Team \| BaaZ  
 Meta description: BaaZ is an engineering team for GPU infrastructure: distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to models.  
-og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).
+og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).  
+Structured data: Person, @id https://baaz.dev/#founder, the founder's name, jobTitle "Founder and Principal Engineer, GPU Engineering", url https://baaz.dev/about, worksFor BaaZ (by its @id), and the founder's LinkedIn and GitHub profiles as sameAs.
 
 Menu button: Talk to us (the default), opens the booking page.
 
@@ -585,16 +592,18 @@ Menu button: Talk to us (the default), opens the booking page.
 
 **Lead:** We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project.
 
-Under it, in small type: Engineering from India.
+Under it, in small type: Founded by Adheip Singh, Principal Engineer, GPU Engineering.  
+Link, under that line: See our open-source work (/open-source).  
+Then, in small type: Engineering from India.
 
 **Closing card. H2 (no anchor):** Talk to the engineers who would build it.  
 Button: Talk to us. It opens the booking page (cal.com/baazhq) in a new tab.
 
-Nothing else is on the page. No element has the id partners: the old "Working with partners" section is gone, and the partners have their own page (4.7).
+The page has no other sections. No element has the id partners: the old "Working with partners" section is gone, and the partners have their own page (4.7).
 
 ### 4.9 Contact (/contact)
 
-Title tag: Contact \| BaaZ  
+Title tag: Contact Our GPU Infrastructure Engineers \| BaaZ  
 Meta description: Contact BaaZ about GPU clusters in racks or GPU compute at energy sites. One line about the deployment is enough to start.  
 og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).
 
@@ -653,16 +662,18 @@ Please contact the owner of the site that linked you to the original URL and let
 
 - **Titles and descriptions.** Each page passes its own title and description to `Layout`. The title tag is that title, then " \| BaaZ" (`titleDelimiter` in docusaurus.config.js). No two indexable pages share a description; scripts/build-check.sh fails if they do. The /blog page takes its title and description from the blog options in docusaurus.config.js: "GPU Infrastructure Blog" and "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads." Pages that set no description of their own (the 404 page, the tag index and the tag pages) carry the site default from `themeConfig.metadata`: "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." `themeConfig.metadata` also sets author "BaaZ" and the Google site-verification tag.
 - **Canonical.** No page sets its own. Docusaurus writes exactly one self-canonical on every page: https://baaz.dev plus the path, with no trailing slash (the home page's is https://baaz.dev/). `trailingSlash: false` is set in docusaurus.config.js and in vercel.json, with `cleanUrls`. og:url and the hreflang `en` and `x-default` alternates carry the same URL. A URL with a trailing slash gets a 308 to the slashless one. www.baaz.dev gets a 301 to baaz.dev for every path (vercel.json).
-- **Robots.** Every page carries robots "index, follow" (`themeConfig.metadata`). The tag index and the tag pages carry "noindex, follow". The 404 page carries "noindex". `NOINDEX_TAGS` in src/theme/BlogPostItem is empty, so every post is indexable. static/robots.txt allows everything and names the sitemap.
+- **Robots.** Every page carries robots "index, follow" (`themeConfig.metadata`). The tag index and the tag pages carry "noindex, follow". The 404 page carries "noindex". `NOINDEX_TAGS` in src/theme/BlogPostItem is empty, so every post is indexable. static/robots.txt allows everything and names the sitemap. static/llms.txt, served at /llms.txt, sums up BaaZ in one line and links the main pages, the blog, the case study and /contact, each with one line, for language models that read the site.
 - **Sitemap.** The classic preset's sitemap at /sitemap.xml: changefreq weekly, priority 0.5, ignoring /blog/tags, /blog/tags/** and /blog/archive. The plugin also leaves out the 404 page and any page whose robots tag says noindex. The archive page is not built (`archiveBasePath: null`), and /blog/archive returns a 301 to /blog. The sitemap lists every page under src/pages and every post: /, /services, /networking, /distributed-gpu-compute, /case-studies/rdma-kubernetes, /wattplane, /open-source, /partners, /about, /contact and /blog. Confirm that none of the retired URLs in section 3 is in it.
 - **Feeds.** The blog publishes an RSS feed at /blog/rss.xml and an Atom feed at /blog/atom.xml (`feedOptions` type all). Both are titled "BaaZ GPU Infrastructure Blog" and use the blog description. Their copyright line is "Copyright <current year> BaaZ".
-- **Structured data.** All of it is JSON-LD:
-  - Every page: WebSite (name BaaZ, url https://baaz.dev), from `headTags` in docusaurus.config.js.
-  - Home only: Organization, in src/pages/index.js. It carries the name BaaZ, the url, the logo /img/logo-square.png and the page's meta description. It also carries the founder as a Person (jobTitle Founder) with LinkedIn and GitHub profiles, the company's LinkedIn and GitHub pages, a sales contactPoint at the booking page, and areaServed Worldwide.
-  - /networking: Service with name "GPU Cluster Audit", url https://baaz.dev/networking, provider BaaZ and areaServed Worldwide.
-  - /distributed-gpu-compute: Service with name "Distributed GPU compute at energy sites", url https://baaz.dev/distributed-gpu-compute, provider BaaZ and areaServed Worldwide.
+- **Structured data.** All of it is JSON-LD. BaaZ is described once, in the home page's Organization block, @id https://baaz.dev/#organization. Every other block that refers to BaaZ points at that @id; where a block also names BaaZ, it adds only the name and url. The founder is https://baaz.dev/#founder.
+  - Every page: WebSite (@id https://baaz.dev/#website, name BaaZ, url https://baaz.dev, publisher BaaZ by its @id), from `headTags` in docusaurus.config.js.
+  - Home only: Organization, in src/pages/index.js, @id https://baaz.dev/#organization. It carries the name BaaZ, the url, the logo /img/logo-square.png and the page's meta description. It also carries the founder as a Person (@id https://baaz.dev/#founder, jobTitle "Founder and Principal Engineer, GPU Engineering", url https://baaz.dev/about) with LinkedIn and GitHub profiles, the company's LinkedIn and GitHub pages, a sales contactPoint at the booking page, and areaServed Worldwide.
+  - /services: Service with name "GPU infrastructure consulting and services", serviceType "GPU infrastructure consulting", url https://baaz.dev/services, provider BaaZ (by its @id) and areaServed Worldwide.
+  - /networking: Service with name "GPU Cluster Audit", url https://baaz.dev/networking, provider BaaZ (by its @id) and areaServed Worldwide.
+  - /distributed-gpu-compute: Service with name "Distributed GPU compute at energy sites", alternateName "Behind-the-meter GPU compute", url https://baaz.dev/distributed-gpu-compute, provider BaaZ (by its @id) and areaServed Worldwide.
+  - /about: Person, @id https://baaz.dev/#founder, with the founder's name, jobTitle "Founder and Principal Engineer, GPU Engineering", url https://baaz.dev/about, worksFor BaaZ (by its @id), and the founder's LinkedIn and GitHub profiles as sameAs.
   - BreadcrumbList on every page except the home page, blog posts, tag pages and the 404 page, from src/theme/Root.js. It starts with Home, then adds one item per path segment, named from `SEGMENT_NAMES`: services › Services, networking › Networking, distributed-gpu-compute › Distributed GPU compute, open-source › Open source, wattplane › WattPlane, partners › Partners, about › About, contact › Contact, blog › Blog. A segment that is not listed is title-cased from its slug. `TRAILS` overrides the case study to Home › Networking › Case study, which matches its visible breadcrumb.
-  - Each blog post, on the post's own page only (src/theme/BlogPostItem): BlogPosting and a BreadcrumbList of Home › Blog › the post title. BlogPosting carries the headline, the description, the image from the post's `image` (the site default if it has none), datePublished, dateModified (from an optional `updated` date, else the publish date), the author from blog/authors.yml, and BaaZ as publisher with logo-square.png.
+  - Each blog post, on the post's own page only (src/theme/BlogPostItem): BlogPosting and a BreadcrumbList of Home › Blog › the post title. BlogPosting carries the headline, the description, the image from the post's `image` (the site default if it has none), datePublished, dateModified (from an optional `updated` date, else the publish date), the author from blog/authors.yml (with @id https://baaz.dev/#founder when the author's url is https://baaz.dev/about), and BaaZ as publisher (by its @id) with logo-square.png.
   - FAQPage: none. No page or post has an FAQ section (section 1), and scripts/build-check.sh fails on FAQPage markup or on a heading that reads FAQ, FAQs, Frequently asked questions or Common questions.
 - **Open Graph.** Every page gets og:type website, og:site_name BaaZ, og:locale en_US, twitter:card summary_large_image and twitter:site @baazhq (`themeConfig.metadata`). A blog post gets og:type article instead, from the blog theme. The default image is img/og-default.png (`themeConfig.image`). A page's og:title is its title tag unless the page sets its own, and only /networking does. Pages set their image with `<PageMetadata image=... />`.
 
@@ -685,19 +696,20 @@ All four files are in static/img at 1200 × 630.
 
 - **Primary terms.** Use each one where it reads naturally, and nowhere else.
   - Home: "Distributed GPU compute at energy sites" and "GPU clusters", in the title tag, the H1 and the meta description.
-  - /services: "GPU infrastructure services" in the title tag, and "from bare metal to" in the title tag and the H1.
+  - /services: "GPU infrastructure consulting" in the title tag and at the start of the meta description, and "from bare metal to" in the title tag and the H1. "Consulting" is in no heading and no body copy.
   - /networking: "GPU cluster networking on Kubernetes" in the title tag and the eyebrow.
-  - /distributed-gpu-compute: "Distributed GPU compute at energy sites" in the title tag, in the eyebrow after "Solution · ", and at the start of the meta description. The H1 and the lead do not repeat it.
+  - /distributed-gpu-compute: "Behind-the-meter GPU compute" in the title tag. "Distributed GPU compute at energy sites" at the start of the meta description and in the eyebrow after "Solution · ". The home page's title tag already holds "Distributed GPU compute at energy sites", so this page's title takes the term its readers search instead. The H1 and the lead repeat neither, and "behind-the-meter" is in no heading and no body copy.
   - /wattplane: "WattPlane, GPU Power Management" in the title tag. "WattPlane" is also in the eyebrow and the meta description.
   - /open-source: "Open-source GPU infrastructure" in the title tag and the H1.
 - **Internal links.** Between them, the menu and the footer link to every page except the case study. /contact is in the footer only, not the menu. The footer's Services column links to /services#bare-metal-and-gpu-systems, /services#network-and-platform and /services#workloads. Inside the pages:
   - Home: to /distributed-gpu-compute (How we work, two See the solution links, and each stage card to #bringup, #connect, #power, #prove and #operate), to /services (two See the services links, and each layer row to its layer anchor) and to /wattplane (See WattPlane). The home page does not link to /networking or /open-source in its body.
   - /services: to /partners (See our partners) and to /distributed-gpu-compute (the Solution card).
   - /networking: to the three posts and the case study under From our blog, and to /open-source (See the full list).
-  - /distributed-gpu-compute: only the stage rail, to its own five anchors. It does not link to /open-source or /wattplane.
+  - /distributed-gpu-compute: the stage rail, to its own five anchors, and See WattPlane in stage 03, to /wattplane. It does not link to /open-source.
   - /wattplane: to /distributed-gpu-compute (See the solution).
   - The case study: its breadcrumb, to / and /networking.
-  - /open-source, /partners, /about and /contact: no in-page links to other pages.
+  - /about: to /open-source (See our open-source work).
+  - /open-source, /partners and /contact: no in-page links to other pages.
   - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. Apart from the end block, four archive posts close with a line that links to the booking page (section 6).
   - /services#\<layer id\> lands on an empty anchor at the top of the drawing, and the page's script pulls that layer out and scrolls the drawing into view.
 
@@ -740,7 +752,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - MDXComponents puts every post image on a light panel (`.blog-figure`).
   - Blog options in docusaurus.config.js: 21 posts per list page (`postsPerPage`), no blog sidebar (`blogSidebarCount: 0`), and a reading time on every post (`showReadingTime`).
 - **NotFound and Root.** src/theme/NotFound.js is Docusaurus's own 404 text ("Page Not Found") with the site Navbar, set to noindex. src/theme/Root.js adds the BreadcrumbList (section 5) and a gtag stub.
-- **Analytics.** Google Analytics comes through the preset's gtag option (anonymized IP), and Vercel Analytics through src/theme/Footer.
+- **Analytics.** Google Analytics comes through the preset's gtag option (anonymized IP), and Vercel Analytics through src/theme/Footer. A click on a booking button sends one Google Analytics event, `gtag("event", "cta_click", { cta_label, page_path })`, with the button text and `window.location.pathname`. Three buttons send it: Talk to us (src/components/ui/TalkToUs.jsx), the menu button (CtaLink in src/components/Layout/Navbar.jsx, in the bar and in the phone menu) and BookButton on /networking. They share src/components/ui/trackCtaClick.js, which never prevents or delays the click.
 - **Design tokens and global classes.** These live in src/css/custom.css. The site is dark only: `colorMode` is dark with no switch.
   - Tokens on `:root`, all named `--bz-*`. Surfaces: `--bz-bg`, `--bz-panel`, `--bz-panel-deep`, `--bz-panel-hover` and `--bz-footer`. Text: `--bz-ink`, `--bz-ink-2`, `--bz-quiet` and `--bz-faint`. Lines: `--bz-line` to `--bz-line-strong`. Accent: `--bz-accent` (#5B8CFF), `--bz-accent-soft`, `--bz-accent-line`, `--bz-accent-wash` and `--bz-accent-wash-2`. Status: `--bz-ok` and `--bz-warn`, each with a `-wash` variant (the open-source pills use them). Type: `--bz-sans` (Geist) and `--bz-mono` (Geist Mono). Layout: `--bz-container` (1200px) and `--bz-gutter` (32px).
   - Older token names (`--bg`, `--text`, `--accent` and others) point at the `--bz-*` tokens for older styles, and the Infima variables are set to them as well.
@@ -753,7 +765,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - static/img/wattplane: the console screenshot, console-1440.webp and console-2880.webp.
   - static/img/partners: the two partner logos, named in `PARTNERS`.
 - **Redirects.** Redirects go in vercel.json under `redirects`, status 301, with and without a trailing slash, as the existing entries do.
-  - Today's redirects: /demo to /contact; the five old /services/... pages, /case-studies and /audit to /networking and its anchors; /solutions, /solutions/distributed-gpu-compute-energy-sites and /energy to /distributed-gpu-compute; /blog/archive to /blog; one renamed SaaS post; and www.baaz.dev to baaz.dev for every path.
+  - Today's redirects: /demo to /contact; the five old /services/... pages and /audit to /networking and its anchors; /case-studies to /case-studies/rdma-kubernetes; /solutions, /solutions/distributed-gpu-compute-energy-sites and /energy to /distributed-gpu-compute; /blog/archive to /blog; one renamed SaaS post; and www.baaz.dev to baaz.dev for every path.
   - /services and /partners are pages now, not redirects.
   - vercel.json also sets `cleanUrls`, `trailingSlash: false`, and a one-year immutable cache on /assets/.
   - Add every new page and every redirect to scripts/seo-check.sh.
@@ -773,7 +785,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
     - On /services, an element for each layer anchor: bare-metal-and-gpu-systems, network-and-platform and workloads.
     - The two lines of the networking headline are separated by a space.
   - **SEO script.** `scripts/seo-check.sh <base URL>` (default https://baaz.dev) runs by hand. It checks for:
-    - 200 on every page, the two blog feeds, robots.txt and the sitemap, and 404 on two missing ones.
+    - 200 on every page, the two blog feeds, robots.txt, llms.txt and the sitemap, and 404 on two missing ones.
     - 301 on /demo and on every pair in section 3, with and without a slash.
     - 308 on /about/.
     - noindex on a tag page.

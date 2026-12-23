@@ -7,7 +7,7 @@ import styles from "./styles.module.css"
 export default function Contact() {
     return (
         <Layout
-            title="Contact"
+            title="Contact Our GPU Infrastructure Engineers"
             description="Contact BaaZ about GPU clusters in racks or GPU compute at energy sites. One line about the deployment is enough to start."
         >
             <Navbar />
