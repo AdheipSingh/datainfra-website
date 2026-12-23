@@ -2,17 +2,19 @@ import React from "react"
 import clsx from "clsx"
 import Layout from "@theme/Layout"
 import Head from "@docusaurus/Head"
+import Link from "@docusaurus/Link"
 import { PageMetadata } from "@docusaurus/theme-common"
 import { Navbar } from "@site/src/components/Layout"
-import { TalkToUs } from "@site/src/components/ui"
+import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 const serviceSchema = {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Distributed GPU compute at energy sites",
+    "alternateName": "Behind-the-meter GPU compute",
     "url": "https://baaz.dev/distributed-gpu-compute",
-    "provider": { "@type": "Organization", "name": "BaaZ", "url": "https://baaz.dev" },
+    "provider": { "@type": "Organization", "@id": "https://baaz.dev/#organization", "name": "BaaZ", "url": "https://baaz.dev" },
     "areaServed": "Worldwide",
 }
 
@@ -54,6 +56,7 @@ const STAGES = [
         eyebrow: "03 · POWER",
         title: "GPU power that follows each site's supply.",
         get: "WattPlane connected to the energy system from the first day of power.",
+        link: { label: "See WattPlane", to: "/wattplane" },
         rows: [
             ["Reads", "The energy system: what each site can supply, minute by minute"],
             ["Sets", "Each GPU's power limit, within its own range"],
@@ -105,6 +108,12 @@ function Stage({ stage, alt }) {
                         <span className="bz-label">YOU GET</span>
                         <p className={styles.getText}>{stage.get}</p>
                     </div>
+                    {stage.link && (
+                        <Link className={clsx("bz-link-arrow", styles.stageLink)} to={stage.link.to}>
+                            {stage.link.label}
+                            <ArrowIcon />
+                        </Link>
+                    )}
                 </div>
                 <dl className={styles.rows}>
                     {stage.rows.map(([name, text]) => (
@@ -122,8 +131,8 @@ function Stage({ stage, alt }) {
 export default function DistributedGpuCompute() {
     return (
         <Layout
-            title="Distributed GPU Compute at Energy Sites"
-            description="Distributed GPU compute at energy sites in five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, then run it."
+            title="Behind-the-Meter GPU Compute at Energy Sites"
+            description="Distributed GPU compute at energy sites, behind the meter. Five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, run it."
         >
             <PageMetadata image="/img/og-energy-sites.png" />
             <Head>

@@ -7,28 +7,23 @@ import styles from "./styles.module.css"
 export default function Contact() {
     return (
         <Layout
-            title="Contact Us"
-            description="Contact BaaZ about a GPU cluster's network or GPU compute at your sites. One line about the deployment is enough to start."
+            title="Contact Our GPU Infrastructure Engineers"
+            description="Contact BaaZ about GPU clusters in racks or GPU compute at energy sites. One line about the deployment is enough to start."
         >
             <Navbar />
             <main className={styles.main}>
                 <section className={styles.section}>
                     <div className={styles.sectionContent}>
                         <div className={styles.contactHeader}>
-                            <h1 className="bz-h1">Let's Talk</h1>
+                            <h1 className="bz-h1">Let's talk.</h1>
                             <p className={clsx("bz-lead", styles.leadText)}>
-                                If you're dealing with GPU infrastructure challenges - utilization,
-                                performance, reliability, or building something new - we should
-                                talk.
-                            </p>
-                            <p className={styles.subText}>
                                 No sales pitch. Just a conversation about what you're trying to
                                 do and whether we can help.
                             </p>
                         </div>
 
                         <p className={styles.formLine}>
-                            Tell us which it is: a cluster's network, or compute at sites. One line about the deployment is enough.
+                            Tell us which it is: GPU clusters in racks, or GPU compute at energy sites. One line about the deployment is enough.
                         </p>
 
                         {/* Cal.com Embed, in its dark theme */}
@@ -45,7 +40,7 @@ export default function Contact() {
 
                         {/* Alternative Contact */}
                         <div className={styles.altContact}>
-                            <h3 className="bz-h3">Other Ways to Reach Us</h3>
+                            <h2 className="bz-h3">Other ways to reach us</h2>
                             <div className={styles.contactLinks}>
                                 <a
                                     href="https://linkedin.com/company/baazhq"

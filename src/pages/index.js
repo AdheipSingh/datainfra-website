@@ -15,14 +15,17 @@ const DESCRIPTION = "BaaZ runs distributed GPU compute at energy sites and GPU c
 const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": "https://baaz.dev/#organization",
     "name": "BaaZ",
     "url": "https://baaz.dev",
     "logo": "https://baaz.dev/img/logo-square.png",
     "description": DESCRIPTION,
     "founder": {
         "@type": "Person",
+        "@id": "https://baaz.dev/#founder",
         "name": "Adheip Singh",
-        "jobTitle": "Founder",
+        "jobTitle": "Founder and Principal Engineer, GPU Engineering",
+        "url": "https://baaz.dev/about",
         "sameAs": [
             "https://www.linkedin.com/in/adheipsingh/",
             "https://github.com/AdheipSingh",

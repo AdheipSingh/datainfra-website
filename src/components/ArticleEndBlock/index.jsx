@@ -23,7 +23,7 @@ const DOORS = {
 }
 
 const ARCHIVE = {
-    text: "BaaZ now designs GPU data centers and builds the software that runs them.",
+    text: "BaaZ now runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.",
     links: [
         { label: "Networking", to: "/networking" },
         { label: "Distributed GPU compute", to: "/distributed-gpu-compute" },

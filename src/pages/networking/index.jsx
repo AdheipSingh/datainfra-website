@@ -6,7 +6,7 @@ import Head from "@docusaurus/Head"
 import { PageMetadata } from "@docusaurus/theme-common"
 import { Navbar } from "@site/src/components/Layout"
 import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
-import { ArrowIcon } from "@site/src/components/ui"
+import { ArrowIcon, trackCtaClick } from "@site/src/components/ui"
 import LandingDiagram from "@site/src/components/LandingDiagram"
 import { NETWORKING_DESKTOP, NETWORKING_MOBILE } from "@site/src/components/LandingDiagram/diagrams"
 import styles from "./styles.module.css"
@@ -20,7 +20,7 @@ const serviceSchema = {
     "@type": "Service",
     "name": "GPU Cluster Audit",
     "url": "https://baaz.dev/networking",
-    "provider": { "@type": "Organization", "name": "BaaZ", "url": "https://baaz.dev" },
+    "provider": { "@type": "Organization", "@id": "https://baaz.dev/#organization", "name": "BaaZ", "url": "https://baaz.dev" },
     "areaServed": "Worldwide",
 }
 
@@ -89,7 +89,7 @@ const UPSTREAM = [
 // The page's own button: the audit, on the booking page in a new tab.
 function BookButton({ className }) {
     return (
-        <a className={clsx("bz-btn bz-btn--primary", className)} href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+        <a className={clsx("bz-btn bz-btn--primary", className)} href={BOOKING_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackCtaClick(CTA)}>
             {CTA}<ArrowIcon />
         </a>
     )

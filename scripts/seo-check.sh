@@ -26,6 +26,7 @@ chk "$BASE/blog" 200
 chk "$BASE/blog/rss.xml" 200
 chk "$BASE/blog/atom.xml" 200
 chk "$BASE/robots.txt" 200
+chk "$BASE/llms.txt" 200
 chk "$BASE/sitemap.xml" 200
 chk "$BASE/no-such-page-xyz" 404
 chk "$BASE/docs/developer-documentation" 404
@@ -39,7 +40,7 @@ done <<'EOF'
 /services/gpu-networking /networking
 /services/gpu-kubernetes /networking#layers
 /services/gpu-monitoring /networking
-/case-studies /networking#open-source
+/case-studies /case-studies/rdma-kubernetes
 /audit /networking#audit
 /solutions /distributed-gpu-compute
 /solutions/distributed-gpu-compute-energy-sites /distributed-gpu-compute

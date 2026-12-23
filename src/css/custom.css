@@ -476,8 +476,7 @@ a:hover {
 /* ---- Blog: post body, images, table of contents, paginators ----
    Every rule is scoped to blog pages (html.blog-wrapper; posts are
    html.blog-post-page). Direct-child selectors (.markdown > h2) keep these
-   rules off the components a post embeds (FAQSection, ServiceCTA), which
-   style themselves. Plain markdown links have no class attribute, so
+   rules off any component a post embeds, which styles itself. Plain markdown links have no class attribute, so
    a:not([class]) leaves component links and heading anchors alone. */
 .blog-wrapper .markdown {
     font-size: 17px;

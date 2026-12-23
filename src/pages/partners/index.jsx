@@ -37,7 +37,7 @@ function ExternalIcon() {
 export default function Partners() {
     return (
         <Layout
-            title="Partners"
+            title="GPU Infrastructure Partners"
             description="The partners BaaZ builds with: site management and cooling, and observability, around GPU clusters we take from bare metal to running models."
         >
             <Navbar />

@@ -84,8 +84,10 @@ const config = {
             innerHTML: JSON.stringify({
                 "@context": "https://schema.org",
                 "@type": "WebSite",
+                "@id": "https://baaz.dev/#website",
                 "name": "BaaZ",
-                "url": "https://baaz.dev"
+                "url": "https://baaz.dev",
+                "publisher": { "@id": "https://baaz.dev/#organization" }
             }),
         },
     ],
