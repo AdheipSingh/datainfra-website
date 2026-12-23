@@ -792,7 +792,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
     - No X-Robots-Tag header, and 200 for a Googlebot user agent.
     - Every sitemap entry: 200, no redirect and exactly one self-canonical.
 
-    The http and www checks run only against https://baaz.dev. The sitemap lists baaz.dev URLs, so the last section checks production even when the script is given the preview.
+    The http and www checks run only against https://baaz.dev. The sitemap lists baaz.dev URLs, so the last section checks production even when the script is given the preview. Against a preview, the X-Robots-Tag check fails: Vercel sends `X-Robots-Tag: noindex` on every preview deployment. Production sends none. The trailing-slash rows fail too (section 9).
   - **Other scripts.** scripts/tag-check.mjs uses a headless browser (Playwright, which is not installed) to check that Vercel Analytics and Google Analytics fire on the given URLs. scripts/gen-inventory.sh was a one-off snapshot of old URLs into seo/inventory/legacy-urls.csv.
 - **Blog tags.** Every post carries exactly one of networking, energy-sites or archive (the blog check). The end block, src/components/ArticleEndBlock, follows the tag:
   - Networking posts get "The GPU Cluster Audit", then "Two weeks on a cluster you already run. We test each path under load, fix what is safe to fix, and hand you the rest as a plan.", then "Networking →" to /networking#audit.
@@ -816,6 +816,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 
 List a gap here when one is found, with what to change, and remove it once it is fixed.
 
+- **Trailing-slash twins of the retired URLs.** Vercel applies `trailingSlash: false` before `redirects`. So /demo/ and every other twin in section 3 first gets a 308 to the address without the slash, then the 301. Visitors and crawlers still land on the right page, in two hops. But the twin entries in vercel.json never fire, and scripts/seo-check.sh fails those rows. Production showed the same on 23 Dec 2026. To change: let the script accept a 308 to the slashless address followed by the 301, and reword section 3 to match.
 - **UK spelling in the archive posts.** The archive posts under blog/SAAS/ and blog/kubernetes/ use UK spelling (centralised, organisation, behaviour, utilise, favour, centres and others), including the titles of the three Centralised Control Planes for SaaS posts. To change: US spelling in the text and titles. The URLs keep their slugs.
 
 Fixed on 16 Dec 2026, from the first list: the energy-sites share image is redrawn on the dark design. The FAQ sections are gone from the blog: six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section. The sentences in post bodies that pitched the old services now point at the current pages. The archive end block has the current line. /contact uses the site's sentence case, the current two kinds of compute and an H2. The /services layer links land on an element without JavaScript. The case study's leftover latency sentence is gone. The networking posts that were edited now use US spelling and no exclamation marks. scripts/build-check.sh now fails on FAQPage markup or an FAQ heading, on the 17 Nov "designs GPU data centers" line, and on a missing /services layer anchor.
