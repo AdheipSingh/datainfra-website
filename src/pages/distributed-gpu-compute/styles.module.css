@@ -1,7 +1,10 @@
 /* /distributed-gpu-compute: GPU compute at energy sites.
-   Values from designs/SolutionEnergy.dc.html. Type, buttons and the
-   container come from the bz- classes in custom.css; this module holds the
-   layout and the sizes that have no shared class. */
+   The stages and the closing card take their values from
+   designs/SolutionEnergy.dc.html. The opening card, the four-part picture,
+   the problem rows, the day drawing and the services cards take theirs from
+   the mockup reviewed on 25 Dec 2026. Type, buttons and the container come
+   from the bz- classes in custom.css; this module holds the layout and the
+   sizes that have no shared class. */
 
 /* The design sets no line-height except where noted, so text sits at the
    browser's normal line-height rather than Infima's 1.65. */
@@ -10,11 +13,30 @@
 }
 
 /* ---- Opening ---- */
+
 .opening {
-    padding: 96px 0 56px;
+    padding: 96px 0 72px;
 }
 
 .openingInner {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+}
+
+/* The headline block, with the kinds of site beside it. The card drops
+   below the text when the two no longer fit side by side. */
+.openingTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px 64px;
+}
+
+.openingText {
+    flex: 999 1 560px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -36,22 +58,164 @@
     color: var(--bz-quiet);
 }
 
-/* ---- Stage rail ---- */
-.rail {
-    padding: 0 0 72px;
-}
-
-.railInner {
+/* The kinds of site the page is for. */
+.kinds {
+    box-sizing: border-box;
+    flex: 1 1 320px;
+    min-width: 0;
+    padding: 4px 22px;
+    border: 1px solid var(--bz-line-3);
+    border-radius: 12px;
+    background: var(--bz-panel);
     display: flex;
     flex-direction: column;
-    gap: 10px;
 }
 
-.railList {
+.kindsLabel {
+    padding: 16px 0 12px;
+}
+
+.kindsList.kindsList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.kind.kind {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: 14px 0;
+    border-top: 1px solid var(--bz-line-2);
+}
+
+.kindName {
+    font-size: 16px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.kindNote {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--bz-quiet);
+}
+
+/* The four-part picture: energy, hardware, the software layer, services. */
+.parts {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+
+.part {
+    box-sizing: border-box;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 22px 24px;
+    border: 1px solid var(--bz-line-3);
+    border-radius: 12px;
+    background: var(--bz-panel);
+}
+
+/* The software layer: the wider card, in the accent. */
+.part.partLayer {
+    flex-grow: 1.7;
+    border-color: var(--bz-accent-line);
+    background: var(--bz-accent-wash);
+}
+
+.partLayer .partTag {
+    color: var(--bz-accent-soft);
+}
+
+.partName {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.2;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--bz-ink);
+}
+
+.partNote {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--bz-quiet);
+}
+
+.partLayer .partNote {
+    color: var(--bz-ink-2);
+}
+
+.partArrow {
+    flex: none;
+    align-self: center;
+    color: var(--bz-faint);
+}
+
+/* ---- Sections with a heading over their content ---- */
+
+/* The problem and the services sit on the panel background. */
+.onPanel {
+    background: var(--bz-panel);
+}
+
+.block {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* ---- The problem ---- */
+
+.problems {
+    display: flex;
+    flex-direction: column;
+    margin: 26px 0 0;
+}
+
+.problem {
+    display: grid;
+    grid-template-columns: 320px minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px 0;
+    border-top: 1px solid var(--bz-line-2);
+    font-size: 16px;
+}
+
+.problem:last-child {
+    border-bottom: 1px solid var(--bz-line-2);
+}
+
+.problemName {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.problemText {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+/* ---- Stage rail ---- */
+
+.railList.railList {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 8px;
-    margin: 0;
+    margin: 26px 0 0;
     padding: 0;
     list-style: none;
 }
@@ -95,6 +259,7 @@
 }
 
 /* ---- The five stages ---- */
+
 /* The sticky navbar is 68px plus a 1px border. */
 .stage {
     scroll-margin-top: 88px;
@@ -180,9 +345,109 @@
     color: var(--bz-quiet);
 }
 
+/* The day drawing, across the full width under stage 03's rows. Its colors
+   follow the legend: the site's power in the light line, the GPUs' draw in
+   the accent. */
+.figure {
+    box-sizing: border-box;
+    flex: 1 1 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 8px 0 0;
+    padding: 28px 32px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
+}
+
+.legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    font-size: 14px;
+    color: var(--bz-ink-2);
+}
+
+.key {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.keyLine {
+    width: 22px;
+    border-top: 2px solid var(--bz-ink-2);
+}
+
+.keyLine.keyLineGpu {
+    border-top: 3px solid var(--bz-accent);
+}
+
+.plot {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* Night, day and evening, one third of the day each. */
+.bands {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    text-align: center;
+}
+
+.caption {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--bz-faint);
+}
+
+/* ---- What the fleet can sell ---- */
+
+.services.services {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 12px;
+    margin: 26px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.service.service {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 24px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-bg);
+}
+
+.serviceName.serviceName {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.25;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.serviceText {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
 /* ---- Closing ---- */
+
 .closing {
-    padding: 24px 0 96px;
+    padding: 72px 0 96px;
 }
 
 .closingCard {
@@ -191,7 +456,7 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 24px;
+    gap: 24px 48px;
     padding: 56px 48px;
     border: 1px solid var(--bz-line-2);
     border-radius: 16px;
@@ -199,6 +464,8 @@
 }
 
 .closingText {
+    flex: 1 1 420px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -214,16 +481,24 @@
 }
 
 .closingNote {
+    max-width: 60ch;
     margin: 0;
     font-size: 16px;
+    line-height: 1.55;
     color: var(--bz-quiet);
 }
 
+.closingButton {
+    flex: none;
+}
+
 /* ---- Hover (mouse only) and motion ---- */
+
 @media (hover: hover) and (pointer: fine) {
     .railCard.railCard:hover {
         border-color: var(--bz-line-strong);
     }
+
     .railCard:hover .railName {
         color: #FFFFFF;
     }
@@ -233,20 +508,48 @@
     .railCard {
         transition: border-color 150ms ease;
     }
+
     .railName {
         transition: color 150ms ease;
     }
 }
 
+/* ---- Narrow screens ---- */
+
+/* The four parts stack, and each arrow points down to the next part. The
+   width is the one where the menu becomes the phone menu. */
+@media (max-width: 960px) {
+    .parts {
+        flex-direction: column;
+    }
+
+    .partArrow {
+        transform: rotate(90deg);
+    }
+}
+
 /* ---- Phone ---- */
+
 @media (max-width: 639px) {
     .closingTitle {
         font-size: 26px;
     }
-    /* A 190px label column would leave the text about 140px, so each
-       label sits above its text instead. */
-    .row {
+
+    /* A 190px or 320px label column would leave the text too narrow, so
+       each label sits above its text instead. */
+    .row,
+    .problem {
         grid-template-columns: minmax(0, 1fr);
         gap: 6px;
+    }
+
+    .figure {
+        padding: 20px 18px;
+    }
+
+    /* The problem heading runs on as one sentence pair instead of breaking
+       after its first sentence. */
+    .wideBreak {
+        display: none;
     }
 }

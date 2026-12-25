@@ -3,7 +3,7 @@
 > BaaZ is a GPU infrastructure engineering team. It does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models. Its customers own the sites and the hardware. BaaZ builds with open-source software and contributes to it.
 
 ## What BaaZ does
-- [GPU compute at energy sites](https://baaz.dev/distributed-gpu-compute): GPU pods at energy sites, behind the meter, brought up and run as one fleet in five stages.
+- [GPU compute at energy sites](https://baaz.dev/distributed-gpu-compute): GPU pods at energy sites, behind the meter, brought up and run as one fleet in five stages. For solar and battery sites, crypto mining sites and EV charging sites.
 - [Networking for GPU clusters](https://baaz.dev/networking): network design for GPU clusters on Kubernetes, and a two-week GPU Cluster Audit.
 - [Services](https://baaz.dev/services): bare metal and GPU systems, network and platform, training and inference.
 - [WattPlane](https://baaz.dev/wattplane): the power and efficiency layer for GPU fleets. It sets each GPU's power to what the site can supply. It is delivered with the energy-sites work.
