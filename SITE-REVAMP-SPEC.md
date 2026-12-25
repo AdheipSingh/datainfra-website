@@ -29,7 +29,7 @@
 
 **The partner-led base.** Under the three layers, /services draws a base with a dashed outline. Its labels are PARTNER-LED, "Site and cooling" and "Data center planning, cooling and chilling, site management". Partners lead this work, and /partners names them. On /services the base has its own section, "The site around the cluster.", with Link: See our partners (/partners).
 
-**WattPlane.** BaaZ's GPU power management software. The home page puts it under the eyebrow "Built by BaaZ" as "GPU power management for distributed fleets." Its own page (/wattplane) calls it "The power and efficiency layer for GPU fleets. Every GPU gets the power the site can give, as that changes." It is delivered with the energy-sites work and is not sold separately; /wattplane says so. The menu and footer list it under Solutions.
+**WattPlane.** BaaZ's GPU power management software. The home page puts it under the eyebrow "Built by BaaZ" as "GPU power management for distributed fleets." Its own page (/wattplane) calls it "The power and efficiency layer for GPU fleets. Every GPU gets the power the site can give, as that changes." It is delivered with the energy-sites work; /wattplane says so. No page says how it is sold or priced, and none says it is "not sold separately" or anything like it. The menu and footer list it under Solutions.
 
 **Solutions.** Two pages: GPU compute at energy sites (/distributed-gpu-compute) and Networking for GPU clusters (/networking). The Solutions menu also holds WattPlane. The offer on /networking is the GPU Cluster Audit on a cluster you already run, and the design and configuration of each kind of traffic's path, from the switches to the pods. Proof: the changes BaaZ has contributed to that stack, and the write-ups.
 
@@ -492,7 +492,7 @@ Four blocks side by side, fewer to a row on narrow screens. Each has a short tit
 
 **H2 (no anchor):** It fits the site you have.
 
-Built by BaaZ, and delivered with our work on distributed GPU compute. It is not sold separately.
+Built by BaaZ, and delivered with our work on distributed GPU compute.
 
 Link: See the solution (/distributed-gpu-compute)
 

@@ -96,7 +96,7 @@ export default function WattPlane() {
                     <div className={`bz-container ${styles.fitInner}`}>
                         <div className={styles.fitText}>
                             <h2 className="bz-h2">It fits the site you have.</h2>
-                            <p className={styles.fitLine}>Built by BaaZ, and delivered with our work on distributed GPU compute. It is not sold separately.</p>
+                            <p className={styles.fitLine}>Built by BaaZ, and delivered with our work on distributed GPU compute.</p>
                             <Link className={`bz-link-arrow ${styles.fitLink}`} to="/distributed-gpu-compute">
                                 See the solution
                                 <ArrowIcon />

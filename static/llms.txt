@@ -6,7 +6,7 @@
 - [GPU compute at energy sites](https://baaz.dev/distributed-gpu-compute): GPU pods at energy sites, behind the meter, brought up and run as one fleet in five stages.
 - [Networking for GPU clusters](https://baaz.dev/networking): network design for GPU clusters on Kubernetes, and a two-week GPU Cluster Audit.
 - [Services](https://baaz.dev/services): bare metal and GPU systems, network and platform, training and inference.
-- [WattPlane](https://baaz.dev/wattplane): the power and efficiency layer for GPU fleets. It sets each GPU's power to what the site can supply. It is delivered with the energy-sites work and is not sold separately.
+- [WattPlane](https://baaz.dev/wattplane): the power and efficiency layer for GPU fleets. It sets each GPU's power to what the site can supply. It is delivered with the energy-sites work.
 
 ## Open source
 - [Open source](https://baaz.dev/open-source): the open-source projects BaaZ builds with, layer by layer, and the pull requests it sends upstream to NVIDIA networking software, the KAI Scheduler and run-ai.
