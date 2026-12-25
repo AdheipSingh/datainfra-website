@@ -144,9 +144,12 @@ export default function DistributedGpuCompute() {
                 <section className={styles.opening}>
                     <div className={clsx("bz-container", styles.openingInner)}>
                         <span className="bz-eyebrow bz-eyebrow--accent">Solution · Distributed GPU compute at energy sites</span>
-                        <h1 className={clsx("bz-h1 bz-h1--60", styles.h1)}>GPU pods at energy sites, run as one fleet.</h1>
+                        <h1 className={clsx("bz-h1 bz-h1--60", styles.h1)}>Your GPU pods at energy sites, run as one fleet.</h1>
                         <p className={clsx("bz-lead", styles.lead)}>
                             We start once the pods are in place. Five stages, each ending with something you can check before the next one starts.
+                        </p>
+                        <p className={styles.built}>
+                            Built with <Link className="bz-link-inline" to="/open-source">open-source software we contribute to</Link>.
                         </p>
                     </div>
                 </section>

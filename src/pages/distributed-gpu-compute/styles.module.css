@@ -28,6 +28,14 @@
     max-width: 58ch;
 }
 
+/* One quiet line under the lead, linking to /open-source. */
+.built {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
 /* ---- Stage rail ---- */
 .rail {
     padding: 0 0 72px;

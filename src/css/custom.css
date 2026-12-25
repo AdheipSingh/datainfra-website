@@ -1431,6 +1431,16 @@ a:hover {
     color: var(--bz-quiet);
     text-decoration: none;
 }
+/* A link inside a sentence: the sentence's own color, with a faint
+   underline. */
+.bz-link-inline,
+.bz-link-inline:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
 .bz-arrow { flex: none; }
 
 .bz-btn.bz-btn--primary:focus-visible { background: #7AA2FF; }
@@ -1438,6 +1448,7 @@ a:hover {
 .bz-btn--primary:focus-visible .bz-arrow,
 .bz-link-arrow:focus-visible .bz-arrow { transform: translateX(3px); }
 .bz-link-quiet.bz-link-quiet:focus-visible { color: var(--bz-ink); }
+.bz-link-inline.bz-link-inline:focus-visible { color: var(--bz-ink); text-decoration-color: currentColor; }
 
 @media (hover: hover) and (pointer: fine) {
     .bz-btn.bz-btn--primary:hover { background: #7AA2FF; }
@@ -1445,12 +1456,14 @@ a:hover {
     .bz-btn--primary:hover .bz-arrow,
     .bz-link-arrow:hover .bz-arrow { transform: translateX(3px); }
     .bz-link-quiet.bz-link-quiet:hover { color: var(--bz-ink); }
+    .bz-link-inline.bz-link-inline:hover { color: var(--bz-ink); text-decoration-color: currentColor; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .bz-btn { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
     .bz-arrow { transition: transform 150ms var(--bz-ease-out); }
     .bz-link-quiet { transition: color 150ms ease; }
+    .bz-link-inline { transition: color 150ms ease, text-decoration-color 150ms ease; }
 }
 
 /* Phone. The minifier moves every @media block after the plain rules, so

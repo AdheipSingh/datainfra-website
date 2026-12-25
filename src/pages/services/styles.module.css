@@ -16,6 +16,13 @@
 .lead {
     max-width: 56ch;
 }
+/* One quiet line under the lead, linking to /open-source. */
+.built {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
 
 /* Partner-led: a dashed box, like the base in the drawing */
 .partnerSection {

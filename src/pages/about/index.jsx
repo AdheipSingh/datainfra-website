@@ -34,7 +34,7 @@ export default function About() {
                     <div className={`bz-container ${styles.openingInner}`}>
                         <span className="bz-eyebrow bz-eyebrow--accent">About BaaZ</span>
                         <h1 className={`bz-h1 ${styles.title}`}>An engineering team for GPU infrastructure.</h1>
-                        <p className={styles.intro}>We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project.</p>
+                        <p className={styles.intro}>We build and run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, for the companies that own them. Whoever you meet on the first call works on the project.</p>
                         <div className={styles.founder}>
                             <p className={styles.small}>Founded by Adheip Singh, Principal Engineer, GPU Engineering.</p>
                             <Link className="bz-link-arrow" to="/open-source">

@@ -1,20 +1,24 @@
 # baaz.dev: structure and page copy
 
-*Spec for the site: ten pages plus the blog. It describes the site as built on main on 23 Dec 2026, after the dark redesign, the Services stack, the dropdown menu, the WattPlane and Partners pages, and the 23 Dec title, founder-line and structured-data changes. Build notes for the coding agent are in section 7; known gaps between the rules and the site are in section 9.*
+*Spec for the site: ten pages plus the blog. It describes the site as of 25 Dec 2026, after the dark redesign, the Services stack, the dropdown menu, the WattPlane and Partners pages, the 23 Dec title, founder-line and structured-data changes, and the 25 Dec changes that say who owns the hardware, what BaaZ sells and how it builds with open source. Build notes for the coding agent are in section 7; known gaps between the rules and the site are in section 9.*
 
 *Rebuilt 16 Dec 2026 from the code. It replaces the 17 Nov version, which described an earlier site. A copy change starts here: change this file and the page in the same pull request, so the two never drift apart again.*
 
 ## 1. Positioning
 
-**The line.** The home page H1: "Distributed GPU compute at energy sites. GPU clusters in racks." Its lead: "BaaZ takes installed GPUs from bare metal to running models: bring-up, networking, Kubernetes, training and inference. At energy sites, WattPlane sets each GPU's power to what the site can supply."
+**The line.** The home page H1: "We engineer distributed GPU compute at energy sites and GPU clusters in racks." Its lead: "You own the sites and the hardware. We do the engineering, from bare metal to running models. We build with open-source software and contribute to it." The lead's three sentences answer hardware, services and software, in that order.
 
-**What BaaZ does.** BaaZ runs two kinds of GPU compute. It starts once the racks or pods are installed and takes them from bare metal to running models, in three layers. The home page says: "We start once the racks or pods are in place. Bring us in for one layer, or for all three." /about says: "We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project."
+**What BaaZ does.** BaaZ does the engineering for two kinds of GPU compute. It starts once the racks or pods are installed and takes them from bare metal to running models, in three layers. The home page says: "We start once the racks or pods are in place. Bring us in for one layer, or for all three." /about says: "We build and run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, for the companies that own them. Whoever you meet on the first call works on the project."
+
+**Who owns what, and what BaaZ sells.** The customer owns the sites and the hardware. BaaZ sells engineering, not hardware and not software, and no page may read as if BaaZ rents out GPUs, sells hardware or sells software. So no page says BaaZ "runs" compute without saying whose it is: the home page says "You own the sites and the hardware", /about says "for the companies that own them", the footer says "on hardware you own", and the energy-sites H1 starts with "Your". For the same reason the menu and the footer have no Software group.
+
+**Open source.** BaaZ builds with open-source software, contributes to it and writes only what is missing. The home page lead says so and links to /open-source. /services and /distributed-gpu-compute carry one line under the lead: "Built with open-source software we contribute to." /open-source lists the projects by layer, beside the changes we contributed, then every pull request.
 
 **What BaaZ does not do.** BaaZ does not find sites, design facilities, or handle power, cooling or noise at the site. Partners lead data center planning, cooling and site management (see the partner-led base below). On the energy system, WattPlane "Reads the inverter and the battery. It never commands them." (/wattplane). /partners puts it this way: "BaaZ takes installed GPUs from bare metal to running models. For the work around that, we bring in partners who do it every day."
 
 **Two kinds of GPU compute.** These are the two cards on the home page:
 
-- **Distributed GPU compute at energy sites** (01 · DISTRIBUTED). "GPU pods placed where the power is. Many small sites, run as one fleet." Its page is /distributed-gpu-compute, called GPU compute at energy sites in the menu. That page's H1 is "GPU pods at energy sites, run as one fleet." and it runs in five stages: Bring-up, Connect, Power, Prove, Operate.
+- **Distributed GPU compute at energy sites** (01 · DISTRIBUTED). "GPU pods placed where the power is. Many small sites, run as one fleet." Its page is /distributed-gpu-compute, called GPU compute at energy sites in the menu. That page's H1 is "Your GPU pods at energy sites, run as one fleet." and it runs in five stages: Bring-up, Connect, Power, Prove, Operate.
 - **GPU clusters** (02 · RACKS). "In a data center or on premises. Installed racks taken to running training and inference." The card links to /services.
 
 **Three layers**, the same in a rack or across sites. /services draws them as a stack, and the home page and footer link to each one:
@@ -25,19 +29,19 @@
 
 **The partner-led base.** Under the three layers, /services draws a base with a dashed outline. Its labels are PARTNER-LED, "Site and cooling" and "Data center planning, cooling and chilling, site management". Partners lead this work, and /partners names them. On /services the base has its own section, "The site around the cluster.", with Link: See our partners (/partners).
 
-**WattPlane.** BaaZ's GPU power management software. The home page puts it under the eyebrow "Built by BaaZ" as "GPU power management for distributed fleets." Its own page (/wattplane) calls it "The power and efficiency layer for GPU fleets. Every GPU gets the power the site can give, as that changes." The menu and footer list it under Software.
+**WattPlane.** BaaZ's GPU power management software. The home page puts it under the eyebrow "Built by BaaZ" as "GPU power management for distributed fleets." Its own page (/wattplane) calls it "The power and efficiency layer for GPU fleets. Every GPU gets the power the site can give, as that changes." It is delivered with the energy-sites work and is not sold separately; /wattplane says so. The menu and footer list it under Solutions.
 
-**Solutions.** Two pages: GPU compute at energy sites (/distributed-gpu-compute) and Networking for GPU clusters (/networking). The offer on /networking is the GPU Cluster Audit on a cluster you already run, and the design and configuration of each kind of traffic's path, from the switches to the pods. Proof: the changes BaaZ has contributed to that stack, and the write-ups.
+**Solutions.** Two pages: GPU compute at energy sites (/distributed-gpu-compute) and Networking for GPU clusters (/networking). The Solutions menu also holds WattPlane. The offer on /networking is the GPU Cluster Audit on a cluster you already run, and the design and configuration of each kind of traffic's path, from the switches to the pods. Proof: the changes BaaZ has contributed to that stack, and the write-ups.
 
 **Rules for every word on the site.**
 
 - No client is ever named: not in copy, blog posts, images, alt text, commit messages or pull request descriptions. scripts/client-check.mjs runs before every build. It takes the names from the CLIENT_NAMES environment variable (comma-separated), so the names never enter the repository.
 - No other company or product is named as a comparison. Software we run or contribute to is named by its project name only.
-- Contributions are "we contribute to", never "ours" or "our code". List only merged changes, each linked. The one exception is the /open-source table, which also lists open pull requests, marked Open.
+- Contributions are "we contribute to", never "ours" or "our code". List only merged changes, each linked. The one exception is /open-source: its pull request table also lists open pull requests, marked Open, and its layer table says how many are open.
 - No figures BaaZ cannot back with its own delivery: no utilization, speed-up, cost or fleet-size numbers, and no "proven" or "in production" for the energy-sites work.
 - Never write "one team" claims.
 - WattPlane: don't say it is in development, and don't mention its license. Once its repository is public, the WattPlane page links to it and the title tag says open-source.
-- No FAQ sections, no testimonials, no "technologies we work with" lists. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
+- No FAQ sections, no testimonials, no "technologies we work with" lists. The one exception is /open-source, which lists by layer the open-source projects we build with, beside the changes we contributed. Add a project there only if we deploy it. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
 - Plain words. Tunnel, not overlay. Security chip, not TPM. Its own lane on the router, not VLAN. Power readings, not telemetry, when talking to the energy side. The networking page is the exception: it uses its readers' terms (underlay, overlay, RDMA, SR-IOV, PFC, ECN).
 - Two search terms are allowed in title tags and meta descriptions only, never in headings or body copy: "behind-the-meter" on /distributed-gpu-compute, and "consulting" on /services. They are the words those pages' readers search.
 - /about names the founder: name and title, with a link to /open-source. No page lists credentials, memberships or past employers.
@@ -51,13 +55,13 @@
 
 | Page | URL | Job |
 |---|---|---|
-| Home | / | The line, then the two kinds of GPU compute, what changes at an energy site, the five-stage lifecycle, WattPlane and the three layers, each linking to its page. One action: Talk to us (the opening also has a How we work button, to /distributed-gpu-compute) |
+| Home | / | The line, with who owns what and a link to /open-source in the lead, then the two kinds of GPU compute, what changes at an energy site, the five-stage lifecycle, WattPlane and the three layers, each linking to its page. One action: Talk to us (the opening also has a How we work button, to /distributed-gpu-compute) |
 | Services | /services | The three layers on a stack you can pull apart, the partner-led base under them, and a link to the energy-sites solution. One action: Talk to us |
 | GPU compute at energy sites | /distributed-gpu-compute | Solution page: the five stages, from bring-up to operate. One action: Talk to us |
 | Networking for GPU clusters | /networking | Networking landing page. One action: Book a GPU Cluster Audit |
 | Case study | /case-studies/rdma-kubernetes | The RDMA write-up, without figures, linked from /networking |
 | WattPlane | /wattplane | WattPlane: what it gives and where it fits. One action: Talk to us |
-| Open source | /open-source | One table of pull requests, merged and open, newest first, with three counters counted from the table |
+| Open source | /open-source | The open-source projects we build with, by layer, beside the changes we contributed. Then one table of pull requests, merged and open, newest first, with three counters counted from the table |
 | Partners | /partners | The partners BaaZ brings in for the work around the cluster (site management and cooling, observability), then Partner with BaaZ. One action: Connect with us (the booking page). Names, logos, leads and links live in the PARTNERS array in src/pages/partners/index.jsx |
 | About | /about | Who we are, in one paragraph. One action: Talk to us |
 | Contact | /contact | The H1 "Let's talk.", then the booking calendar with one line above it, and a LinkedIn link |
@@ -67,8 +71,8 @@
 
 - The BaaZ mark, linking to the home page. It is the mark only, with no wordmark (/img/logo-mark-white.png). Screen readers hear "BaaZ home".
 - Services (/services), a plain link.
-- Solutions, a dropdown: GPU compute at energy sites (/distributed-gpu-compute) · Networking for GPU clusters (/networking).
-- Software, a dropdown: WattPlane (/wattplane) · Open source (/open-source).
+- Solutions, a dropdown: GPU compute at energy sites (/distributed-gpu-compute) · Networking for GPU clusters (/networking) · WattPlane (/wattplane).
+- Open source (/open-source), a plain link.
 - Company, a dropdown: About (/about) · Partners (/partners) · Blog (/blog).
 - One button, at the right.
 
@@ -76,15 +80,15 @@ Contact is not in the menu; it is in the footer. The link for the current page i
 
 The button reads "Talk to us" by default and opens the booking page (https://cal.com/baazhq) in a new tab. Only /networking sets its own label, "Book a GPU Cluster Audit", and it opens the same booking page. Every other page has Talk to us, including the blog and the 404 page.
 
-On a phone: at 960 px wide and below, the links give way to a menu icon ("Open menu" / "Close menu"). A page with a long button label (over 14 characters, which today means /networking) switches earlier, at 1080 px and below. The open menu is a sheet under the bar. Services is its first link. Then each dropdown is a group: its label (Solutions, Software, Company) in small uppercase type, with its links below. A short button stays in the top bar. A long one leaves the bar and becomes the first item of the sheet, full width, above Services. While the sheet is open the page does not scroll. The sheet closes on Escape, on choosing a link, when focus leaves the bar, or when the window grows past the phone width.
+On a phone: at 960 px wide and below, the links give way to a menu icon ("Open menu" / "Close menu"). A page with a long button label (over 14 characters, which today means /networking) switches earlier, at 1080 px and below. The open menu is a sheet under the bar. Services is its first link. The rest follow in the bar's order: the Solutions group, the Open source link, then the Company group. Each group shows its label (Solutions, Company) in small uppercase type, with its links below. A short button stays in the top bar. A long one leaves the bar and becomes the first item of the sheet, full width, above Services. While the sheet is open the page does not scroll. The sheet closes on Escape, on choosing a link, when focus leaves the bar, or when the window grows past the phone width.
 
 **Footer**, on every page.
 
-- Brand block: the BaaZ mark (alt "BaaZ"), the line "Distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." and a small outlined Talk to us button that opens the booking page in a new tab.
+- Brand block: the BaaZ mark (alt "BaaZ"), the line "Engineering for distributed GPU compute at energy sites and GPU clusters in racks, on hardware you own." and a small outlined Talk to us button that opens the booking page in a new tab.
 - Four columns. They wrap on narrow screens.
   - **Services:** Bare metal and GPU systems (/services#bare-metal-and-gpu-systems) · Network and platform (/services#network-and-platform) · Training and inference (/services#workloads). Each one opens /services with that layer pulled out.
-  - **Solutions:** GPU compute at energy sites (/distributed-gpu-compute) · Networking for GPU clusters (/networking)
-  - **Software:** WattPlane (/wattplane) · Open source (/open-source) · GitHub (https://github.com/baazhq, new tab)
+  - **Solutions:** GPU compute at energy sites (/distributed-gpu-compute) · Networking for GPU clusters (/networking) · WattPlane (/wattplane)
+  - **Open source:** Projects and pull requests (/open-source) · GitHub (https://github.com/baazhq, new tab)
   - **Company:** About (/about) · Partners (/partners) · Blog (/blog) · Contact (/contact) · LinkedIn (https://linkedin.com/company/baazhq, new tab)
 - Bottom line: "© 2026 BaaZ" on the left. The year is computed, so it is always the current year. On the right: "Engineering from India", then a GitHub icon and a LinkedIn icon linking to the same two addresses. Screen readers hear "GitHub" and "LinkedIn".
 - Last comes the BaaZ mark, very large and faded (9% opacity), cut off at 150 px high. It is decorative and hidden from screen readers. So are the dot grid, the blue glow, the hairline along the top edge and the two rings in the top right corner behind the footer.
@@ -125,22 +129,23 @@ scripts/seo-check.sh checks every page in section 2 for a 200. It checks every r
 
 ## 4. Page copy
 
-Copy below is as built on main (23 Dec 2026). Eyebrows and small labels are typed in sentence case and set in capitals by CSS; text typed in capitals in the source is given in capitals here. In "- **Title.** text" lines the period after the bold title belongs to this spec, not to the page. Every "Talk to us" button opens the booking page (cal.com/baazhq) in a new tab.
+Copy below is as of 25 Dec 2026. Eyebrows and small labels are typed in sentence case and set in capitals by CSS; text typed in capitals in the source is given in capitals here. In "- **Title.** text" lines the period after the bold title belongs to this spec, not to the page. Every "Talk to us" button opens the booking page (cal.com/baazhq) in a new tab.
 
 ### 4.1 Home (/)
 
-Job of the page: says what BaaZ runs, GPU compute at energy sites and GPU clusters in racks, and sends each visitor on to the energy-sites solution, /services or /wattplane. One action: Talk to us, in the menu, under the headline, at the end and in the footer.
+Job of the page: says what BaaZ does (the engineering for GPU compute at energy sites and GPU clusters in racks), who owns the hardware and how BaaZ builds, and sends each visitor on to the energy-sites solution, /services or /wattplane. One action: Talk to us, in the menu, under the headline, at the end and in the footer.
 
 Title tag: Distributed GPU Compute at Energy Sites and GPU Clusters \| BaaZ  
-Meta description: BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, with WattPlane managing GPU power.  
+Meta description: BaaZ does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, on hardware you own, with open-source software.  
 og image: the site default, /img/og-default.png. No separate og:title; the title tag is used.  
 Structured data: an Organization block (the only one on the home page), set in src/pages/index.js, with the meta description as its description. Its @id, https://baaz.dev/#organization, is the one every other block points at (section 5).
 
 **Eyebrow:** GPU infrastructure
 
-**H1:** Distributed GPU compute at energy sites. GPU clusters in racks.
+**H1:** We engineer distributed GPU compute at energy sites and GPU clusters in racks.
 
-**Lead:** BaaZ takes installed GPUs from bare metal to running models: bring-up, networking, Kubernetes, training and inference. At energy sites, WattPlane sets each GPU's power to what the site can supply.
+**Lead:** You own the sites and the hardware. We do the engineering, from bare metal to running models. We build with open-source software and contribute to it.  
+Link, inside the lead: contribute to it (/open-source). It is underlined, in the lead's own color.
 
 Button: Talk to us (booking page). Outlined button: How we work (/distributed-gpu-compute)
 
@@ -238,6 +243,9 @@ Breadcrumb data: Home › Services, from src/theme/Root.js. No breadcrumb is sho
 
 **Lead:** In a data center or across energy sites. Bring us in for one layer, or for all three.
 
+Under the lead, one line in small type: Built with open-source software we contribute to.  
+Link, inside that line: open-source software we contribute to (/open-source).
+
 No button under the headline.
 
 **The stack** (src/components/LayerStack, drawing in StackArt.jsx). No heading. An isometric GPU cluster drawn as three stacked slabs on a fourth, dashed base. The bottom slab carries GPU servers, the middle one a mesh of linked network nodes, the top one workload tiles. A dashed accent line runs up the back corner through all three, with a dot on each slab, and is labeled at the top: WattPlane / power management through every layer. Text alternative: "A GPU cluster as three stacked layers: bare metal and GPU systems, then network and platform, then training and inference workloads on top, with WattPlane managing power through all three. Under them, drawn with a dashed outline, a partner-led base: site and cooling"
@@ -293,14 +301,17 @@ Reader: a CEO or technology executive at a company with sites and power who has 
 Title tag: Behind-the-Meter GPU Compute at Energy Sites \| BaaZ  
 Meta description: Distributed GPU compute at energy sites, behind the meter. Five stages: bring up the pods, join them as one fleet, match GPU power to supply, prove it, run it.  
 og:title: not set separately. It repeats the title tag.  
-og image: /img/og-energy-sites.png, 1200 × 630, on the dark design: the BaaZ mark, the eyebrow DISTRIBUTED GPU COMPUTE AT ENERGY SITES, the H1, the line "We start once the pods are in place." and the five stages as a row of cards (01 Bring-up to 05 Operate).  
+og image: /img/og-energy-sites.png, 1200 × 630, on the dark design: the BaaZ mark, the eyebrow DISTRIBUTED GPU COMPUTE AT ENERGY SITES, the headline as it read before 25 Dec, "GPU pods at energy sites, run as one fleet." (section 9), the line "We start once the pods are in place." and the five stages as a row of cards (01 Bring-up to 05 Operate).  
 Structured data: Service, name "Distributed GPU compute at energy sites", alternateName "Behind-the-meter GPU compute", url https://baaz.dev/distributed-gpu-compute, provider BaaZ (by its @id), areaServed Worldwide. The site-wide BreadcrumbList (src/theme/Root.js) names the page "Distributed GPU compute".
 
 **Eyebrow:** Solution · Distributed GPU compute at energy sites
 
-**H1:** GPU pods at energy sites, run as one fleet.
+**H1:** Your GPU pods at energy sites, run as one fleet.
 
 **Lead:** We start once the pods are in place. Five stages, each ending with something you can check before the next one starts.
+
+Under the lead, one line in small type: Built with open-source software we contribute to.  
+Link, inside that line: open-source software we contribute to (/open-source).
 
 There is no button under the headline.
 
@@ -481,7 +492,7 @@ Four blocks side by side, fewer to a row on narrow screens. Each has a short tit
 
 **H2 (no anchor):** It fits the site you have.
 
-Built by BaaZ, and delivered with our work on distributed GPU compute.
+Built by BaaZ, and delivered with our work on distributed GPU compute. It is not sold separately.
 
 Link: See the solution (/distributed-gpu-compute)
 
@@ -498,7 +509,7 @@ Button: Talk to us (the booking page, in a new tab). The text and the button sha
 ### 4.6 Open source (/open-source)
 
 Title tag: Open-Source GPU Infrastructure \| BaaZ  
-Meta description: The pull requests we send upstream to the tools GPU clusters depend on: NVIDIA networking software, the KAI Scheduler and run-ai.  
+Meta description: The open-source projects we build GPU infrastructure with, and the pull requests we send upstream: NVIDIA networking software, the KAI Scheduler and run-ai.  
 og:title and og image: not set by the page. og:title is the title tag; the image is the site default (img/og-default.png).
 
 Menu button: Talk to us (the default), opens the booking page.
@@ -507,7 +518,25 @@ Menu button: Talk to us (the default), opens the booking page.
 
 **H1:** Open-source GPU infrastructure
 
-**Lead:** We send fixes upstream to the tools we run.
+**Lead:** We build GPU infrastructure from open-source projects, write only what is missing, and send fixes upstream.
+
+**H2 (anchor: stack-title), eyebrow "Built with":** The open-source projects we build with
+
+Layer by layer, with the merged changes we contributed to each project.
+
+**The layer table.** One bordered box. The column headings are LAYER · PROJECT · MERGED CHANGES; that header row is visual only. The layers and their projects are the `STACK` array in src/pages/open-source/index.jsx. A project that has a `repo` reads its changes from `PULLS`: its merged pull requests as numbers, oldest first, each opening github.com/\<project\>/pull/\<number\> in a new tab and labelled with the pull request's title. When none is merged, the cell says how many are open ("4 open, listed below"). A project with no `repo` shows no changes. On a phone the header row is hidden, each layer sits above its projects and each project above its changes; the box never scrolls sideways. This is the one list of projects on the site (section 1). Add a project only if we deploy it.
+
+| Layer | Project | Merged changes |
+|---|---|---|
+| GPU networking | network-operator | \#2035 · \#2070 · \#3147 · \#3266 · \#3770 |
+| | doca-driver-build | \#299 |
+| | ipoib-cni | \#132 |
+| Kubernetes and scheduling | Kubernetes | |
+| | KAI Scheduler | \#857 · \#1382 |
+| Workload platform | run-ai | 4 open, listed below |
+
+Under the table: Where a layer is missing, we write it. WattPlane, our power and efficiency layer for GPU fleets, is one.  
+Link, inside that line: WattPlane (/wattplane).
 
 **H2 (anchor: contributions-title), eyebrow "Contributions":** Pull requests to the tools GPU clusters depend on
 
@@ -515,7 +544,7 @@ NVIDIA's Kubernetes networking software, the KAI Scheduler and run-ai. Each row 
 
 **Three counters beside the heading:** PULL REQUESTS · MERGED · PROJECTS (in capitals, as written in the source). Each shows its number above its label. The code computes each one from the table rows: the number of rows, the rows marked Merged, and the number of distinct projects. None is typed in. With the rows below they read 14, 9 and 6.
 
-**The table.** One table in its own bordered box, newest first. The rows are the `PULLS` array in src/pages/open-source/index.jsx. The column headings are PROJECT · PULL REQUEST · STATUS; that header row is visual only. Each row is one link, in a list labelled by the H2, and opens github.com/\<project\>/pull/\<number\> in a new tab. The pull request cell gives the number, then the title. The status cell gives a pill with a dot, Merged or Open (Open has its own style), then the month. The rows are at least 760 px wide, so on a phone the box scrolls sideways.
+**The pull request table.** One table in its own bordered box, newest first. The rows are the `PULLS` array in src/pages/open-source/index.jsx. The column headings are PROJECT · PULL REQUEST · STATUS; that header row is visual only. Each row is one link, in a list labelled by the H2, and opens github.com/\<project\>/pull/\<number\> in a new tab. The pull request cell gives the number, then the title. The status cell gives a pill with a dot, Merged or Open (Open has its own style), then the month. The rows are at least 760 px wide, so on a phone the box scrolls sideways.
 
 For a merged pull request the month is the month of the merge; for an open one, the month it was opened. A new pull request is added as Open and changes to Merged when it lands; one closed without a merge is not listed.
 
@@ -590,7 +619,7 @@ Menu button: Talk to us (the default), opens the booking page.
 
 **H1:** An engineering team for GPU infrastructure.
 
-**Lead:** We run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, and we write the software that manages their power. Whoever you meet on the first call works on the project.
+**Lead:** We build and run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, for the companies that own them. Whoever you meet on the first call works on the project.
 
 Under it, in small type: Founded by Adheip Singh, Principal Engineer, GPU Engineering.  
 Link, under that line: See our open-source work (/open-source).  
@@ -660,9 +689,9 @@ Please contact the owner of the site that linked you to the original URL and let
 
 ## 5. SEO notes
 
-- **Titles and descriptions.** Each page passes its own title and description to `Layout`. The title tag is that title, then " \| BaaZ" (`titleDelimiter` in docusaurus.config.js). No two indexable pages share a description; scripts/build-check.sh fails if they do. The /blog page takes its title and description from the blog options in docusaurus.config.js: "GPU Infrastructure Blog" and "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads." Pages that set no description of their own (the 404 page, the tag index and the tag pages) carry the site default from `themeConfig.metadata`: "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." `themeConfig.metadata` also sets author "BaaZ" and the Google site-verification tag.
+- **Titles and descriptions.** Each page passes its own title and description to `Layout`. The title tag is that title, then " \| BaaZ" (`titleDelimiter` in docusaurus.config.js). No two indexable pages share a description; scripts/build-check.sh fails if they do. The /blog page takes its title and description from the blog options in docusaurus.config.js: "GPU Infrastructure Blog" and "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads." Pages that set no description of their own (the 404 page, the tag index and the tag pages) carry the site default from `themeConfig.metadata`: "BaaZ does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." `themeConfig.metadata` also sets author "BaaZ" and the Google site-verification tag.
 - **Canonical.** No page sets its own. Docusaurus writes exactly one self-canonical on every page: https://baaz.dev plus the path, with no trailing slash (the home page's is https://baaz.dev/). `trailingSlash: false` is set in docusaurus.config.js and in vercel.json, with `cleanUrls`. og:url and the hreflang `en` and `x-default` alternates carry the same URL. A URL with a trailing slash gets a 308 to the slashless one. www.baaz.dev gets a 301 to baaz.dev for every path (vercel.json).
-- **Robots.** Every page carries robots "index, follow" (`themeConfig.metadata`). The tag index and the tag pages carry "noindex, follow". The 404 page carries "noindex". `NOINDEX_TAGS` in src/theme/BlogPostItem is empty, so every post is indexable. static/robots.txt allows everything and names the sitemap. static/llms.txt, served at /llms.txt, sums up BaaZ in one line and links the main pages, the blog, the case study and /contact, each with one line, for language models that read the site.
+- **Robots.** Every page carries robots "index, follow" (`themeConfig.metadata`). The tag index and the tag pages carry "noindex, follow". The 404 page carries "noindex". `NOINDEX_TAGS` in src/theme/BlogPostItem is empty, so every post is indexable. static/robots.txt allows everything and names the sitemap. static/llms.txt, served at /llms.txt, sums up BaaZ in a few sentences (what it does, who owns the hardware, and that it builds with open-source software) and links the main pages, the blog, the case study and /contact, each with one line, for language models that read the site.
 - **Sitemap.** The classic preset's sitemap at /sitemap.xml: changefreq weekly, priority 0.5, ignoring /blog/tags, /blog/tags/** and /blog/archive. The plugin also leaves out the 404 page and any page whose robots tag says noindex. The archive page is not built (`archiveBasePath: null`), and /blog/archive returns a 301 to /blog. The sitemap lists every page under src/pages and every post: /, /services, /networking, /distributed-gpu-compute, /case-studies/rdma-kubernetes, /wattplane, /open-source, /partners, /about, /contact and /blog. Confirm that none of the retired URLs in section 3 is in it.
 - **Feeds.** The blog publishes an RSS feed at /blog/rss.xml and an Atom feed at /blog/atom.xml (`feedOptions` type all). Both are titled "BaaZ GPU Infrastructure Blog" and use the blog description. Their copyright line is "Copyright <current year> BaaZ".
 - **Structured data.** All of it is JSON-LD. BaaZ is described once, in the home page's Organization block, @id https://baaz.dev/#organization. Every other block that refers to BaaZ points at that @id. Where a block also names BaaZ, it repeats only the name and url; the BlogPosting publisher also keeps the logo. The founder is https://baaz.dev/#founder.
@@ -691,7 +720,7 @@ All four files are in static/img at 1200 × 630.
 
 - og-default.png: the white BaaZ bird mark in a blue circle on navy.
 - og-networking.png: a light card with the BaaZ logo, "GPU CLUSTER NETWORKING ON KUBERNETES", the headline "One GPU cluster, / three kinds of traffic" and the traffic drawing from the page.
-- og-energy-sites.png: a dark card with the mark, "DISTRIBUTED GPU COMPUTE AT ENERGY SITES", "GPU pods at energy sites, run as one fleet.", "We start once the pods are in place." and the five stages as cards, 01 Bring-up to 05 Operate.
+- og-energy-sites.png: a dark card with the mark, "DISTRIBUTED GPU COMPUTE AT ENERGY SITES", "GPU pods at energy sites, run as one fleet.", "We start once the pods are in place." and the five stages as cards, 01 Bring-up to 05 Operate. The headline on the card is the H1 as it read before 25 Dec, without "Your" (section 9).
 - og-wattplane.png: a dark card with the mark, "WATTPLANE", "More work from every kWh.", "The power and efficiency layer for GPU fleets." and the top of the console's power chart.
 
 - **Primary terms.** Use each one where it reads naturally, and nowhere else.
@@ -702,14 +731,15 @@ All four files are in static/img at 1200 × 630.
   - /wattplane: "WattPlane, GPU Power Management" in the title tag. "WattPlane" is also in the eyebrow and the meta description.
   - /open-source: "Open-source GPU infrastructure" in the title tag and the H1.
 - **Internal links.** Between them, the menu and the footer link to every page except the case study. /contact is in the footer only, not the menu. The footer's Services column links to /services#bare-metal-and-gpu-systems, /services#network-and-platform and /services#workloads. Inside the pages:
-  - Home: to /distributed-gpu-compute (How we work, two See the solution links, and each stage card to #bringup, #connect, #power, #prove and #operate), to /services (two See the services links, and each layer row to its layer anchor) and to /wattplane (See WattPlane). The home page does not link to /networking or /open-source in its body.
-  - /services: to /partners (See our partners) and to /distributed-gpu-compute (the Solution card).
+  - Home: to /distributed-gpu-compute (How we work, two See the solution links, and each stage card to #bringup, #connect, #power, #prove and #operate), to /services (two See the services links, and each layer row to its layer anchor), to /wattplane (See WattPlane) and to /open-source (contribute to it, in the lead). The home page does not link to /networking in its body.
+  - /services: to /open-source (the line under the lead), to /partners (See our partners) and to /distributed-gpu-compute (the Solution card).
   - /networking: to the three posts and the case study under From our blog, and to /open-source (See the full list).
-  - /distributed-gpu-compute: the stage rail, to its own five anchors, and See WattPlane in stage 03, to /wattplane. It does not link to /open-source.
+  - /distributed-gpu-compute: to /open-source (the line under the lead), the stage rail, to its own five anchors, and See WattPlane in stage 03, to /wattplane.
   - /wattplane: to /distributed-gpu-compute (See the solution).
   - The case study: its breadcrumb, to / and /networking.
   - /about: to /open-source (See our open-source work).
-  - /open-source, /partners and /contact: no in-page links to other pages.
+  - /open-source: to /wattplane (WattPlane, in the line under the layer table).
+  - /partners and /contact: no in-page links to other pages.
   - Every blog post's end block links to the landing page its tag belongs to. A post tagged archive links to both (section 7). Several posts also link to /networking, /networking#traffic or the case study in their text, and to other posts. Apart from the end block, four archive posts close with a line that links to the booking page (section 6).
   - /services#\<layer id\> lands on an empty anchor at the top of the drawing, and the page's script pulls that layer out and scrolls the drawing into view.
 
@@ -727,7 +757,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - src/pages/networking/: LandingDiagram with `NETWORKING_DESKTOP` and `NETWORKING_MOBILE` from LandingDiagram/diagrams.js, ArrowIcon, trackCtaClick and `BOOKING_URL`. The page has its own `BookButton`, and passes its own menu button through `<Navbar cta={...} />`.
   - src/pages/distributed-gpu-compute/: TalkToUs and ArrowIcon. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id. A stage with a `link` shows it under its YOU GET box (stage 03, See WattPlane). The page holds the Service JSON-LD.
   - src/pages/wattplane/: TalkToUs and ArrowIcon. The console screenshot is in static/img/wattplane/.
-  - src/pages/open-source/: no shared component. The table is the `PULLS` array, and the three counters count it. A `#wattplane` hash goes to /wattplane: a head script handles a page load, and an effect handles navigation inside the site.
+  - src/pages/open-source/: no shared component. The layer table is the `STACK` array, and each project's changes are read from `PULLS`. The pull request table is the `PULLS` array, and the three counters count it. A `#wattplane` hash goes to /wattplane: a head script handles a page load, and an effect handles navigation inside the site.
   - src/pages/partners/: ArrowIcon and `BOOKING_URL`. The partners are the `PARTNERS` array: area, name, logo (under static/img/partners/), the one-line body, the lead with a link, and the partner's site. The names live there and nowhere else in the spec.
   - src/pages/about/: TalkToUs and ArrowIcon. The page holds the founder's Person JSON-LD.
   - src/pages/contact/: the booking embed, and no shared component.
@@ -736,15 +766,15 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - In use: Layout (Navbar and Footer), ui (ArrowIcon, TalkToUs and trackCtaClick), HeroSystem (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
   - TerminalWindow, Installation and GoInstallation are registered for MDX in src/theme/MDXComponents.js, but no post uses them now.
   - FAQSection and ServiceCTA were removed on 16 Dec 2026, with the FAQ sections and old-service panels the blog posts used them for.
-  - Do not add a technologies list, an FAQ or a process-steps component to a page. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
+  - Do not add a technologies list, an FAQ or a process-steps component to a page. The layer table on /open-source is the one list of projects. The five-stage lifecycle on the home and energy-sites pages is the only process graphic.
 - **Menu.** The menu is src/components/Layout/Navbar.jsx, not docusaurus.config.js; custom.css hides the theme navbar.
-  - `NAV_LINKS`: Services, a plain link to /services, then three `NavMenu` dropdowns. Solutions holds GPU compute at energy sites and Networking for GPU clusters. Software holds WattPlane and Open source. Company holds About, Partners and Blog.
+  - `NAV_LINKS`: Services, a plain link to /services; Solutions, a `NavMenu` dropdown holding GPU compute at energy sites, Networking for GPU clusters and WattPlane; Open source, a plain link to /open-source; and Company, a dropdown holding About, Partners and Blog. There is no Software menu.
   - A dropdown opens on a click or tap, on Enter or Space, and on mouse hover. It closes on Escape, a press outside, focus leaving it, choosing an item, and a route change. Its button is marked current on any of its pages.
   - The menu button is the `cta` prop, `{ label, href }`. Its default is `DEFAULT_CTA`: "Talk to us" to `BOOKING_URL`. An external href opens in a new tab. Only /networking passes its own button, "Book a GPU Cluster Audit".
-  - The phone menu shows at 960px and below, or at 1080px and below when the label is longer than 14 characters. A label of 14 characters or fewer stays in the top bar. A longer one becomes the first item of the open menu, where the three groups show under their names.
+  - The phone menu shows at 960px and below, or at 1080px and below when the label is longer than 14 characters. A label of 14 characters or fewer stays in the top bar. A longer one becomes the first item of the open menu, where the two groups show under their names.
 - **Footer.** The footer is src/components/Layout/Footer.jsx. The swizzled src/theme/Footer renders it on every page and also adds Vercel Analytics.
   - The brand block has the mark, the tagline and a small ghost Talk to us button.
-  - The four columns come from `COLUMNS`: Services (the three layers, each linking to /services#\<layer id\>), Solutions, Software (with GitHub) and Company (with Contact and LinkedIn).
+  - The four columns come from `COLUMNS`: Services (the three layers, each linking to /services#\<layer id\>), Solutions (with WattPlane), Open source (Projects and pull requests, and GitHub) and Company (with Contact and LinkedIn).
   - The bottom row has the © year and BaaZ, "Engineering from India", and the GitHub and LinkedIn icons. Under it, a large decorative mark is cut off at the bottom edge.
 - **Blog theme.**
   - src/theme/BlogLayout renders the site Navbar once, above the blog column. A post sits in a 720px column, with the table of contents beside it on wide screens.
@@ -756,7 +786,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - **Design tokens and global classes.** These live in src/css/custom.css. The site is dark only: `colorMode` is dark with no switch.
   - Tokens on `:root`, all named `--bz-*`. Surfaces: `--bz-bg`, `--bz-panel`, `--bz-panel-deep`, `--bz-panel-hover` and `--bz-footer`. Text: `--bz-ink`, `--bz-ink-2`, `--bz-quiet` and `--bz-faint`. Lines: `--bz-line` to `--bz-line-strong`. Accent: `--bz-accent` (#5B8CFF), `--bz-accent-soft`, `--bz-accent-line`, `--bz-accent-wash` and `--bz-accent-wash-2`. Status: `--bz-ok` and `--bz-warn`, each with a `-wash` variant (the open-source pills use them). Type: `--bz-sans` (Geist) and `--bz-mono` (Geist Mono). Layout: `--bz-container` (1200px) and `--bz-gutter` (32px).
   - Older token names (`--bg`, `--text`, `--accent` and others) point at the `--bz-*` tokens for older styles, and the Infima variables are set to them as well.
-  - Global classes, used without a wrapper: `.bz-container`, `.bz-section` (`.bz-section--72`), `.bz-rule`, `.bz-eyebrow` (`.bz-eyebrow--accent`), `.bz-label`, `.bz-h1` (`.bz-h1--60`, `.bz-h1--68`), `.bz-h2` (`.bz-h2--40`), `.bz-h3`, `.bz-lead`, `.bz-btn` (`.bz-btn--primary`, `.bz-btn--ghost`, `.bz-btn--sm`), `.bz-link-arrow`, `.bz-link-quiet` and `.bz-arrow`. Phone sizes apply below 640px. Modifiers win by specificity, never by source order.
+  - Global classes, used without a wrapper: `.bz-container`, `.bz-section` (`.bz-section--72`), `.bz-rule`, `.bz-eyebrow` (`.bz-eyebrow--accent`), `.bz-label`, `.bz-h1` (`.bz-h1--60`, `.bz-h1--68`), `.bz-h2` (`.bz-h2--40`), `.bz-h3`, `.bz-lead`, `.bz-btn` (`.bz-btn--primary`, `.bz-btn--ghost`, `.bz-btn--sm`), `.bz-link-arrow`, `.bz-link-quiet`, `.bz-link-inline` (a link inside a sentence, in the sentence's own color with a faint underline) and `.bz-arrow`. Phone sizes apply below 640px. Modifiers win by specificity, never by source order.
   - `.blog-figure` is the light panel for post images. The older `.site` component system is still in the file, and only the case study body uses it. src/css/v-main.css is not imported anywhere.
   - Fonts: Geist and Geist Mono, self-hosted in static/fonts and preloaded. Their `@font-face` rules are in `headTags` in docusaurus.config.js.
 - **Static images.**
@@ -797,7 +827,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - **Blog tags.** Every post carries exactly one of networking, energy-sites or archive (the blog check). The end block, src/components/ArticleEndBlock, follows the tag:
   - Networking posts get "The GPU Cluster Audit", then "Two weeks on a cluster you already run. We test each path under load, fix what is safe to fix, and hand you the rest as a plan.", then "Networking →" to /networking#audit.
   - Energy-sites posts get "Planning GPU compute at your energy sites?", then "Tell us about the sites. In one call we will tell you what it would take.", then "Distributed GPU compute →" to /distributed-gpu-compute.
-  - Archive posts get "BaaZ now runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." and both links, "Networking →" and "Distributed GPU compute →".
+  - Archive posts get "BaaZ now does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models." and both links, "Networking →" and "Distributed GPU compute →".
   - Under each end block, "Related reading" lists up to three entries behind the same door, from postIndex.js. An energy-sites post is topped up from networking while there are too few energy-sites entries. Add every new post there.
 
 ## 8. Before every release
@@ -805,9 +835,11 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - No client is named anywhere. The build runs with the real `CLIENT_NAMES` list, set in the Vercel project, and the client-name check passes. A local build without the list only warns.
 - `npm run build` passes: the client-name check, the blog check and broken links. scripts/build-check.sh passes on its output.
 - scripts/seo-check.sh passes against the Vercel preview for status and redirects. After the deploy it passes against https://baaz.dev for the host, header and sitemap checks. Every new page and every new 301 is in vercel.json and in the script.
-- Every contribution listed links to a merged change and is worded "we contribute to", never as ours. Open pull requests appear only in the /open-source table, marked Open.
+- Every contribution listed links to a merged change and is worded "we contribute to", never as ours. Open pull requests appear only on /open-source: in its pull request table, marked Open, and as a count in its layer table.
 - The /open-source table matches GitHub. Each status and month is current, and a merged pull request shows its merge month. A pull request closed without a merge is removed. The line under the table ("Status as on GitHub, December 2026.") names the month of the check.
 - No figure on the site that BaaZ cannot back with its own delivery: no utilization, speed-up, cost or fleet-size numbers, and no "proven" or "in production" for the energy-sites work.
+- No page reads as if BaaZ rents out GPUs, sells hardware or sells software. Nothing says BaaZ "runs" compute without saying whose it is, and the menu and the footer have no Software group.
+- Every project in the /open-source layer table is one we deploy.
 - Search Console decisions are recorded in section 3.
 - The "Still to decide" and "To confirm" points in 4.4, and the gaps in section 9, are settled before the copy they touch changes.
 - A copy change on a page lands in this file in the same pull request.
@@ -817,6 +849,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 List a gap here when one is found, with what to change, and remove it once it is fixed.
 
 - **Trailing-slash twins of the retired URLs.** Vercel applies `trailingSlash: false` before `redirects`. So /demo/ and every other twin in section 3 first gets a 308 to the address without the slash, then the 301. Visitors and crawlers still land on the right page, in two hops. But the twin entries in vercel.json never fire, and scripts/seo-check.sh fails those rows. Production showed the same on 23 Dec 2026. To change: let the script accept a 308 to the slashless address followed by the 301, and reword section 3 to match.
+- **The energy-sites share image shows the earlier headline.** static/img/og-energy-sites.png reads "GPU pods at energy sites, run as one fleet." Since 25 Dec 2026 the page's H1 starts with "Your". The card is still accurate. To change: redraw the card with the new H1.
 - **UK spelling in the archive posts.** The archive posts under blog/SAAS/ and blog/kubernetes/ use UK spelling (centralised, organisation, behaviour, utilise, favour, centres and others), including the titles of the three Centralised Control Planes for SaaS posts. To change: US spelling in the text and titles. The URLs keep their slugs.
 
 Fixed on 16 Dec 2026, from the first list: the energy-sites share image is redrawn on the dark design. The FAQ sections are gone from the blog: six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section. The sentences in post bodies that pitched the old services now point at the current pages. The archive end block has the current line. /contact uses the site's sentence case, the current two kinds of compute and an H2. The /services layer links land on an element without JavaScript. The case study's leftover latency sentence is gone. The networking posts that were edited now use US spelling and no exclamation marks. scripts/build-check.sh now fails on FAQPage markup or an FAQ heading, on the 17 Nov "designs GPU data centers" line, and on a missing /services layer anchor.

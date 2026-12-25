@@ -9,7 +9,7 @@ import HeroSystem from "@site/src/components/HeroSystem"
 import styles from "./index.module.css"
 
 const TITLE = "Distributed GPU Compute at Energy Sites and GPU Clusters"
-const DESCRIPTION = "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, with WattPlane managing GPU power."
+const DESCRIPTION = "BaaZ does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, on hardware you own, with open-source software."
 
 // The only Organization block on the home page.
 const organizationSchema = {
@@ -43,8 +43,8 @@ const organizationSchema = {
     "areaServed": "Worldwide",
 }
 
-// Two shapes: the two kinds of GPU compute BaaZ runs. The first card is the
-// highlighted one.
+// Two shapes: the two kinds of GPU compute BaaZ does the engineering for.
+// The first card is the highlighted one.
 const SHAPES = [
     {
         label: "01 · DISTRIBUTED",
@@ -132,8 +132,12 @@ export default function Home() {
                     <div className={styles.grid} aria-hidden="true" />
                     <div className={clsx("bz-container", styles.openingInner)}>
                         <span className="bz-eyebrow bz-eyebrow--accent">GPU infrastructure</span>
-                        <h1 className={clsx("bz-h1 bz-h1--68", styles.title)}>Distributed GPU compute at energy sites. GPU clusters in racks.</h1>
-                        <p className={styles.lead}>BaaZ takes installed GPUs from bare metal to running models: bring-up, networking, Kubernetes, training and inference. At energy sites, WattPlane sets each GPU's power to what the site can supply.</p>
+                        <h1 className={clsx("bz-h1 bz-h1--68", styles.title)}>We engineer distributed GPU compute at energy sites and GPU clusters in racks.</h1>
+                        {/* Who owns what, what BaaZ sells, and how it builds. */}
+                        <p className={styles.lead}>
+                            You own the sites and the hardware. We do the engineering, from bare metal to running models. We build with open-source software and{" "}
+                            <Link className="bz-link-inline" to="/open-source">contribute to it</Link>.
+                        </p>
                         <div className={styles.actions}>
                             <TalkToUs />
                             <Link className="bz-btn bz-btn--ghost" to="/distributed-gpu-compute">How we work</Link>

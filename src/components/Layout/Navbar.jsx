@@ -9,18 +9,17 @@ import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
 
-// Services, then three menus grouped as the footer's columns are:
-// Solutions, Software and Company.
+// Services, the Solutions menu, Open source, then the Company menu. There
+// is no Software menu: BaaZ sells engineering, not software. WattPlane sits
+// under Solutions because it is delivered with the energy-sites work.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
     { label: "Solutions", children: [
         { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
         { label: "Networking for GPU clusters", to: "/networking" },
-    ]},
-    { label: "Software", children: [
         { label: "WattPlane", to: "/wattplane" },
-        { label: "Open source", to: "/open-source" },
     ]},
+    { label: "Open source", to: "/open-source" },
     { label: "Company", children: [
         { label: "About", to: "/about" },
         { label: "Partners", to: "/partners" },
@@ -69,7 +68,7 @@ function CtaLink({ cta, className, onClick }) {
 }
 
 /**
- * A disclosure menu for one group of pages (Solutions, Software, Company).
+ * A disclosure menu for one group of pages (Solutions, Company).
  * Opens on click or tap, Enter or Space, and on hover with a mouse. Closes
  * on Escape (focus returns to the button), a press outside, focus leaving
  * the menu, choosing an item, and a route change.

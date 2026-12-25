@@ -48,6 +48,9 @@ export default function Services() {
                         <p className={clsx("bz-lead", styles.lead)}>
                             In a data center or across energy sites. Bring us in for one layer, or for all three.
                         </p>
+                        <p className={styles.built}>
+                            Built with <Link className="bz-link-inline" to="/open-source">open-source software we contribute to</Link>.
+                        </p>
                     </div>
                 </section>
 

@@ -21,13 +21,13 @@ const COLUMNS = [
         links: [
             { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
             { label: "Networking for GPU clusters", to: "/networking" },
+            { label: "WattPlane", to: "/wattplane" },
         ],
     },
     {
-        heading: "Software",
+        heading: "Open source",
         links: [
-            { label: "WattPlane", to: "/wattplane" },
-            { label: "Open source", to: "/open-source" },
+            { label: "Projects and pull requests", to: "/open-source" },
             { label: "GitHub", href: GITHUB_URL },
         ],
     },
@@ -86,7 +86,7 @@ export default function Footer() {
                     <div className={styles.brand}>
                         <img className={styles.logo} src="/img/logo-mark-white.png" alt="BaaZ" width="67" height="32" />
                         <p className={styles.tagline}>
-                            Distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.
+                            Engineering for distributed GPU compute at energy sites and GPU clusters in racks, on hardware you own.
                         </p>
                         <TalkToUs variant="ghost" small />
                     </div>
