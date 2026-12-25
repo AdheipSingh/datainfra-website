@@ -10,14 +10,14 @@ import styles from "./styles.module.css"
 export const BOOKING_URL = "https://cal.com/baazhq"
 
 // Services, the Solutions menu, Open source, then the Company menu. There
-// is no Software menu: BaaZ sells engineering, not software. WattPlane sits
-// under Solutions because it is delivered with the energy-sites work.
+// is no Software menu: BaaZ sells engineering, not software. WattPlane is
+// not listed as a solution, so it has no menu entry: its page is linked from
+// the home page, the energy-sites page and /open-source.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
     { label: "Solutions", children: [
         { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
         { label: "Networking for GPU clusters", to: "/networking" },
-        { label: "WattPlane", to: "/wattplane" },
     ]},
     { label: "Open source", to: "/open-source" },
     { label: "Company", children: [

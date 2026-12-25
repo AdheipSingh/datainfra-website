@@ -21,7 +21,6 @@ const COLUMNS = [
         links: [
             { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
             { label: "Networking for GPU clusters", to: "/networking" },
-            { label: "WattPlane", to: "/wattplane" },
         ],
     },
     {
