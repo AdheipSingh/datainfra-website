@@ -524,7 +524,7 @@ Menu button: Talk to us (the default), opens the booking page.
 
 Layer by layer, with the merged changes we contributed to each project.
 
-**The layer table.** One bordered box. The column headings are LAYER · PROJECT · MERGED CHANGES; that header row is visual only. The layers and their projects are the `STACK` array in src/pages/open-source/index.jsx. A project that has a `repo` reads its changes from `PULLS`: its merged pull requests as numbers, oldest first, each opening github.com/\<project\>/pull/\<number\> in a new tab and labelled with the pull request's title. When none is merged, the cell says how many are open ("4 open, listed below"). A project with no `repo` shows no changes. On a phone the header row is hidden, each layer sits above its projects and each project above its changes; the box never scrolls sideways. This is the one list of projects on the site (section 1). Add a project only if we deploy it.
+**The layer table.** One bordered box. The column headings are LAYER · PROJECT · MERGED CHANGES; that header row is visual only. The layers and their projects are the `STACK` array in src/pages/open-source/index.jsx. A project that has a `repo` reads its changes from `PULLS`: its merged pull requests as numbers, oldest first, each opening github.com/\<project\>/pull/\<number\> in a new tab and labelled with the pull request's title. When none is merged, the cell says how many are open, in the form "2 open, listed below". A project with no `repo` shows no changes. On a phone the header row is hidden, each layer sits above its projects and each project above its changes; the box never scrolls sideways. This is the one list of projects on the site (section 1). Add a project only if we deploy it.
 
 | Layer | Project | Merged changes |
 |---|---|---|
@@ -533,7 +533,7 @@ Layer by layer, with the merged changes we contributed to each project.
 | | ipoib-cni | \#132 |
 | Kubernetes and scheduling | Kubernetes | |
 | | KAI Scheduler | \#857 · \#1382 |
-| Workload platform | run-ai | 4 open, listed below |
+| Workload platform | run-ai | \#6492 |
 
 Under the table: Where a layer is missing, we write it. WattPlane, our power and efficiency layer for GPU fleets, is one.  
 Link, inside that line: WattPlane (/wattplane).
@@ -542,7 +542,7 @@ Link, inside that line: WattPlane (/wattplane).
 
 NVIDIA's Kubernetes networking software, the KAI Scheduler and run-ai. Each row opens its pull request.
 
-**Three counters beside the heading:** PULL REQUESTS · MERGED · PROJECTS (in capitals, as written in the source). Each shows its number above its label. The code computes each one from the table rows: the number of rows, the rows marked Merged, and the number of distinct projects. None is typed in. With the rows below they read 14, 9 and 6.
+**Three counters beside the heading:** PULL REQUESTS · MERGED · PROJECTS (in capitals, as written in the source). Each shows its number above its label. The code computes each one from the table rows: the number of rows, the rows marked Merged, and the number of distinct projects. None is typed in. With the rows below they read 14, 10 and 6.
 
 **The pull request table.** One table in its own bordered box, newest first. The rows are the `PULLS` array in src/pages/open-source/index.jsx. The column headings are PROJECT · PULL REQUEST · STATUS; that header row is visual only. Each row is one link, in a list labelled by the H2, and opens github.com/\<project\>/pull/\<number\> in a new tab. The pull request cell gives the number, then the title. The status cell gives a pill with a dot, Merged or Open (Open has its own style), then the month. The rows are at least 760 px wide, so on a phone the box scrolls sideways.
 
@@ -550,8 +550,8 @@ For a merged pull request the month is the month of the merge; for an open one, 
 
 | Project | Pull request | Status |
 |---|---|---|
+| dsx-ai-factory/run-ai | \#6492 Frontend listens on IPv6 only where the host supports it | Merged, Dec 2026 |
 | dsx-ai-factory/run-ai | \#6638 Negative gpu.deserved rejected when node pool quota is disabled | Open, Dec 2026 |
-| dsx-ai-factory/run-ai | \#6492 Frontend listens on IPv6 only where the host supports it | Open, Dec 2026 |
 | dsx-ai-factory/run-ai | \#6357 DRA GPU components recognized in the node readiness check | Open, Dec 2026 |
 | Mellanox/network-operator | \#3770 Unit tests across the state package | Merged, Nov 2026 |
 | dsx-ai-factory/run-ai | \#6090 PVC size rollback to the cluster's requested capacity | Open, Nov 2026 |
