@@ -88,8 +88,7 @@ const STAGES = [
         name: "Power",
         eyebrow: "03 · POWER",
         title: "GPU power that follows each site's supply.",
-        get: "WattPlane connected to the energy system from the first day of power.",
-        link: { label: "See WattPlane", to: "/wattplane" },
+        get: "Every GPU linked to the energy system from the first day of power.",
         rows: [
             ["Reads", "The energy system: what each site can supply, minute by minute"],
             ["Sets", "Each GPU's power limit, within its own range"],
@@ -121,7 +120,7 @@ const STAGES = [
         get: "A fleet that grows one site at a time.",
         rows: [
             ["Who runs it", "Your team, with our runbooks, code and training, or BaaZ under an agreement"],
-            ["Power", "WattPlane keeps each GPU within its site's supply"],
+            ["Power", "Each GPU kept within its site's supply"],
             ["Health", "Heat, errors, power and use across every pod. Failing parts get flagged early."],
             ["Updates", "Pushed to every pod remotely"],
             ["New sites", "Brought up from the same baseline and tested the same way"],

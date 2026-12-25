@@ -13,9 +13,7 @@ export const BOOKING_URL = "https://cal.com/baazhq"
 // "Solutions for" names who each solution is for, and each entry carries a
 // note, the line under its label. Energy sites is one solution for every
 // kind of energy site: there is no page per kind. There is no Software
-// menu: BaaZ sells engineering, not software. WattPlane is not listed as a
-// solution, so it has no menu entry: its page is linked from the home page,
-// the energy-sites page and /open-source.
+// menu: BaaZ sells engineering, not software.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
     { label: "Solutions for", children: [

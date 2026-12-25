@@ -19,7 +19,6 @@ chk "$BASE/services" 200
 chk "$BASE/distributed-gpu-compute" 200
 chk "$BASE/case-studies/rdma-kubernetes" 200
 chk "$BASE/open-source" 200
-chk "$BASE/wattplane" 200
 chk "$BASE/partners" 200
 chk "$BASE/contact" 200
 chk "$BASE/blog" 200
@@ -48,6 +47,8 @@ done <<'EOF'
 /blog/archive /blog
 /blog/centralised-control-planes-for-saas-infra-part-2 /blog/centralised-control-planes-for-saas-part-2
 EOF
+echo "## paused pages: a temporary redirect, because the page returns at the same address (spec section 3)"
+chk "$BASE/wattplane" 307 "$BASE/distributed-gpu-compute#power"
 echo "## tag pages stay out of the index"
 curl -s "$BASE/blog/tags/networking" | grep -q 'noindex' && echo "ok   $BASE/blog/tags/networking is noindex" || { echo "FAIL $BASE/blog/tags/networking has no noindex"; fail=1; }
 if [[ "$BASE" == "https://baaz.dev" ]]; then

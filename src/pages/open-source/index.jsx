@@ -1,7 +1,6 @@
 import React, { useEffect } from "react"
 import Layout from "@theme/Layout"
 import Head from "@docusaurus/Head"
-import Link from "@docusaurus/Link"
 import { useHistory, useLocation } from "@docusaurus/router"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
@@ -95,13 +94,14 @@ function Changes({ project }) {
 }
 
 export default function OpenSource() {
-    // WattPlane used to be a section here; old links to it go to its page.
+    // Old links to /open-source#wattplane go where /wattplane goes for now:
+    // the power stage of the energy-sites page.
     // The head script handles a page load before anything paints; the
     // effect handles a navigation inside the site.
     const location = useLocation()
     const history = useHistory()
     useEffect(() => {
-        if (location.hash === "#wattplane") history.replace("/wattplane")
+        if (location.hash === "#wattplane") history.replace("/distributed-gpu-compute#power")
     }, [location.hash, history])
 
     return (
@@ -110,7 +110,7 @@ export default function OpenSource() {
             description="The open-source projects we build GPU infrastructure with, and the pull requests we send upstream: NVIDIA networking software, the KAI Scheduler and run-ai."
         >
             <Head>
-                <script>{`if(location.hash==="#wattplane")location.replace("/wattplane")`}</script>
+                <script>{`if(location.hash==="#wattplane")location.replace("/distributed-gpu-compute#power")`}</script>
             </Head>
             <Navbar />
             <main>
@@ -160,8 +160,7 @@ export default function OpenSource() {
                             </ul>
                         </div>
                         <p className={styles.contribText}>
-                            Where a layer is missing, we write it.{" "}
-                            <Link className="bz-link-inline" to="/wattplane">WattPlane</Link>, our power and efficiency layer for GPU fleets, is one.
+                            Where a layer is missing, we write it.
                         </p>
                     </div>
                 </section>

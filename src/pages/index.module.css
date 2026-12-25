@@ -274,144 +274,10 @@
     color: var(--bz-quiet);
 }
 
-/* WattPlane */
-.wattplane {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 48px;
-}
-
-.wattplaneText {
-    flex: 1 1 360px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-/* A labeled example, never a measured result. */
-.reading {
-    box-sizing: border-box;
-    margin-top: 8px;
-    padding: 18px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 12px;
-    background: var(--bz-panel);
-    font-family: var(--bz-mono);
-    font-size: 12.5px;
-    line-height: 1.9;
-    color: var(--bz-quiet);
-}
-
-.readingKey {
-    color: var(--bz-faint);
-}
-
-.readingSet {
-    color: var(--bz-accent);
-}
-
-.points {
-    flex: 1.4 1 480px;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-    gap: 12px;
-}
-
-.point {
-    box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    padding: 24px;
-    border: 1px solid var(--bz-line-2);
-    border-radius: 12px;
-}
-
-.pointTitle {
-    margin: 0;
-    font-size: 18px;
-    line-height: normal;
-    font-weight: 600;
-    color: var(--bz-ink);
-}
-
-.pointText {
-    margin: 0;
-    font-size: 15px;
-    line-height: 1.55;
-    color: var(--bz-quiet);
-}
-
-/* Layers */
-.layersSection {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-start;
-    gap: 48px 64px;
-}
-
-.layersText {
-    flex: 1 1 360px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-
-.layersLink {
-    align-self: flex-start;
-    margin-top: 4px;
-}
-
-.layers {
-    flex: 1 1 440px;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.layerItem {
-    margin: 0;
-}
-
-.layer,
-.layer:hover {
-    color: var(--bz-ink);
-    text-decoration: none;
-}
-
-.layer {
-    display: flex;
-    gap: 20px;
-    padding: 18px 0;
-    border-top: 1px solid var(--bz-line-2);
-    font-size: 17px;
-    line-height: normal;
-}
-
-.layerItem:last-child .layer {
-    border-bottom: 1px solid var(--bz-line-2);
-}
-
-.layer.layer:focus-visible {
-    color: #FFFFFF;
-}
-
-.layerNum {
-    padding-top: 4px;
-    font-family: var(--bz-mono);
-    font-size: 12px;
-    color: var(--bz-accent);
-}
-
 /* Closing */
+/* The closing card follows the stages panel, so it brings its own space above. */
 .closing {
-    padding: 0 0 96px;
+    padding: 96px 0;
 }
 
 .closingCard {
@@ -455,17 +321,11 @@
         border-color: var(--bz-line-strong);
         background: var(--bz-panel-hover);
     }
-    .layer.layer:hover {
-        color: #FFFFFF;
-    }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .stage {
         transition: border-color 150ms ease, background-color 150ms ease;
-    }
-    .layer {
-        transition: color 150ms ease;
     }
 }
 

@@ -89,7 +89,7 @@ export default function Services() {
                                 <span className="bz-eyebrow bz-eyebrow--accent">Solution</span>
                                 <span className={styles.solutionTitle}>GPU compute at energy sites</span>
                                 <span className={styles.solutionLine}>
-                                    GPU pods at many sites, run as one fleet, with WattPlane managing power.
+                                    GPU pods at many sites, run as one fleet, with GPU power matched to each site's supply.
                                 </span>
                             </span>
                             <span className={styles.solutionMore}>

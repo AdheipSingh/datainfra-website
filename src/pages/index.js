@@ -53,7 +53,7 @@ const SHAPES = [
         points: [
             "Every pod brought up from one baseline",
             "Sites joined into one fleet",
-            "WattPlane matches GPU power to each site's supply",
+            "GPU power matched to each site's supply",
         ],
         link: { label: "See the solution", to: "/distributed-gpu-compute" },
         highlight: true,
@@ -100,23 +100,9 @@ const CHANGES = [
 const STAGES = [
     { n: "01", id: "bringup", title: "Bring-up", body: "Every pod brought up remotely from one baseline, so site two matches site one." },
     { n: "02", id: "connect", title: "Connect", body: "Sites joined into one fleet: network, Kubernetes and remote management." },
-    { n: "03", id: "power", title: "Power", body: "WattPlane sets each GPU's power to what its site can supply." },
+    { n: "03", id: "power", title: "Power", body: "Each GPU's power set to what its site can supply." },
     { n: "04", id: "prove", title: "Prove", body: "A full day and night of real workloads, plus failures we cause on purpose." },
     { n: "05", id: "operate", title: "Operate", body: "Your team takes over with our runbooks. Or we stay on." },
-]
-
-const WATTPLANE_POINTS = [
-    { title: "More from the same power", body: "Fit more GPUs on one connection. Get more output from each kWh." },
-    { title: "No work lost to power or heat", body: "GPUs slow down first. If they must stop, they stop cleanly." },
-    { title: "Energy you can bill", body: "Measured per job, per tenant and per token." },
-    { title: "Early warning on hardware", body: "A GPU that slows down for no visible reason gets flagged before a customer notices." },
-]
-
-// The three layers. Each row opens /services with that layer pulled out.
-const LAYERS = [
-    { n: "01", id: "bare-metal-and-gpu-systems", label: "Bare metal and GPU systems" },
-    { n: "02", id: "network-and-platform", label: "Network and platform" },
-    { n: "03", id: "workloads", label: "Workloads: training and inference" },
 ]
 
 export default function Home() {
@@ -140,10 +126,11 @@ export default function Home() {
                         </p>
                         <div className={styles.actions}>
                             <TalkToUs />
-                            <Link className="bz-btn bz-btn--ghost" to="/distributed-gpu-compute">How we work</Link>
+                            <Link className="bz-btn bz-btn--ghost" to="/services">See the services</Link>
                         </div>
 
-                        {/* The system */}
+                        {/* The drawing: what you own, what we engineer, what you get.
+                            It carries the three layers, so the page has no separate block for them. */}
                         <HeroSystem className={styles.system} />
                     </div>
                 </section>
@@ -216,56 +203,6 @@ export default function Home() {
                                 </li>
                             ))}
                         </ol>
-                    </div>
-                </section>
-
-                {/* WattPlane */}
-                <section className="bz-section">
-                    <div className={clsx("bz-container", styles.wattplane)}>
-                        <div className={styles.wattplaneText}>
-                            <span className="bz-eyebrow">Built by BaaZ</span>
-                            <h2 className="bz-h2 bz-h2--40">WattPlane</h2>
-                            <p className={styles.body}>GPU power management for distributed fleets. Each GPU gets the power its site can spare, adjusted as supply, heat and load change.</p>
-                            <div className={styles.reading}>
-                                <span className={styles.readingKey}># example reading</span><br />
-                                <span className={styles.readingKey}>site</span>{"   spare 2.4 kW · reserve ok"}<br />
-                                <span className={styles.readingKey}>node</span>{"   2 GPUs · 61 °C · busy"}<br />
-                                <span className={styles.readingSet}>{"set "}</span>{"   900 W per GPU"}
-                            </div>
-                            <Link className={clsx("bz-link-arrow", styles.layersLink)} to="/wattplane">See WattPlane<ArrowIcon /></Link>
-                        </div>
-                        <div className={styles.points}>
-                            {WATTPLANE_POINTS.map((p) => (
-                                <div key={p.title} className={styles.point}>
-                                    <h3 className={styles.pointTitle}>{p.title}</h3>
-                                    <p className={styles.pointText}>{p.body}</p>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                {/* Layers */}
-                <section className="bz-section bz-rule">
-                    <div className={clsx("bz-container", styles.layersSection)}>
-                        <div className={styles.layersText}>
-                            <h2 className="bz-h2 bz-h2--40">Three layers, in a rack or across sites</h2>
-                            <p className={styles.body}>We start once the racks or pods are in place. Bring us in for one layer, or for all three.</p>
-                            <Link className={clsx("bz-link-arrow", styles.layersLink)} to="/services">See the services<ArrowIcon /></Link>
-                        </div>
-                        <ul className={styles.layers}>
-                            {LAYERS.map((l) => {
-                                const to = `/services#${l.id}`
-                                return (
-                                    <li key={l.id} className={styles.layerItem}>
-                                        <Link className={styles.layer} to={to}>
-                                            <span className={styles.layerNum}>{l.n}</span>
-                                            {l.label}
-                                        </Link>
-                                    </li>
-                                )
-                            })}
-                        </ul>
                     </div>
                 </section>
 

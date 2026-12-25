@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import clsx from "clsx"
 import { useLocation } from "@docusaurus/router"
-import { BASE_ART, LAYER_ART, SPINE, WATTPLANE_LABEL } from "./StackArt"
+import { BASE_ART, LAYER_ART, SPINE, POWER_LABEL } from "./StackArt"
 import styles from "./styles.module.css"
 
 /**
@@ -58,13 +58,13 @@ export const LAYERS = [
         items: [
             "Training across nodes, with RDMA and recovery from failures",
             "Inference tuned for latency and cost per token",
-            "Power managed by WattPlane",
+            "GPU power matched to the supply",
         ],
     },
 ]
 
 const SVG_LABEL =
-    "A GPU cluster as three stacked layers: bare metal and GPU systems, then network and platform, then training and inference workloads on top, with WattPlane managing power through all three. Under them, drawn with a dashed outline, a partner-led base: site and cooling"
+    "A GPU cluster as three stacked layers: bare metal and GPU systems, then network and platform, then training and inference workloads on top, with GPU power control running through all three. Under them, drawn with a dashed outline, a partner-led base: site and cooling"
 
 // The partner-led base sits one layer below layer 1. It is not a control.
 const BASE = {
@@ -277,7 +277,7 @@ export default function LayerStack() {
                                         </g>
                                     )
                                 })}
-                                {WATTPLANE_LABEL}
+                                {POWER_LABEL}
                             </svg>
                             {/* Transparent buttons over each label block, top layer first,
                                 moving with their labels. The keyboard path into the drawing. */}
