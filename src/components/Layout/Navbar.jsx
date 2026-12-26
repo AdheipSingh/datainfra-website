@@ -9,18 +9,18 @@ import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
 
-// Services, then three menus grouped as the footer's columns are:
-// Solutions, Software and Company.
+// Services, the "Solutions for" menu, Open source, then the Company menu.
+// "Solutions for" names who each solution is for, and each entry carries a
+// note, the line under its label. Energy sites is one solution for every
+// kind of energy site: there is no page per kind. There is no Software
+// menu: BaaZ sells engineering, not software.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
-    { label: "Solutions", children: [
-        { label: "GPU compute at energy sites", to: "/distributed-gpu-compute" },
-        { label: "Networking for GPU clusters", to: "/networking" },
+    { label: "Solutions for", children: [
+        { label: "Energy sites", note: "Solar and battery, crypto mining, EV charging", to: "/distributed-gpu-compute" },
+        { label: "GPU cluster networking", note: "Training, inference and developer traffic, each on its own path", to: "/networking" },
     ]},
-    { label: "Software", children: [
-        { label: "WattPlane", to: "/wattplane" },
-        { label: "Open source", to: "/open-source" },
-    ]},
+    { label: "Open source", to: "/open-source" },
     { label: "Company", children: [
         { label: "About", to: "/about" },
         { label: "Partners", to: "/partners" },
@@ -29,7 +29,8 @@ const NAV_LINKS = [
 ]
 
 // The menu button: "Talk to us", opens the booking page in a new tab.
-// /networking passes its own ("Book a GPU Cluster Audit").
+// /networking passes its own ("Book a GPU Cluster Audit"), and so does
+// /distributed-gpu-compute ("Book a free assessment").
 export const DEFAULT_CTA = { label: "Talk to us", href: BOOKING_URL }
 
 const CLOSE_DELAY_MS = 120
@@ -69,7 +70,8 @@ function CtaLink({ cta, className, onClick }) {
 }
 
 /**
- * A disclosure menu for one group of pages (Solutions, Software, Company).
+ * A disclosure menu for one group of pages (Solutions for, Company). A
+ * child with a note shows it as a second line under its label.
  * Opens on click or tap, Enter or Space, and on hover with a mouse. Closes
  * on Escape (focus returns to the button), a press outside, focus leaving
  * the menu, choosing an item, and a route change.
@@ -174,11 +176,16 @@ function NavMenu({ item, location }) {
                         <Link
                             key={c.to}
                             to={c.to}
-                            className={clsx(styles.panelItem, current && styles.active)}
+                            className={clsx(styles.panelItem, c.note && styles.panelItemNoted, current && styles.active)}
                             aria-current={current ? "page" : undefined}
                             onClick={close}
                         >
-                            {c.label}
+                            {c.note ? (
+                                <>
+                                    <span className={styles.panelLabel}>{c.label}</span>{" "}
+                                    <span className={styles.panelNote}>{c.note}</span>
+                                </>
+                            ) : c.label}
                         </Link>
                     )
                 })}
@@ -304,11 +311,16 @@ export default function Navbar({ cta = DEFAULT_CTA }) {
                                                 <Link
                                                     key={c.to}
                                                     to={c.to}
-                                                    className={clsx(styles.sheetLink, current && styles.active)}
+                                                    className={clsx(styles.sheetLink, c.note && styles.sheetLinkNoted, current && styles.active)}
                                                     aria-current={current ? "page" : undefined}
                                                     onClick={closeSheet}
                                                 >
-                                                    {c.label}
+                                                    {c.note ? (
+                                                        <>
+                                                            <span>{c.label}</span>{" "}
+                                                            <span className={styles.sheetNote}>{c.note}</span>
+                                                        </>
+                                                    ) : c.label}
                                                 </Link>
                                             )
                                         })}

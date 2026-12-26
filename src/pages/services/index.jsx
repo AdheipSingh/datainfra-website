@@ -48,6 +48,9 @@ export default function Services() {
                         <p className={clsx("bz-lead", styles.lead)}>
                             In a data center or across energy sites. Bring us in for one layer, or for all three.
                         </p>
+                        <p className={styles.built}>
+                            Built with <Link className="bz-link-inline" to="/open-source">open-source software we contribute to</Link>.
+                        </p>
                     </div>
                 </section>
 
@@ -86,7 +89,7 @@ export default function Services() {
                                 <span className="bz-eyebrow bz-eyebrow--accent">Solution</span>
                                 <span className={styles.solutionTitle}>GPU compute at energy sites</span>
                                 <span className={styles.solutionLine}>
-                                    GPU pods at many sites, run as one fleet, with WattPlane managing power.
+                                    GPU pods at many sites, run as one fleet, with GPU power matched to each site's supply.
                                 </span>
                             </span>
                             <span className={styles.solutionMore}>
@@ -101,10 +104,7 @@ export default function Services() {
                 <section className={styles.closingSection}>
                     <div className="bz-container">
                         <div className={styles.closing}>
-                            <div className={styles.closingText}>
-                                <h2 className={styles.closingTitle}>Tell us which layer you need.</h2>
-                                <p className={styles.closingLine}>Or all three.</p>
-                            </div>
+                            <h2 className={styles.closingTitle}>Tell us which layer you need.</h2>
                             <TalkToUs />
                         </div>
                     </div>

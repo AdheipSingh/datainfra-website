@@ -37,6 +37,10 @@
   /* status pills (open-source table) */
   --bz-ok: #3DDC97;  --bz-ok-wash: rgba(61,220,151,0.12);
   --bz-warn: #F5A524; --bz-warn-wash: rgba(245,165,36,0.12);
+  /* the fourth color of the home page's drawings, beside the accent, ok and warn */
+  --bz-violet: #A78BFA;
+  /* the fifth color: the Operate stage, the one stage that is not a row of the home drawing */
+  --bz-rose: #F472B6;
   /* type */
   --bz-sans: Geist, Inter, system-ui, sans-serif;
   --bz-mono: "Geist Mono", ui-monospace, monospace;
@@ -1339,6 +1343,16 @@ a:hover {
     color: var(--bz-faint);
 }
 .bz-eyebrow.bz-eyebrow--accent { color: var(--bz-accent); }
+
+/* Tones. A layer or a stage is marked by an icon in its own color, never by
+   a number (src/components/ui/marks.js says which). A tone only sets these
+   two variables; the element that carries it decides what to color. */
+.bz-tone--green  { --tone: var(--bz-ok);     --tone-wash: var(--bz-ok-wash); }
+.bz-tone--blue   { --tone: var(--bz-accent); --tone-wash: rgba(91,140,255,0.12); }
+.bz-tone--amber  { --tone: var(--bz-warn);   --tone-wash: var(--bz-warn-wash); }
+.bz-tone--violet { --tone: var(--bz-violet); --tone-wash: rgba(167,139,250,0.12); }
+.bz-tone--rose   { --tone: var(--bz-rose);   --tone-wash: rgba(244,114,182,0.12); }
+
 .bz-label {
     font-family: var(--bz-mono);
     font-size: 11px;
@@ -1431,6 +1445,16 @@ a:hover {
     color: var(--bz-quiet);
     text-decoration: none;
 }
+/* A link inside a sentence: the sentence's own color, with a faint
+   underline. */
+.bz-link-inline,
+.bz-link-inline:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
 .bz-arrow { flex: none; }
 
 .bz-btn.bz-btn--primary:focus-visible { background: #7AA2FF; }
@@ -1438,6 +1462,7 @@ a:hover {
 .bz-btn--primary:focus-visible .bz-arrow,
 .bz-link-arrow:focus-visible .bz-arrow { transform: translateX(3px); }
 .bz-link-quiet.bz-link-quiet:focus-visible { color: var(--bz-ink); }
+.bz-link-inline.bz-link-inline:focus-visible { color: var(--bz-ink); text-decoration-color: currentColor; }
 
 @media (hover: hover) and (pointer: fine) {
     .bz-btn.bz-btn--primary:hover { background: #7AA2FF; }
@@ -1445,12 +1470,14 @@ a:hover {
     .bz-btn--primary:hover .bz-arrow,
     .bz-link-arrow:hover .bz-arrow { transform: translateX(3px); }
     .bz-link-quiet.bz-link-quiet:hover { color: var(--bz-ink); }
+    .bz-link-inline.bz-link-inline:hover { color: var(--bz-ink); text-decoration-color: currentColor; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .bz-btn { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease; }
     .bz-arrow { transition: transform 150ms var(--bz-ease-out); }
     .bz-link-quiet { transition: color 150ms ease; }
+    .bz-link-inline { transition: color 150ms ease, text-decoration-color 150ms ease; }
 }
 
 /* Phone. The minifier moves every @media block after the plain rules, so

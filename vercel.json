@@ -30,6 +30,8 @@
         { "source": "/solutions/distributed-gpu-compute-energy-sites/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
+        { "source": "/wattplane", "destination": "/distributed-gpu-compute#power", "statusCode": 307 },
+        { "source": "/wattplane/", "destination": "/distributed-gpu-compute#power", "statusCode": 307 },
         { "source": "/blog/archive", "destination": "/blog", "statusCode": 301 },
         { "source": "/blog/archive/", "destination": "/blog", "statusCode": 301 },
         { "source": "/blog/centralised-control-planes-for-saas-infra-part-2", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },

@@ -155,7 +155,7 @@ const config = {
                 },
                 {
                     name: "description",
-                    content: "BaaZ runs distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.",
+                    content: "BaaZ does the engineering for distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models.",
                 },
                 {
                     property: "og:type",

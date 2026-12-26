@@ -16,6 +16,13 @@
 .lead {
     max-width: 56ch;
 }
+/* One quiet line under the lead, linking to /open-source. */
+.built {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
 
 /* Partner-led: a dashed box, like the base in the drawing */
 .partnerSection {
@@ -160,11 +167,6 @@
     border-radius: 16px;
     background: var(--bz-panel);
 }
-.closingText {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
 .closingTitle {
     margin: 0;
     font-size: 32px;
@@ -172,12 +174,6 @@
     letter-spacing: -0.02em;
     font-weight: 600;
     color: var(--bz-ink);
-}
-.closingLine {
-    margin: 0;
-    font-size: 16px;
-    line-height: normal;
-    color: var(--bz-quiet);
 }
 
 @media (hover: hover) and (pointer: fine) {

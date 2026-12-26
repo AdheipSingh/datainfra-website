@@ -20,6 +20,87 @@
     max-width: 62ch;
 }
 
+/* ---- What we build with ---- */
+.stack {
+    padding: 72px 0;
+}
+
+/* The layer table: one bordered box that never scrolls sideways. On a
+   phone each layer stacks above its projects. */
+.stackBox {
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* A layer, then its projects. The header row has the tracks of a layer
+   cell beside a project row, so the three columns line up. */
+.stackCols {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 20px;
+}
+
+.stackCols.stackHead {
+    grid-template-columns: 300px 220px minmax(0, 1fr);
+}
+
+.stackRow {
+    margin: 0;
+    align-items: start;
+    border-top: 1px solid var(--bz-line);
+    font-size: 14px;
+    line-height: 24px;
+    color: var(--bz-ink);
+}
+
+.layer {
+    font-weight: 500;
+}
+
+.stackProjects {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stackProject {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+}
+
+.changes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 16px;
+}
+
+/* One pull request number. The color is repeated under :hover so the
+   global a:hover rule never changes it on touch. */
+.change,
+.change:hover {
+    font-family: var(--bz-mono);
+    font-size: 13px;
+    color: var(--bz-accent-soft);
+    text-decoration: none;
+}
+
+.change:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.changeNote {
+    font-size: 13px;
+    color: var(--bz-faint);
+}
+
 /* ---- Contributions ---- */
 .contributions {
     padding: 72px 0 96px;
@@ -197,5 +278,32 @@
 
     .row:hover .pr {
         color: var(--bz-ink);
+    }
+
+    .change:hover {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+}
+
+/* Phone: the layer table loses its header row, and each layer stacks above
+   its projects, each project above its changes. */
+@media (max-width: 639px) {
+    .stackCols.stackHead {
+        display: none;
+    }
+
+    .stackCols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    .stackRow:first-child {
+        border-top: 0;
+    }
+
+    .stackProject {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
     }
 }

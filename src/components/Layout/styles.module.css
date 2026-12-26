@@ -123,6 +123,26 @@
 }
 .panelItem.active,
 .panelItem.active:hover { color: var(--bz-ink); }
+/* An item with a note: its label, then one quiet line under it. */
+.panelItem.panelItemNoted,
+.panelItem.panelItemNoted:hover {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    height: auto;
+    padding: 10px 12px;
+}
+.panelLabel {
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--bz-ink);
+}
+.panelNote {
+    font-size: 13px;
+    line-height: 1.35;
+    color: var(--bz-quiet);
+}
 .panelItem:focus-visible {
     color: var(--bz-ink);
     background: rgba(255, 255, 255, 0.04);
@@ -193,6 +213,22 @@
 }
 .sheetLink.active,
 .sheetLink.active:hover { color: var(--bz-ink); }
+/* A sheet link with a note: the note wraps under the label. */
+.sheetLink.sheetLinkNoted,
+.sheetLink.sheetLinkNoted:hover {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2px;
+    height: auto;
+    min-height: 48px;
+    padding: 8px 0;
+}
+.sheetNote {
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--bz-faint);
+}
 .sheetGroup {
     display: flex;
     flex-direction: column;

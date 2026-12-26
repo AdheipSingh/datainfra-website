@@ -1,3 +1,5 @@
 export { default as ArrowIcon } from "./ArrowIcon"
 export { default as TalkToUs } from "./TalkToUs"
 export { default as trackCtaClick } from "./trackCtaClick"
+export { BoltIcon, ChipIcon, NodesIcon, PlayIcon, CheckIcon, GearIcon, PinIcon, RackIcon } from "./Icons"
+export { LAYER_MARKS, STAGE_MARKS } from "./marks"

@@ -1,84 +1,204 @@
-import React, { useEffect, useRef, useState } from "react"
+import React from "react"
 import clsx from "clsx"
+import Link from "@docusaurus/Link"
+import { BoltIcon, ChipIcon, NodesIcon, PlayIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 /**
- * The home page drawing: power from the energy system feeds a GPU pod,
- * WattPlane reads the supply and sets each GPU's power, and pods at many
- * sites run as one fleet. Ported from the design as drawn; do not redraw it.
+ * The home page drawing. Three columns, left to right: what the customer
+ * owns (GPU pods at energy sites, GPU clusters in racks), what BaaZ
+ * engineers (the three layers and GPU power control, each with what is built
+ * in it), and what the customer gets (running models).
  *
- * Below 640px the drawing would be too small to read, so its frame scrolls
- * sideways (the drawing keeps a 720px minimum width) and a caption says so.
- * While the frame really scrolls, it joins the tab order so a keyboard can
- * scroll it too.
+ * It is built from HTML, so every word is real text; only the small pictures,
+ * the icons and the connectors are SVG. From 1140px the columns sit side by
+ * side, joined by arrows. Below that they stack top to bottom, so nothing
+ * scrolls sideways.
  */
+
+// Height of the three columns on a wide screen, and the centers of the two
+// cards on the left: (344 - 16) / 2 = 164 each. styles.module.css uses the
+// same 344.
+const H = 344
+const TOP = 82
+const BOTTOM = 262
+const MID = H / 2
+
+const STROKE = "#3A4352"
+const CELL = "#121926"
+const LINE = { fill: "none", stroke: STROKE, strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }
+
+// The rows of the middle column, listed from the bottom up. Three are the
+// layers of /services, and each opens its layer there. GPU power control is
+// not a fourth layer: it runs through all three, so it carries a tag that
+// says so, and it opens the power stage of the energy-sites page. Each row
+// has its own icon (src/components/ui/Icons.jsx, the same ones /services and
+// the five stages use) and its own color (styles.module.css).
+const ROWS = [
+    {
+        icon: <BoltIcon size={20} />,
+        tone: styles.rowPower,
+        name: "GPU power control",
+        tag: "Through every layer",
+        items: ["Link to the energy system", "Limits per GPU", "Energy metering"],
+        to: "/distributed-gpu-compute#power",
+    },
+    {
+        icon: <ChipIcon />,
+        tone: styles.rowSystems,
+        name: "Bare metal and GPU systems",
+        items: ["Remote bring-up", "Firmware and drivers", "Acceptance tests"],
+        to: "/services#bare-metal-and-gpu-systems",
+    },
+    {
+        icon: <NodesIcon />,
+        tone: styles.rowNetwork,
+        name: "Network and platform",
+        items: ["Primary and secondary networks", "Kubernetes", "GPU scheduling"],
+        to: "/services#network-and-platform",
+    },
+    {
+        icon: <PlayIcon />,
+        tone: styles.rowWorkloads,
+        name: "Workloads: training and inference",
+        items: ["Training jobs", "Model endpoints", "Developer platforms"],
+        to: "/services#workloads",
+    },
+]
+
+// A power source, a line, three pods on it.
+const PODS = (
+    <svg className={styles.picture} aria-hidden="true" viewBox="0 0 236 56" width="236" height="56">
+        <path d="M44 28 H188" stroke={STROKE} strokeWidth="4" fill="none" />
+        <path d="M44 28 H188" stroke="var(--bz-warn)" strokeWidth="2" strokeDasharray="6 10" fill="none" opacity="0.9" />
+        <rect x="0.5" y="6.5" width="43" height="43" rx="9" fill={CELL} stroke={STROKE} />
+        <path d="M25 14 L15 30 H21 L19 42 L29 25 H23 Z" fill="var(--bz-warn)" />
+        {[[72, 0.9, 0.5, 20], [130, 0.6, 0.9, 30], [188, 0.9, 0.45, 14]].map(([x, a, b, w]) => (
+            <g key={x}>
+                <rect x={x + 0.5} y="8.5" width="47" height="39" rx="6" fill={CELL} stroke={STROKE} />
+                <rect x={x + 9} y="19" width="30" height="6" rx="2" fill="var(--bz-accent)" opacity={a} />
+                <rect x={x + 9} y="31" width={w} height="6" rx="2" fill="var(--bz-accent)" opacity={b} />
+            </g>
+        ))}
+    </svg>
+)
+
+// Five racks in a row.
+const RACKS = (
+    <svg className={styles.picture} aria-hidden="true" viewBox="0 0 236 56" width="236" height="56">
+        {[[0, [0.9, 0.6, 0.9, 0.45]], [49, [0.6, 0.9, 0.45, 0.9]], [98, [0.9, 0.45, 0.6, 0.9]], [147, [0.45, 0.9, 0.9, 0.6]], [196, [0.9, 0.6, 0.45, 0.9]]].map(([x, shades]) => (
+            <g key={x}>
+                <rect x={x + 0.5} y="0.5" width="39" height="55" rx="3" fill={CELL} stroke={STROKE} />
+                {shades.map((shade, i) => (
+                    <rect key={i} x={x + 7} y={7 + i * 12} width="26" height="7" rx="2" fill="var(--bz-accent)" opacity={shade} />
+                ))}
+            </g>
+        ))}
+    </svg>
+)
+
+// An activity trace, for running models.
+const TRACE = [10, 18, 14, 26, 20, 32, 24, 16, 28, 34, 22, 30, 18, 26]
+const LIVE = (
+    <svg className={styles.picture} aria-hidden="true" viewBox="0 0 122 34" width="122" height="34">
+        {TRACE.map((v, i) => (
+            <rect key={i} x={i * 9} y={34 - v} width="5" height={v} rx="2" fill="var(--bz-accent)" opacity={(0.45 + (0.45 * v) / 34).toFixed(2)} />
+        ))}
+    </svg>
+)
+
+// The stacked layout's connector.
+const DOWN = (
+    <svg className={styles.down} aria-hidden="true" viewBox="0 0 24 28" width="24" height="28">
+        <path d="M12 2 V25 M7 20 L12 25 L17 20" {...LINE} />
+    </svg>
+)
+
+// A line breaks only between items, and the dot stays with the item before it.
+function Items({ items }) {
+    return items.map((item, i) => (
+        <React.Fragment key={item}>
+            <span className={styles.item}>{item}{i < items.length - 1 ? "\u00a0·" : ""}</span>
+            {i < items.length - 1 ? " " : null}
+        </React.Fragment>
+    ))
+}
+
+function Row({ icon, tone, name, tag, items, to }) {
+    return (
+        <li className={styles.rowItem}>
+            <Link className={clsx(styles.row, tone)} to={to}>
+                <span className={styles.slot}>{icon}</span>
+                <span className={styles.rowText}>
+                    <span className={styles.rowHead}>
+                        <span className={styles.rowName}>{name}</span>
+                        {tag && <span className={styles.rowTag}>{tag}</span>}
+                    </span>
+                    <span className={styles.rowItems}><Items items={items} /></span>
+                </span>
+            </Link>
+        </li>
+    )
+}
+
+function Card({ picture, name, note }) {
+    return (
+        <div className={styles.card}>
+            {picture}
+            <div className={styles.cardText}>
+                <p className={styles.cardName}>{name}</p>
+                <p className={styles.cardNote}>{note}</p>
+            </div>
+        </div>
+    )
+}
+
 export default function HeroSystem({ className }) {
-    const frameRef = useRef(null)
-    const [scrolls, setScrolls] = useState(false)
-
-    useEffect(() => {
-        const frame = frameRef.current
-        if (!frame) return undefined
-        const check = () => setScrolls(frame.scrollWidth > frame.clientWidth + 1)
-        check()
-        if (typeof ResizeObserver === "undefined") {
-            window.addEventListener("resize", check)
-            return () => window.removeEventListener("resize", check)
-        }
-        const observer = new ResizeObserver(check)
-        observer.observe(frame)
-        return () => observer.disconnect()
-    }, [])
-
     return (
         <div className={clsx(styles.system, className)}>
-            <div ref={frameRef} className={styles.frame} tabIndex={scrolls ? 0 : undefined}>
-                <div className={styles.inner}>
-                    <svg role="img" aria-label="Power from the energy system feeds a GPU pod; WattPlane reads the supply and sets each GPU's power; pods at many sites run as one fleet that sells dedicated GPUs, models billed by use, or capacity for a cloud" viewBox="0 0 1136 440" className={styles.svg} fontFamily="Geist, Inter, system-ui, sans-serif">
-                        <defs><pattern id="hero-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--bz-panel)" /><line x1="0" y1="0" x2="0" y2="6" stroke="#2A3240" strokeWidth="2" /></pattern></defs>
-                        <rect x="40" y="190" width="200" height="140" rx="12" fill="var(--bz-panel)" stroke="#2E3644" />
-                        <path d="M146 214 L124 248 H139 L132 276 L157 240 H142 Z" fill="var(--bz-ink)" opacity="0.9" />
-                        <text x="140" y="304" textAnchor="middle" fontSize="14" fontWeight="600" fill="var(--bz-ink)">Energy system</text>
-                        <text x="140" y="322" textAnchor="middle" fontSize="12" fill="var(--bz-faint)">power to spare, by the hour</text>
-                        <path d="M240 260 H420" stroke="#3A4352" strokeWidth="4" fill="none" />
-                        <path d="M240 260 H420" stroke="var(--bz-accent)" strokeWidth="2" strokeDasharray="6 10" fill="none" opacity="0.9" />
-                        <text x="300" y="286" textAnchor="middle" fontSize="11" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">POWER IN</text>
-                        <rect x="500" y="40" width="180" height="48" rx="10" fill="var(--bz-accent)" fillOpacity="0.12" stroke="var(--bz-accent)" strokeWidth="1.5" />
-                        <text x="590" y="70" textAnchor="middle" fontSize="15" fontWeight="600" fill="var(--bz-ink)">WattPlane</text>
-                        <path d="M530 88 V120 H380 V252" stroke="var(--bz-accent)" strokeWidth="1.5" strokeDasharray="4 5" fill="none" />
-                        <text x="388" y="112" fontSize="11" fill="var(--bz-accent-soft)">reads the supply</text>
-                        <path d="M650 88 V150" stroke="var(--bz-accent)" strokeWidth="1.5" strokeDasharray="4 5" fill="none" />
-                        <text x="660" y="124" fontSize="11" fill="var(--bz-accent-soft)">sets each GPU's power</text>
-                        <text x="432" y="142" fontSize="11" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">GPU POD</text>
-                        <rect x="420" y="150" width="340" height="230" rx="10" fill="url(#hero-hatch)" stroke="#3A4352" />
-                        <rect x="432" y="162" width="316" height="206" rx="6" fill="var(--bz-panel)" stroke="#2E3644" />
-                        <rect x="452" y="180" width="56" height="170" rx="3" fill="#121926" stroke="#3A4352" />
-                        <rect x="524" y="180" width="56" height="170" rx="3" fill="#121926" stroke="#3A4352" />
-                        <rect x="596" y="180" width="56" height="170" rx="3" fill="#121926" stroke="#3A4352" />
-                        <g fill="var(--bz-accent)">
-                            <rect x="460" y="192" width="40" height="14" rx="2" opacity="0.9" /><rect x="460" y="214" width="40" height="14" rx="2" opacity="0.6" /><rect x="460" y="236" width="40" height="14" rx="2" opacity="0.9" /><rect x="460" y="258" width="40" height="14" rx="2" opacity="0.45" /><rect x="460" y="280" width="40" height="14" rx="2" opacity="0.9" /><rect x="460" y="302" width="40" height="14" rx="2" opacity="0.6" /><rect x="460" y="324" width="40" height="14" rx="2" opacity="0.3" />
-                            <rect x="532" y="192" width="40" height="14" rx="2" opacity="0.6" /><rect x="532" y="214" width="40" height="14" rx="2" opacity="0.9" /><rect x="532" y="236" width="40" height="14" rx="2" opacity="0.45" /><rect x="532" y="258" width="40" height="14" rx="2" opacity="0.9" /><rect x="532" y="280" width="40" height="14" rx="2" opacity="0.6" /><rect x="532" y="302" width="40" height="14" rx="2" opacity="0.9" /><rect x="532" y="324" width="40" height="14" rx="2" opacity="0.45" />
-                            <rect x="604" y="192" width="40" height="14" rx="2" opacity="0.9" /><rect x="604" y="214" width="40" height="14" rx="2" opacity="0.45" /><rect x="604" y="236" width="40" height="14" rx="2" opacity="0.6" /><rect x="604" y="258" width="40" height="14" rx="2" opacity="0.9" /><rect x="604" y="280" width="40" height="14" rx="2" opacity="0.3" /><rect x="604" y="302" width="40" height="14" rx="2" opacity="0.6" /><rect x="604" y="324" width="40" height="14" rx="2" opacity="0.9" />
-                        </g>
-                        <rect x="672" y="180" width="60" height="170" rx="3" fill="#121926" stroke="#3A4352" />
-                        <circle cx="702" cy="228" r="20" fill="none" stroke="#5B6575" /><path d="M702 212 Q712 222 702 228 Q692 234 702 244 M686 228 Q696 218 702 228 Q708 238 718 228" fill="none" stroke="#5B6575" />
-                        <circle cx="702" cy="296" r="20" fill="none" stroke="#5B6575" /><path d="M702 280 Q712 290 702 296 Q692 302 702 312 M686 296 Q696 286 702 296 Q708 306 718 296" fill="none" stroke="#5B6575" />
-                        <path d="M760 265 H840 M840 178 V338 M840 178 H860 M840 258 H860 M840 338 H860" fill="none" stroke="#3A4352" strokeWidth="1.5" />
-                        <text x="860" y="140" fontSize="11" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">ONE FLEET</text>
-                        <rect x="860" y="154" width="100" height="48" rx="6" fill="url(#hero-hatch)" stroke="#3A4352" /><rect x="874" y="168" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.7" /><rect x="874" y="182" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.4" />
-                        <rect x="860" y="234" width="100" height="48" rx="6" fill="url(#hero-hatch)" stroke="#3A4352" /><rect x="874" y="248" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.5" /><rect x="874" y="262" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.8" />
-                        <rect x="860" y="314" width="100" height="48" rx="6" fill="url(#hero-hatch)" stroke="#3A4352" /><rect x="874" y="328" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.8" /><rect x="874" y="342" width="72" height="6" rx="2" fill="var(--bz-accent)" opacity="0.3" />
-                        <path d="M960 258 H982" fill="none" stroke="#3A4352" strokeWidth="1.5" />
-                        <text x="990" y="232" fontSize="14" fontWeight="600" fill="var(--bz-ink)">What you sell</text>
-                        <text x="990" y="254" fontSize="12" fill="var(--bz-quiet)">Dedicated GPUs</text>
-                        <text x="990" y="272" fontSize="12" fill="var(--bz-quiet)">Models billed by use</text>
-                        <text x="990" y="290" fontSize="12" fill="var(--bz-quiet)">Capacity for a cloud</text>
-                        <line x1="40" y1="396" x2="1096" y2="396" stroke="#1E2532" />
-                        <text x="568" y="424" textAnchor="middle" fontSize="12" letterSpacing="1" fill="var(--bz-faint)" fontFamily="Geist Mono, ui-monospace, monospace">ONCE THE PODS ARE IN PLACE · BRING-UP → CONNECT → POWER → PROVE → OPERATE</text>
-                    </svg>
+            <div className={styles.frame}>
+                <div className={styles.columns}>
+                    <div className={styles.column}>
+                        <p className={styles.label}>You own</p>
+                        <div className={styles.own}>
+                            <Card picture={PODS} name="GPU pods at energy sites" note="Many small sites, run as one fleet" />
+                            <Card picture={RACKS} name="GPU clusters in racks" note="In a data center or on premises" />
+                        </div>
+                    </div>
+
+                    {/* The two cards join, and an arrow leads to a bracket that spans every row. */}
+                    <div className={styles.connector}>
+                        <svg className={styles.side} aria-hidden="true" viewBox={`0 0 56 ${H}`} width="56" height={H}>
+                            <path d={`M0 ${TOP} H22 V${BOTTOM} H0 M22 ${MID} H43 M37 ${MID - 5} L43 ${MID} L37 ${MID + 5} M55 3 H50 V${H - 3} H55`} {...LINE} />
+                        </svg>
+                        {DOWN}
+                    </div>
+
+                    <div className={styles.column}>
+                        <p className={clsx(styles.label, styles.labelOurs)}>We engineer</p>
+                        {/* Listed from the power row up; a wide screen shows the stack with the workloads on top. */}
+                        <ul className={styles.rows}>
+                            {ROWS.map((row) => (
+                                <Row key={row.name} {...row} />
+                            ))}
+                        </ul>
+                    </div>
+
+                    <div className={styles.connector}>
+                        <svg className={styles.side} aria-hidden="true" viewBox={`0 0 44 ${H}`} width="44" height={H}>
+                            <path d={`M1 3 H6 V${H - 3} H1 M13 ${MID} H41 M35 ${MID - 5} L41 ${MID} L35 ${MID + 5}`} {...LINE} />
+                        </svg>
+                        {DOWN}
+                    </div>
+
+                    <div className={styles.column}>
+                        <p className={styles.label}>You get</p>
+                        <div className={styles.result}>
+                            <Card picture={LIVE} name="Running models" note="Yours to use or to sell" />
+                        </div>
+                    </div>
                 </div>
             </div>
-            <p className={styles.hint}>Scroll to see the whole path</p>
         </div>
     )
 }

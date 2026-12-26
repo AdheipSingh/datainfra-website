@@ -4,7 +4,7 @@
 // not edit them by hand. Leader lines and label text live in index.jsx.
 import React from "react"
 
-// The dashed WattPlane line up the back corner, behind every layer.
+// The dashed power line up the back corner, behind every layer.
 export const SPINE = (
     <g opacity="0.9">
         <line x1="300.0" y1="275.0" x2="300.0" y2="39.6" stroke="var(--bz-accent)" strokeWidth="2" strokeDasharray="5 6" />
@@ -213,10 +213,10 @@ export const BASE_ART = (
     </>
 )
 
-// The WattPlane label at the top of the spine.
-export const WATTPLANE_LABEL = (
+// The label at the top of the spine.
+export const POWER_LABEL = (
     <>
-        <text x="316" y="46" fontSize="15" fontWeight="600" fill="var(--bz-ink)">WattPlane</text>
-        <text x="316" y="64" fontSize="12" fill="var(--bz-accent-soft)">power management through every layer</text>
+        <text x="316" y="46" fontSize="15" fontWeight="600" fill="var(--bz-ink)">GPU power control</text>
+        <text x="316" y="64" fontSize="12" fill="var(--bz-accent-soft)">through every layer</text>
     </>
 )
