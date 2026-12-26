@@ -285,8 +285,7 @@ Beside it, three rows, each an H3 and a line:
 **Solution card.** The whole card links to /distributed-gpu-compute and has an accent border and wash. Eyebrow: Solution. Title, not a heading: GPU compute at energy sites. Line: GPU pods at many sites, run as one fleet, with GPU power matched to each site's supply. Link text: See the solution.
 
 **Closing. H2:** Tell us which layer you need.  
-Or all three.  
-Button: Talk to us. Text and button sit in one bordered card.
+Button: Talk to us. The heading and the button sit in one bordered card, with no line under the heading.
 
 ### 4.3 GPU compute at energy sites (/distributed-gpu-compute)
 

@@ -104,10 +104,7 @@ export default function Services() {
                 <section className={styles.closingSection}>
                     <div className="bz-container">
                         <div className={styles.closing}>
-                            <div className={styles.closingText}>
-                                <h2 className={styles.closingTitle}>Tell us which layer you need.</h2>
-                                <p className={styles.closingLine}>Or all three.</p>
-                            </div>
+                            <h2 className={styles.closingTitle}>Tell us which layer you need.</h2>
                             <TalkToUs />
                         </div>
                     </div>
