@@ -225,8 +225,6 @@ export default function HeroSystem({ className }) {
                         </div>
                     </div>
                 </div>
-
-                <p className={styles.foot}>We start once the racks or pods are in place. Bring us in for one layer, or for all three.</p>
             </div>
         </div>
     )

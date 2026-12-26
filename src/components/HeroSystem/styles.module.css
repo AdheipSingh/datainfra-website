@@ -10,9 +10,6 @@
 
 .frame {
     box-sizing: border-box;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
     padding: 44px;
     border: 1px solid rgba(255, 255, 255, 0.09);
     border-radius: 16px;
@@ -231,15 +228,6 @@
 
 .down {
     display: none;
-}
-
-.foot {
-    margin: 0;
-    padding-top: 20px;
-    border-top: 1px solid var(--bz-line);
-    font-size: 15px;
-    line-height: 1.5;
-    color: var(--bz-quiet);
 }
 
 /* Hover only with a mouse; transitions only without reduced motion. */

@@ -8,7 +8,7 @@
 
 **The line.** The home page H1: "We engineer distributed GPU compute at energy sites and GPU clusters in racks." Its lead: "You own the sites and the hardware. We do the engineering, from bare metal to running models. We build with open-source software and contribute to it." The lead's three sentences answer hardware, services and software, in that order.
 
-**What BaaZ does.** BaaZ does the engineering for two kinds of GPU compute. It starts once the racks or pods are installed and takes them from bare metal to running models, in three layers. The home page says: "We start once the racks or pods are in place. Bring us in for one layer, or for all three." /about says: "We build and run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, for the companies that own them. Whoever you meet on the first call works on the project."
+**What BaaZ does.** BaaZ does the engineering for two kinds of GPU compute. It starts once the racks or pods are installed and takes them from bare metal to running models, in three layers. /services says: "In a data center or across energy sites. Bring us in for one layer, or for all three." /about says: "We build and run distributed GPU compute at energy sites and GPU clusters in racks, from bare metal to running models, for the companies that own them. Whoever you meet on the first call works on the project."
 
 **Who owns what, and what BaaZ sells.** The customer owns the sites and the hardware. BaaZ sells engineering, not hardware and not software, and no page may read as if BaaZ rents out GPUs, sells hardware or sells software. So no page says BaaZ "runs" compute without saying whose it is: the home page says "You own the sites and the hardware", /about says "for the companies that own them", the footer says "on hardware you own", and the energy-sites H1 starts with "Your". For the same reason the menu and the footer have no Software group.
 
@@ -168,7 +168,7 @@ Drawing (src/components/HeroSystem), under the buttons, in a bordered frame. Thr
 | Chip, green | Bare metal and GPU systems | Remote bring-up · Firmware and drivers · Acceptance tests | /services#bare-metal-and-gpu-systems |
 | Bolt, amber | GPU power control, with the tag Through every layer | Link to the energy system · Limits per GPU · Energy metering | /distributed-gpu-compute#power |
 
-Under the columns, across the frame: We start once the racks or pods are in place. Bring us in for one layer, or for all three.
+Nothing is written under the columns.
 
 Each row is one link, and its border takes the row's full color on hover and on keyboard focus. A line of items breaks only between items. On a narrow row the tag drops under the name. Below 1140 px the columns stack top to bottom with arrows pointing down, the rows run from GPU power control up to the workloads, and the two You own cards sit side by side down to 760 px; nothing scrolls sideways. The pictures and connectors are decorative and hidden from screen readers; every word is real text. The drawing carries the three layers, so the page has no separate block for them.
 
