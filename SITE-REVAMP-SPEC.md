@@ -27,7 +27,7 @@
 - **02 Network and platform.** Networking in clusters and between sites, Kubernetes on top
 - **03 Workloads.** Training and inference, watched and kept healthy
 
-**GPU power control.** Not a fourth layer: it runs through all three. The home drawing gives it its own row under the three layers, in the energy color and without a number: "Link to the energy system · Limits per GPU · Energy metering". /services labels the dashed line through its stack "GPU power control / through every layer". Stage 03 of /distributed-gpu-compute is the work itself.
+**GPU power control.** Not a fourth layer: it runs through all three. The home drawing gives it its own row under the three layers, in the energy color and tagged "Through every layer": "Link to the energy system · Limits per GPU · Energy metering". /services labels the dashed line through its stack "GPU power control / through every layer". Stage 03 of /distributed-gpu-compute is the work itself.
 
 **The partner-led base.** Under the three layers, /services draws a base with a dashed outline. Its labels are PARTNER-LED, "Site and cooling" and "Data center planning, cooling and chilling, site management". Partners lead this work, and /partners names them. On /services the base has its own section, "The site around the cluster.", with Link: See our partners (/partners).
 
@@ -158,19 +158,19 @@ A faint square grid sits behind the top of the opening and fades out downward.
 Drawing (src/components/HeroSystem), under the buttons, in a bordered frame. Three columns, each under a small label, joined left to right by arrows:
 
 - **You own.** Two cards, each a small picture, a name and a line: GPU pods at energy sites, "Many small sites, run as one fleet" (a power source and its line in the energy color, and three pods) · GPU clusters in racks, "In a data center or on premises" (five racks).
-- **We engineer.** Four rows inside a bracket, the label in the accent. The three layers, numbered, with the workloads on top, each with what is built in it. Under them GPU power control, in the energy color (the site's amber) and with a bolt in place of a number: it is not a fourth layer.
+- **We engineer.** Four rows inside a bracket, the label in the accent. Each row has its own icon and color, a name and what is built in it. The three layers come first, with the workloads on top. Under them is GPU power control, in the energy color (the site's amber). It is not a fourth layer, so it carries a small tag beside its name: Through every layer. The rows carry no numbers.
 - **You get.** One card: Running models, "Yours to use or to sell" (an activity trace).
 
-| Row | Name | What is built in it | Links to |
+| Icon and color | Name | What is built in it | Links to |
 |---|---|---|---|
-| 03 | Workloads: training and inference | Training jobs · Model endpoints · Developer platforms | /services#workloads |
-| 02 | Network and platform | Primary and secondary networks · Kubernetes · GPU scheduling | /services#network-and-platform |
-| 01 | Bare metal and GPU systems | Remote bring-up · Firmware and drivers · Acceptance tests | /services#bare-metal-and-gpu-systems |
-| Bolt | GPU power control | Link to the energy system · Limits per GPU · Energy metering | /distributed-gpu-compute#power |
+| Play, violet | Workloads: training and inference | Training jobs · Model endpoints · Developer platforms | /services#workloads |
+| Three linked nodes, the accent blue | Network and platform | Primary and secondary networks · Kubernetes · GPU scheduling | /services#network-and-platform |
+| Chip, green | Bare metal and GPU systems | Remote bring-up · Firmware and drivers · Acceptance tests | /services#bare-metal-and-gpu-systems |
+| Bolt, amber | GPU power control, with the tag Through every layer | Link to the energy system · Limits per GPU · Energy metering | /distributed-gpu-compute#power |
 
 Under the columns, across the frame: We start once the racks or pods are in place. Bring us in for one layer, or for all three.
 
-Each row is one link. A line of items breaks only between items. Below 1140 px the columns stack top to bottom with arrows pointing down, the rows run from GPU power control up to the workloads, and the two You own cards sit side by side down to 760 px; nothing scrolls sideways. The pictures and connectors are decorative and hidden from screen readers; every word is real text. The drawing carries the three layers, so the page has no separate block for them.
+Each row is one link, and its border takes the row's full color on hover and on keyboard focus. A line of items breaks only between items. On a narrow row the tag drops under the name. Below 1140 px the columns stack top to bottom with arrows pointing down, the rows run from GPU power control up to the workloads, and the two You own cards sit side by side down to 760 px; nothing scrolls sideways. The pictures and connectors are decorative and hidden from screen readers; every word is real text. The drawing carries the three layers, so the page has no separate block for them.
 
 **H2, eyebrow "What we build":** GPU compute in two shapes
 
@@ -789,7 +789,7 @@ No form is on the site: no page or component renders a `<form>`. Every Talk to u
 Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed on Vercel. Run `npm ci`, then `npm run build`, or `npm run start` for a dev server. Work on a branch; the Vercel preview is the review. package-lock.json is the lockfile `npm ci` uses; pnpm-lock.yaml and yarn.lock are left over, and README.md still shows yarn commands. BaaZ-Website-Spec-For-AI-Agent.docx in the repository root is an older spec; where it and this file disagree, this file wins. lead-magnets/ holds outreach material that is not published, but the client-name check scans it. What is built, for whoever changes it next:
 
 - **Pages.** Each page is a React component with its own CSS module. Each renders `<Navbar />` itself inside the theme `Layout`; the footer comes from the theme.
-  - src/pages/index.js and index.module.css (home): HeroSystem (the home drawing), TalkToUs and ArrowIcon. The page holds the Organization JSON-LD. HeroSystem is built from HTML with small inline SVG pictures: its rows are the `LAYERS` array and `POWER`, and the height of its columns on a wide screen (344 px) is set in both index.jsx, for the connectors, and styles.module.css.
+  - src/pages/index.js and index.module.css (home): HeroSystem (the home drawing), TalkToUs and ArrowIcon. The page holds the Organization JSON-LD. HeroSystem is built from HTML with small inline SVG pictures: its rows are the `ROWS` array, each with its icon and its color class, and the height of its columns on a wide screen (344 px) is set in both index.jsx, for the connectors, and styles.module.css.
   - src/pages/services/: LayerStack (the stack drawing, in LayerStack/StackArt.jsx, and the three layer cards), TalkToUs and ArrowIcon. The partner-led rows are the `PARTNER_LED` array. The page holds the Service JSON-LD.
   - src/pages/networking/: LandingDiagram with `NETWORKING_DESKTOP` and `NETWORKING_MOBILE` from LandingDiagram/diagrams.js, ArrowIcon, trackCtaClick and `BOOKING_URL`. The page has its own `BookButton`, and passes its own menu button through `<Navbar cta={...} />`.
   - src/pages/distributed-gpu-compute/: TalkToUs and ArrowIcon. The page's `CTA`, "Book a free assessment", is the `label` of its TalkToUs button and the label it passes to the menu. The kinds of site are `SITE_KINDS`, the four-part picture is `PARTS`, the problem rows are `PROBLEMS` and the services are `SERVICES`. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id. A stage with a `link` shows it under its YOU GET box; no stage has one while WattPlane is paused. A stage with `drawing` shows the day drawing under its rows (stage 03): the `DayDrawing` function, an inline SVG whose two lines are `DAY_SUPPLY` and `DAY_GPU`. The page holds the Service JSON-LD.

@@ -103,7 +103,8 @@
 }
 
 /* What BaaZ engineers. The list runs from the power row up, so a wide screen
-   reverses it to show a stack with the workloads on top. */
+   reverses it to show a stack with the workloads on top. Each row has its own
+   color, which its icon, its border and its tag take from --row-color. */
 .rows {
     display: flex;
     flex-direction: column-reverse;
@@ -135,33 +136,47 @@
     align-items: center;
     gap: 16px;
     padding: 0 22px;
-    border: 1px solid var(--bz-accent-line);
+    border: 1px solid transparent;
     border-radius: 10px;
-    background: var(--bz-accent-wash-2);
 }
 
-/* Energy and power are the site's amber, here and in the pods picture. */
+/* Two classes each, so a row's color wins whatever order the build puts the
+   rules in. Power is the site's amber, as in the pods picture; the network
+   layer is the site's accent. */
 .row.rowPower {
+    --row-color: var(--bz-warn);
     border-color: rgba(245, 165, 36, 0.35);
     background: rgba(245, 165, 36, 0.07);
 }
 
-.row.row:focus-visible {
-    border-color: var(--bz-accent);
+.row.rowSystems {
+    --row-color: var(--bz-ok);
+    border-color: rgba(61, 220, 151, 0.3);
+    background: rgba(61, 220, 151, 0.06);
 }
 
-.row.rowPower:focus-visible {
-    border-color: var(--bz-warn);
+.row.rowNetwork {
+    --row-color: var(--bz-accent);
+    border-color: var(--bz-accent-line);
+    background: var(--bz-accent-wash-2);
+}
+
+.row.rowWorkloads {
+    --row-color: #A78BFA;
+    border-color: rgba(167, 139, 250, 0.35);
+    background: rgba(167, 139, 250, 0.08);
+}
+
+.row.row:focus-visible {
+    border-color: var(--row-color);
 }
 
 .slot {
     flex: none;
-    width: 16px;
+    width: 20px;
     display: flex;
     justify-content: center;
-    font-family: var(--bz-mono);
-    font-size: 11px;
-    color: var(--bz-accent);
+    color: var(--row-color);
 }
 
 .rowText {
@@ -171,10 +186,28 @@
     gap: 4px;
 }
 
+/* The name, and on the power row its tag, which drops under the name when the row is narrow. */
+.rowHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+}
+
 .rowName {
     font-size: 16px;
     line-height: 1.3;
     font-weight: 600;
+}
+
+.rowTag {
+    font-family: var(--bz-mono);
+    font-size: 10px;
+    line-height: 16px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--row-color);
 }
 
 .rowItems {
@@ -212,10 +245,7 @@
 /* Hover only with a mouse; transitions only without reduced motion. */
 @media (hover: hover) and (pointer: fine) {
     .row.row:hover {
-        border-color: var(--bz-accent);
-    }
-    .row.rowPower:hover {
-        border-color: var(--bz-warn);
+        border-color: var(--row-color);
     }
 }
 
