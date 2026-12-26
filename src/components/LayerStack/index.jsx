@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react"
 import clsx from "clsx"
 import { useLocation } from "@docusaurus/router"
+import { LAYER_MARKS } from "@site/src/components/ui"
 import { BASE_ART, LAYER_ART, SPINE, POWER_LABEL } from "./StackArt"
 import styles from "./styles.module.css"
 
@@ -19,13 +20,16 @@ import styles from "./styles.module.css"
  * follows the selection (history.replaceState, no new history entries).
  * Each layer id is also an anchor at the top of the drawing, so the link
  * lands on the drawing without JavaScript and link checkers find it.
+ *
+ * A layer is marked by its icon and color (LAYER_MARKS, the same ones the
+ * home drawing uses), not by a number. `n` is only the layer's place in the
+ * stack, from the bottom up.
  */
 
 export const LAYERS = [
     {
         n: 1,
         id: "bare-metal-and-gpu-systems",
-        num: "01",
         name: "Bare metal and GPU systems",
         line: "Bring-up, one baseline on every node, tested before go-live",
         anchor: 379.5,
@@ -38,7 +42,6 @@ export const LAYERS = [
     {
         n: 2,
         id: "network-and-platform",
-        num: "02",
         name: "Network and platform",
         line: "Networking in clusters and between sites, Kubernetes on top",
         anchor: 280.5,
@@ -51,7 +54,6 @@ export const LAYERS = [
     {
         n: 3,
         id: "workloads",
-        num: "03",
         name: "Workloads",
         line: "Training and inference, watched and kept healthy",
         anchor: 181.5,
@@ -83,7 +85,7 @@ const VIEW_W = 1136
 const VIEW_H = 660
 
 const REST_HINT = "Select a layer to pull it out."
-const hintFor = (n) => (n ? `${LAYERS[n - 1].num} ${LAYERS[n - 1].name}. Select it again to put it back.` : REST_HINT)
+const hintFor = (n) => (n ? `${LAYERS[n - 1].name}. Select it again to put it back.` : REST_HINT)
 
 const layerFromHash = (hash) => {
     const id = decodeURIComponent((hash || "").replace(/^#/, ""))
@@ -254,6 +256,7 @@ export default function LayerStack() {
                                 </g>
                                 {LAYERS.map((l) => {
                                     const s = states[l.n]
+                                    const { Icon, tone } = LAYER_MARKS[l.id]
                                     return (
                                         <g
                                             key={l.id}
@@ -270,7 +273,7 @@ export default function LayerStack() {
                                             {s.hov ? <polygon className={styles.ghost} points={slabOutline(l.anchor)} /> : null}
                                             <g className={styles.label}>
                                                 <line className={styles.leader} x1="500" y1={l.anchor} x2="556" y2={l.anchor} strokeWidth="1" />
-                                                <text x="572" y={l.anchor - 16} fontSize="12" letterSpacing="1" fill="var(--bz-accent)" fontFamily="Geist Mono, ui-monospace, monospace">{l.num}</text>
+                                                <Icon size={17} x="572" y={l.anchor - 35} className={clsx(styles.mark, tone)} />
                                                 <text className={styles.name} x="572" y={l.anchor + 4} fontSize="18" fontWeight="600">{l.name}</text>
                                                 <text x="572" y={l.anchor + 25} fontSize="13" fill="var(--bz-quiet)">{l.line}</text>
                                             </g>
@@ -293,7 +296,7 @@ export default function LayerStack() {
                                             top: pct((l.anchor - 36 + s.dy) / VIEW_H),
                                         }}
                                         aria-pressed={s.on}
-                                        aria-label={`Pull out layer ${l.num}, ${l.name}`}
+                                        aria-label={`Pull out the ${l.name} layer`}
                                         aria-controls={`layer-${l.id}`}
                                         onClick={() => toggle(l.n)}
                                         onPointerEnter={onEnter(l.n)}
@@ -336,6 +339,7 @@ export default function LayerStack() {
                     <div className={styles.cards}>
                         {LAYERS.map((l) => {
                             const s = states[l.n]
+                            const { Icon, tone } = LAYER_MARKS[l.id]
                             return (
                                 <button
                                     key={l.id}
@@ -350,7 +354,7 @@ export default function LayerStack() {
                                     onBlur={onBlur(l.n)}
                                 >
                                     <span className={styles.cardHead}>
-                                        <span className={styles.cardNum}>{l.num}</span>
+                                        <span className={clsx(styles.cardIcon, tone)}><Icon /></span>
                                         <span className={styles.cardName}>{l.name}</span>
                                     </span>
                                     {l.items.map((item) => (

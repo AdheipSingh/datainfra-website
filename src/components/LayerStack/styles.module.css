@@ -70,6 +70,12 @@
     fill: var(--bz-ink);
 }
 
+/* The layer's icon, over its name, in the layer's color. The tone class on
+   the same element supplies the color. */
+.mark {
+    color: var(--tone);
+}
+
 /* A hovered layer slides 14px right, which could slide it out from under a
    resting pointer, end the hover and start a loop. While hovered, the hit
    area also covers where the layer was: an invisible slab outline shifted
@@ -223,15 +229,18 @@
 
 .cardHead {
     display: flex;
-    align-items: baseline;
+    align-items: flex-start;
     gap: 12px;
 }
 
-.cardNum {
-    font-family: var(--bz-mono);
-    font-size: 12px;
-    line-height: normal;
-    color: var(--bz-accent);
+/* The layer's icon, in the layer's color. The slot is as tall as one line of
+   the name, so the icon stays level with the first line if the name wraps. */
+.cardIcon {
+    flex: none;
+    display: flex;
+    align-items: center;
+    height: 26px;
+    color: var(--tone);
 }
 
 .cardName {

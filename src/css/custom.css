@@ -39,6 +39,8 @@
   --bz-warn: #F5A524; --bz-warn-wash: rgba(245,165,36,0.12);
   /* the fourth color of the home page's drawings, beside the accent, ok and warn */
   --bz-violet: #A78BFA;
+  /* the fifth color: the Operate stage, the one stage that is not a row of the home drawing */
+  --bz-rose: #F472B6;
   /* type */
   --bz-sans: Geist, Inter, system-ui, sans-serif;
   --bz-mono: "Geist Mono", ui-monospace, monospace;
@@ -1341,6 +1343,16 @@ a:hover {
     color: var(--bz-faint);
 }
 .bz-eyebrow.bz-eyebrow--accent { color: var(--bz-accent); }
+
+/* Tones. A layer or a stage is marked by an icon in its own color, never by
+   a number (src/components/ui/marks.js says which). A tone only sets these
+   two variables; the element that carries it decides what to color. */
+.bz-tone--green  { --tone: var(--bz-ok);     --tone-wash: var(--bz-ok-wash); }
+.bz-tone--blue   { --tone: var(--bz-accent); --tone-wash: rgba(91,140,255,0.12); }
+.bz-tone--amber  { --tone: var(--bz-warn);   --tone-wash: var(--bz-warn-wash); }
+.bz-tone--violet { --tone: var(--bz-violet); --tone-wash: rgba(167,139,250,0.12); }
+.bz-tone--rose   { --tone: var(--bz-rose);   --tone-wash: rgba(244,114,182,0.12); }
+
 .bz-label {
     font-family: var(--bz-mono);
     font-size: 11px;

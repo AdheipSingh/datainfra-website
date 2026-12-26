@@ -4,7 +4,7 @@ import Layout from "@theme/Layout"
 import Link from "@docusaurus/Link"
 import Head from "@docusaurus/Head"
 import { Navbar } from "@site/src/components/Layout"
-import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
+import { ArrowIcon, TalkToUs, PinIcon, RackIcon, STAGE_MARKS } from "@site/src/components/ui"
 import HeroSystem from "@site/src/components/HeroSystem"
 import SiteChanges from "@site/src/components/SiteChanges"
 import styles from "./index.module.css"
@@ -45,10 +45,11 @@ const organizationSchema = {
 }
 
 // Two shapes: the two kinds of GPU compute BaaZ does the engineering for.
-// The first card is the highlighted one.
+// The first card is the highlighted one. Each label has an icon, not a number.
 const SHAPES = [
     {
-        label: "01 · DISTRIBUTED",
+        Icon: PinIcon,
+        label: "DISTRIBUTED",
         title: "Distributed GPU compute at energy sites",
         body: "GPU pods placed where the power is. Many small sites, run as one fleet.",
         points: [
@@ -60,7 +61,8 @@ const SHAPES = [
         highlight: true,
     },
     {
-        label: "02 · RACKS",
+        Icon: RackIcon,
+        label: "RACKS",
         title: "GPU clusters",
         body: "In a data center or on premises. Installed racks taken to running training and inference.",
         points: [
@@ -73,13 +75,14 @@ const SHAPES = [
     },
 ]
 
-// The five stages. Each card opens its stage on the solution page.
+// The five stages, in order. Each card opens its stage on the solution page.
+// A stage is marked by its icon and color (STAGE_MARKS), not by a number.
 const STAGES = [
-    { n: "01", id: "bringup", title: "Bring-up", body: "Every pod brought up remotely from one baseline, so site two matches site one." },
-    { n: "02", id: "connect", title: "Connect", body: "Sites joined into one fleet: network, Kubernetes and remote management." },
-    { n: "03", id: "power", title: "Power", body: "Each GPU's power set to what its site can supply." },
-    { n: "04", id: "prove", title: "Prove", body: "A full day and night of real workloads, plus failures we cause on purpose." },
-    { n: "05", id: "operate", title: "Operate", body: "Your team takes over with our runbooks. Or we stay on." },
+    { id: "bringup", title: "Bring-up", body: "Every pod brought up remotely from one baseline, so site two matches site one." },
+    { id: "connect", title: "Connect", body: "Sites joined into one fleet: network, Kubernetes and remote management." },
+    { id: "power", title: "Power", body: "Each GPU's power set to what its site can supply." },
+    { id: "prove", title: "Prove", body: "A full day and night of real workloads, plus failures we cause on purpose." },
+    { id: "operate", title: "Operate", body: "Your team takes over with our runbooks. Or we stay on." },
 ]
 
 export default function Home() {
@@ -122,7 +125,10 @@ export default function Home() {
                         <div className={styles.shapes}>
                             {SHAPES.map((shape) => (
                                 <div key={shape.label} className={clsx(styles.shape, shape.highlight && styles.shapeHighlight)}>
-                                    <span className={styles.shapeLabel}>{shape.label}</span>
+                                    <span className={styles.shapeLabel}>
+                                        <shape.Icon size={14} />
+                                        {shape.label}
+                                    </span>
                                     <h3 className={styles.shapeTitle}>{shape.title}</h3>
                                     <p className={styles.shapeText}>{shape.body}</p>
                                     <ul className={styles.shapePoints}>
@@ -156,15 +162,18 @@ export default function Home() {
                             <Link className="bz-link-arrow" to="/distributed-gpu-compute">See the solution<ArrowIcon /></Link>
                         </div>
                         <ol className={styles.stages}>
-                            {STAGES.map((s) => (
-                                <li key={s.id} className={styles.stageItem}>
-                                    <Link className={styles.stage} to={`/distributed-gpu-compute#${s.id}`}>
-                                        <span className={styles.stageNum}>{s.n}</span>
-                                        <h3 className="bz-h3">{s.title}</h3>
-                                        <p className={styles.stageText}>{s.body}</p>
-                                    </Link>
-                                </li>
-                            ))}
+                            {STAGES.map((s) => {
+                                const { Icon, tone } = STAGE_MARKS[s.id]
+                                return (
+                                    <li key={s.id} className={styles.stageItem}>
+                                        <Link className={styles.stage} to={`/distributed-gpu-compute#${s.id}`}>
+                                            <span className={clsx(styles.stageIcon, tone)}><Icon /></span>
+                                            <h3 className="bz-h3">{s.title}</h3>
+                                            <p className={styles.stageText}>{s.body}</p>
+                                        </Link>
+                                    </li>
+                                )
+                            })}
                         </ol>
                     </div>
                 </section>

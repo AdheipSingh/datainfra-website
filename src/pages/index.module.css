@@ -103,7 +103,11 @@
     background: var(--bz-accent-wash);
 }
 
+/* The label and, before it, the icon of this kind of compute. */
 .shapeLabel {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     font-family: var(--bz-mono);
     font-size: 12px;
     line-height: normal;
@@ -215,11 +219,18 @@
     background: var(--bz-panel-hover);
 }
 
-.stageNum {
-    font-family: var(--bz-mono);
-    font-size: 12px;
-    line-height: normal;
-    color: var(--bz-accent);
+/* The stage's icon, in the stage's color, on a tile washed with the same
+   color. The tone class on the element supplies both. */
+.stageIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+    border-radius: 10px;
+    background: var(--tone-wash);
+    color: var(--tone);
 }
 
 .stageText {
@@ -290,11 +301,6 @@
     }
     .shapeTitle {
         font-size: 18px;
-    }
-    /* The two columns stay side by side; a narrower gap gives each more room. */
-    .changesHead,
-    .change {
-        gap: 20px;
     }
     .closingTitle {
         font-size: 26px;

@@ -1,6 +1,7 @@
 import React from "react"
 import clsx from "clsx"
 import Link from "@docusaurus/Link"
+import { BoltIcon, ChipIcon, NodesIcon, PlayIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 /**
@@ -27,43 +28,15 @@ const STROKE = "#3A4352"
 const CELL = "#121926"
 const LINE = { fill: "none", stroke: STROKE, strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" }
 
-// The icons of the four rows. Each takes its row's color from the slot it sits in.
-const BOLT = (
-    <svg aria-hidden="true" viewBox="0 0 14 28" width="10" height="20" fill="currentColor">
-        <path d="M10 0 L0 16 H6 L4 28 L14 11 H8 Z" />
-    </svg>
-)
-
-const CHIP = (
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
-        <path fillRule="evenodd" d="M5 3.25h6A1.75 1.75 0 0 1 12.75 5v6A1.75 1.75 0 0 1 11 12.75H5A1.75 1.75 0 0 1 3.25 11V5A1.75 1.75 0 0 1 5 3.25ZM6.25 6.25v3.5h3.5v-3.5h-3.5Z" />
-        <path d="M5.4 .75h1.3v1.6H5.4zM9.3 .75h1.3v1.6H9.3zM5.4 13.65h1.3v1.6H5.4zM9.3 13.65h1.3v1.6H9.3zM.75 5.4h1.6v1.3H.75zM.75 9.3h1.6v1.3H.75zM13.65 5.4h1.6v1.3h-1.6zM13.65 9.3h1.6v1.3h-1.6z" />
-    </svg>
-)
-
-const NODES = (
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
-        <path d="M8 3.6 3.6 12M8 3.6l4.4 8.4M3.6 12.3h8.8" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        <circle cx="8" cy="3.4" r="2.3" />
-        <circle cx="3.3" cy="12.3" r="2.3" />
-        <circle cx="12.7" cy="12.3" r="2.3" />
-    </svg>
-)
-
-const PLAY = (
-    <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18" fill="currentColor">
-        <path d="M4.2 2.9c0-.9 1-1.5 1.8-1l7.6 5.1c.7.5.7 1.5 0 2L6 14.1c-.8.5-1.8 0-1.8-1V2.9Z" />
-    </svg>
-)
-
 // The rows of the middle column, listed from the bottom up. Three are the
 // layers of /services, and each opens its layer there. GPU power control is
 // not a fourth layer: it runs through all three, so it carries a tag that
 // says so, and it opens the power stage of the energy-sites page. Each row
-// has its own icon and color (styles.module.css).
+// has its own icon (src/components/ui/Icons.jsx, the same ones /services and
+// the five stages use) and its own color (styles.module.css).
 const ROWS = [
     {
-        icon: BOLT,
+        icon: <BoltIcon size={20} />,
         tone: styles.rowPower,
         name: "GPU power control",
         tag: "Through every layer",
@@ -71,21 +44,21 @@ const ROWS = [
         to: "/distributed-gpu-compute#power",
     },
     {
-        icon: CHIP,
+        icon: <ChipIcon />,
         tone: styles.rowSystems,
         name: "Bare metal and GPU systems",
         items: ["Remote bring-up", "Firmware and drivers", "Acceptance tests"],
         to: "/services#bare-metal-and-gpu-systems",
     },
     {
-        icon: NODES,
+        icon: <NodesIcon />,
         tone: styles.rowNetwork,
         name: "Network and platform",
         items: ["Primary and secondary networks", "Kubernetes", "GPU scheduling"],
         to: "/services#network-and-platform",
     },
     {
-        icon: PLAY,
+        icon: <PlayIcon />,
         tone: styles.rowWorkloads,
         name: "Workloads: training and inference",
         items: ["Training jobs", "Model endpoints", "Developer platforms"],

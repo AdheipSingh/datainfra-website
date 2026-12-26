@@ -14,20 +14,22 @@
 
 **Open source.** BaaZ builds with open-source software, contributes to it and writes only what is missing. The home page lead says so and links to /open-source. /services carries one line under the lead: "Built with open-source software we contribute to." /distributed-gpu-compute says it in its opening: "We build it with you, from open-source software we contribute to." /open-source lists the projects by layer, beside the changes we contributed, then every pull request.
 
-**What BaaZ does not do.** BaaZ does not find sites, design facilities, or handle power, cooling or noise at the site. Partners lead data center planning, cooling and site management (see the partner-led base below). The power work reads the energy system and sets GPU power (stage 03 of /distributed-gpu-compute); it does not command the inverter or the battery. /partners puts it this way: "BaaZ takes installed GPUs from bare metal to running models. For the work around that, we bring in partners who do it every day."
+**What BaaZ does not do.** BaaZ does not find sites, design facilities, or handle power, cooling or noise at the site. Partners lead data center planning, cooling and site management (see the partner-led base below). The power work reads the energy system and sets GPU power (the Power stage of /distributed-gpu-compute); it does not command the inverter or the battery. /partners puts it this way: "BaaZ takes installed GPUs from bare metal to running models. For the work around that, we bring in partners who do it every day."
 
 **Two kinds of GPU compute.** These are the two cards on the home page:
 
-- **Distributed GPU compute at energy sites** (01 · DISTRIBUTED). "GPU pods placed where the power is. Many small sites, run as one fleet." Its page is /distributed-gpu-compute, called GPU compute at energy sites in the menu. That page's H1 is "Your GPU pods at energy sites, run as one fleet." and it runs in five stages: Bring-up, Connect, Power, Prove, Operate.
-- **GPU clusters** (02 · RACKS). "In a data center or on premises. Installed racks taken to running training and inference." The card links to /services.
+- **Distributed GPU compute at energy sites** (label: a map pin, then DISTRIBUTED). "GPU pods placed where the power is. Many small sites, run as one fleet." Its page is /distributed-gpu-compute, called GPU compute at energy sites in the menu. That page's H1 is "Your GPU pods at energy sites, run as one fleet." and it runs in five stages: Bring-up, Connect, Power, Prove, Operate.
+- **GPU clusters** (label: a rack, then RACKS). "In a data center or on premises. Installed racks taken to running training and inference." The card links to /services.
 
 **Three layers**, the same in a rack or across sites. /services draws them as a stack, the home drawing lists them with what is built in each, and the home drawing and the footer link to each one:
 
-- **01 Bare metal and GPU systems.** Bring-up, one baseline on every node, tested before go-live
-- **02 Network and platform.** Networking in clusters and between sites, Kubernetes on top
-- **03 Workloads.** Training and inference, watched and kept healthy
+- **Bare metal and GPU systems** (a chip, green). Bring-up, one baseline on every node, tested before go-live
+- **Network and platform** (three linked nodes, the accent blue). Networking in clusters and between sites, Kubernetes on top
+- **Workloads** (a play mark, violet). Training and inference, watched and kept healthy
 
-**GPU power control.** Not a fourth layer: it runs through all three. The home drawing gives it its own row under the three layers, in the energy color and tagged "Through every layer": "Link to the energy system · Limits per GPU · Energy metering". /services labels the dashed line through its stack "GPU power control / through every layer". Stage 03 of /distributed-gpu-compute is the work itself.
+**Icons, not numbers.** A layer, a stage or a card is never marked 01, 02, 03. Each has one icon and one color, and they follow it across the home drawing, /services and the five stages. The five stages: Bring-up (chip, green) · Connect (three linked nodes, the accent blue) · Power (bolt, amber) · Prove (a check in a disc, violet) · Operate (gear, rose). The first four take the color of the row of the home drawing they belong to; Operate comes after the build and has its own. The five stages stay ordered lists in the markup, on the home page and in the stage rail, so the order is still there for screen readers. The one exception is /networking: its 1, 2, 3 tie the rows of the traffic table to the marks in its drawing.
+
+**GPU power control.** Not a fourth layer: it runs through all three. The home drawing gives it its own row under the three layers, in the energy color and tagged "Through every layer": "Link to the energy system · Limits per GPU · Energy metering". /services labels the dashed line through its stack "GPU power control / through every layer". The Power stage of /distributed-gpu-compute is the work itself.
 
 **The partner-led base.** Under the three layers, /services draws a base with a dashed outline. Its labels are PARTNER-LED, "Site and cooling" and "Data center planning, cooling and chilling, site management". Partners lead this work, and /partners names them. On /services the base has its own section, "The site around the cluster.", with Link: See our partners (/partners).
 
@@ -43,12 +45,13 @@
 - No figures BaaZ cannot back with its own delivery: no utilization, speed-up, cost or fleet-size numbers, and no "proven" or "in production" for the energy-sites work.
 - Never write "one team" claims.
 - WattPlane is not named on the site while it is paused (see above). When it returns: don't say it is in development, and don't mention its license. Once its repository is public, the WattPlane page links to it and the title tag says open-source.
-- No FAQ sections, no testimonials, no "technologies we work with" lists. The one exception is /open-source, which lists by layer the open-source projects we build with, beside the changes we contributed. Add a project there only if we deploy it. The five-stage lifecycle on the home and energy-sites pages is the only process graphic. The energy-sites page also has two drawings that are not process graphics: the four-part picture of energy, hardware, software layer and services, and the day drawing in stage 03, which is captioned as an illustration and shows no figures. The home drawing is not a process graphic either: it shows who owns what and the layers, with no steps. Nor are the four pictures of the home page's "What changes" block: they are illustrations with no words and no figures.
+- No FAQ sections, no testimonials, no "technologies we work with" lists. The one exception is /open-source, which lists by layer the open-source projects we build with, beside the changes we contributed. Add a project there only if we deploy it. The five-stage lifecycle on the home and energy-sites pages is the only process graphic. The energy-sites page also has two drawings that are not process graphics: the four-part picture of energy, hardware, software layer and services, and the day drawing in the Power stage, which is captioned as an illustration and shows no figures. The home drawing is not a process graphic either: it shows who owns what and the layers, with no steps. Nor are the four pictures of the home page's "What changes" block: they are illustrations with no words and no figures.
 - Plain words. Tunnel, not overlay. Security chip, not TPM. Its own lane on the router, not VLAN. Power readings, not telemetry, when talking to the energy side. The networking page is the exception: it uses its readers' terms (underlay, overlay, RDMA, SR-IOV, PFC, ECN).
 - Two search terms are allowed in title tags and meta descriptions only, never in headings or body copy: "behind-the-meter" on /distributed-gpu-compute, and "consulting" on /services. They are the words those pages' readers search.
 - /about names the founder: name and title, with a link to /open-source. No page lists credentials, memberships or past employers.
 - Structured data names BaaZ once. Every block that refers to BaaZ points at https://baaz.dev/#organization, and the founder is https://baaz.dev/#founder. Don't write a second copy of the organization's details.
 - US spelling. Short sentences. No em dashes in headings. No exclamation marks. Nothing that reads as marketing.
+- No numbered labels. A layer, a stage or a card carries its icon and color, never 01, 02, 03 (see "Icons, not numbers" above). /networking keeps its 1, 2, 3, which key its table to its drawing.
 - Build to this spec. Do not improvise copy.
 - An existing URL is never changed or removed without a 301 in vercel.json. Every new page and every redirect goes into scripts/seo-check.sh. The one exception is a paused page that returns at the same address: /wattplane uses a 307, because a 301 would outlive the pause (section 3).
 - Every blog post carries exactly one of the tags networking, energy-sites or archive, plus a fixed date, its own description and a PNG image. scripts/blog-check.mjs enforces this before every build.
@@ -176,13 +179,13 @@ Each row is one link, and its border takes the row's full color on hover and on 
 
 Two cards side by side, one above the other on a phone. The first is highlighted with an accent border and wash.
 
-Card 1, label 01 · DISTRIBUTED  
+Card 1, label: a map pin, then DISTRIBUTED. No number.  
 **H3:** Distributed GPU compute at energy sites  
 GPU pods placed where the power is. Many small sites, run as one fleet.  
 Points: Every pod brought up from one baseline · Sites joined into one fleet · GPU power matched to each site's supply  
 Link: See the solution (/distributed-gpu-compute)
 
-Card 2, label 02 · RACKS  
+Card 2, label: a rack, then RACKS. No number.  
 **H3:** GPU clusters  
 In a data center or on premises. Installed racks taken to running training and inference.  
 Points: Bring-up and acceptance tests · GPU networking and Kubernetes · Training, inference and operations  
@@ -207,15 +210,17 @@ We start once the pods are in place, and stay until the fleet earns.
 
 Link: See the solution (/distributed-gpu-compute)
 
-The five-stage lifecycle, on a panel background: five numbered cards in a row, wrapping on narrow screens. Each whole card links to its stage on the energy-sites page.
+The five-stage lifecycle, on a panel background: five cards in a row, in order, wrapping on narrow screens. Each card shows the stage's icon on a small tile washed with the stage's color, then the H3 and the text. No card carries a number. Each whole card links to its stage on the energy-sites page.
 
-| Number | H3 | Text | Links to |
+| Icon and color | H3 | Text | Links to |
 |---|---|---|---|
-| 01 | Bring-up | Every pod brought up remotely from one baseline, so site two matches site one. | /distributed-gpu-compute#bringup |
-| 02 | Connect | Sites joined into one fleet: network, Kubernetes and remote management. | /distributed-gpu-compute#connect |
-| 03 | Power | Each GPU's power set to what its site can supply. | /distributed-gpu-compute#power |
-| 04 | Prove | A full day and night of real workloads, plus failures we cause on purpose. | /distributed-gpu-compute#prove |
-| 05 | Operate | Your team takes over with our runbooks. Or we stay on. | /distributed-gpu-compute#operate |
+| Chip, green | Bring-up | Every pod brought up remotely from one baseline, so site two matches site one. | /distributed-gpu-compute#bringup |
+| Three linked nodes, the accent blue | Connect | Sites joined into one fleet: network, Kubernetes and remote management. | /distributed-gpu-compute#connect |
+| Bolt, amber | Power | Each GPU's power set to what its site can supply. | /distributed-gpu-compute#power |
+| Check in a disc, violet | Prove | A full day and night of real workloads, plus failures we cause on purpose. | /distributed-gpu-compute#prove |
+| Gear, rose | Operate | Your team takes over with our runbooks. Or we stay on. | /distributed-gpu-compute#operate |
+
+The chip, the nodes and the bolt are the icons of the matching rows of the opening drawing, in the same colors.
 
 **Closing. H2:** Have GPUs to bring up, or pods at energy sites?  
 Tell us what is installed and where. We'll say how we would run it.  
@@ -244,31 +249,31 @@ No button under the headline.
 
 **The stack** (src/components/LayerStack, drawing in StackArt.jsx). No heading. An isometric GPU cluster drawn as three stacked slabs on a fourth, dashed base. The bottom slab carries GPU servers, the middle one a mesh of linked network nodes, the top one workload tiles. A dashed accent line runs up the back corner through all three, with a dot on each slab, and is labeled at the top: GPU power control / through every layer. Text alternative: "A GPU cluster as three stacked layers: bare metal and GPU systems, then network and platform, then training and inference workloads on top, with GPU power control running through all three. Under them, drawn with a dashed outline, a partner-led base: site and cooling"
 
-Each slab has a label to its right, joined by a short leader line: the number in the accent, the name, then a line.
+Each slab has a label to its right, joined by a short leader line: the layer's icon in the layer's color, the name, then a line. The labels carry no numbers. From the bottom slab up:
 
-| Number | Name | Line in the drawing |
+| Icon and color | Name | Line in the drawing |
 |---|---|---|
-| 01 | Bare metal and GPU systems | Bring-up, one baseline on every node, tested before go-live |
-| 02 | Network and platform | Networking in clusters and between sites, Kubernetes on top |
-| 03 | Workloads | Training and inference, watched and kept healthy |
+| Chip, green | Bare metal and GPU systems | Bring-up, one baseline on every node, tested before go-live |
+| Three linked nodes, the accent blue | Network and platform | Networking in clusters and between sites, Kubernetes on top |
+| Play, violet | Workloads | Training and inference, watched and kept healthy |
 
-The partner-led base sits under layer 01. It is drawn with a dashed outline and a dashed leader line, and labeled PARTNER-LED / Site and cooling / Data center planning, cooling and chilling, site management. The base is not a control and never pulls out.
+They are the icons and colors of the same three rows of the home drawing. The partner-led base sits under the bottom layer. It is drawn with a dashed outline and a dashed leader line, and labeled PARTNER-LED / Site and cooling / Data center planning, cooling and chilling, site management. The base is not a control and never pulls out.
 
 How the stack works:
 
 - **Select.** Clicking or tapping a slab, its label or its card pulls that layer out to the right like a drawer. The layers below it and the base drop down to open a gap, and the other layers and the base fade. The power line and its label do not move or fade. Selecting it again, or the "Show all layers" button, puts it back.
 - **Hover.** A mouse hover on a slab, label or card, or keyboard focus on a label's button or a card, nudges that layer a little to the right and highlights its card. The layer that is pulled out is not nudged. A tap never leaves a layer nudged.
-- **Status line** under the drawing. Left: "Select a layer to pull it out." at rest. With a layer out, the number and name of that layer and "Select it again to put it back.", for example "01 Bare metal and GPU systems. Select it again to put it back.", followed by a "Show all layers" button. Right: IN A RACK OR ACROSS ENERGY SITES.
+- **Status line** under the drawing. Left: "Select a layer to pull it out." at rest. With a layer out, the name of that layer and "Select it again to put it back.", for example "Bare metal and GPU systems. Select it again to put it back.", followed by a "Show all layers" button. Right: IN A RACK OR ACROSS ENERGY SITES.
 - **Address.** The address follows the selection: /services#bare-metal-and-gpu-systems, /services#network-and-platform, /services#workloads, replaced in place with no new history entries. Opening one of these links, as the rows of the home page's drawing and the footer's Services column do, loads the page with that layer out and the drawing scrolled into view. Each layer id is also an empty anchor at the top of the drawing's frame, so without JavaScript the link still lands on the drawing, and link checkers find the target.
 - **Cards.** Clicking a card while less than half of the drawing is on screen scrolls the drawing into view.
-- **Keyboard.** Each label carries an invisible button, top layer first, named "Pull out layer 01, Bare metal and GPU systems" (and so on for 02 and 03).
+- **Keyboard.** Each label carries an invisible button, top layer first, named "Pull out the Workloads layer", "Pull out the Network and platform layer" and "Pull out the Bare metal and GPU systems layer".
 - **Phone.** Below 720 px the drawing is cropped to the slabs. The labels, leader lines, base label and label buttons are hidden; the slabs and the cards are the controls. The power label stays.
 
-The three layers: three cards in a row under a rule, one column on a phone. Each card is a toggle for its layer and shows its number, its name and three lines. The selected card has an accent border and a faint accent wash.
+The three layers: three cards in a row under a rule, one column on a phone. Each card is a toggle for its layer and shows its icon in its color, its name and three lines. The selected card has an accent border and a faint accent wash.
 
-- **01 Bare metal and GPU systems.** Remote bring-up through each server's management controller · Firmware, operating system and drivers from one baseline · Burn-in and acceptance tests before go-live
-- **02 Network and platform.** GPU networking inside clusters and between sites · Kubernetes and GPU scheduling · Remote management and security
-- **03 Workloads.** Training across nodes, with RDMA and recovery from failures · Inference tuned for latency and cost per token · GPU power matched to the supply
+- **Bare metal and GPU systems.** Remote bring-up through each server's management controller · Firmware, operating system and drivers from one baseline · Burn-in and acceptance tests before go-live
+- **Network and platform.** GPU networking inside clusters and between sites · Kubernetes and GPU scheduling · Remote management and security
+- **Workloads.** Training across nodes, with RDMA and recovery from failures · Inference tuned for latency and cost per token · GPU power matched to the supply
 
 **Partner-led section**, in a dashed box like the base in the drawing.
 
@@ -339,11 +344,11 @@ Four rows, each a name with its text beside it. On a phone the name sits above i
 
 **Lead:** We start once the pods are in place. Each stage ends with something you can check before the next one starts.
 
-**Stage rail (the five-stage lifecycle):** a row of five cards under that lead. Each card shows a number and a name and links to its stage below: 01 Bring-up (#bringup) · 02 Connect (#connect) · 03 Power (#power) · 04 Prove (#prove) · 05 Operate (#operate). On narrow screens the cards wrap onto more rows. The home page's lifecycle cards link to the same five anchors, so keep them.
+**Stage rail (the five-stage lifecycle):** a row of five cards under that lead. Each card shows the stage's icon in the stage's color, then its name, on one line, and links to its stage below: Bring-up (#bringup) · Connect (#connect) · Power (#power) · Prove (#prove) · Operate (#operate). The icons and colors are those of the home page's stage cards (4.1). No card carries a number. On narrow screens the cards wrap onto more rows. The home page's lifecycle cards link to the same five anchors, so keep them.
 
-**The five stages.** One section per stage, in order. Stages 02 and 04 sit on the panel background. On the left of each: the eyebrow, the H2 and a box labeled YOU GET. Stage 03 also has a link under the box, and the day drawing under its rows. On the right: rows, each a name with its text beside it. On narrower screens the rows move below the box, and on a phone each name sits above its text. Below, rows are written "- **Name.** text". On the page the name has no period, and the text ends exactly as shown.
+**The five stages.** One section per stage, in order. The second and the fourth (Connect and Prove) sit on the panel background. On the left of each: the eyebrow, the H2 and a box labeled YOU GET. The eyebrow is the stage's icon, then its name, both in the stage's color, with no number. The Power stage also has the day drawing under its rows. On the right: rows, each a name with its text beside it. On narrower screens the rows move below the box, and on a phone each name sits above its text. Below, rows are written "- **Name.** text". On the page the name has no period, and the text ends exactly as shown.
 
-**H2 (anchor: bringup), eyebrow "01 · BRING-UP":** Every pod on one baseline, brought up remotely.
+**H2 (anchor: bringup), eyebrow BRING-UP:** Every pod on one baseline, brought up remotely.
 
 You get: Each pod brought up and accepted the same way, at every site.
 
@@ -352,7 +357,7 @@ You get: Each pod brought up and accepted the same way, at every site.
 - **GPU systems.** GPU health, PCIe and NVLink checked; GPUs split or passed through where needed
 - **Acceptance.** Burn-in under full load before any workload lands
 
-**H2 (anchor: connect), eyebrow "02 · CONNECT":** Many small sites, one fleet.
+**H2 (anchor: connect), eyebrow CONNECT:** Many small sites, one fleet.
 
 You get: Every site joined to one fleet you can run from anywhere.
 
@@ -361,7 +366,7 @@ You get: Every site joined to one fleet you can run from anywhere.
 - **Remote management.** Check, restart or rebuild any pod from anywhere
 - **Security.** Access control, and isolation between tenants and sites
 
-**H2 (anchor: power), eyebrow "03 · POWER":** GPU power that follows each site's supply.
+**H2 (anchor: power), eyebrow POWER:** GPU power that follows each site's supply.
 
 You get: Every GPU linked to the energy system from the first day of power.
 
@@ -370,9 +375,9 @@ You get: Every GPU linked to the energy system from the first day of power.
 - **Protects.** GPUs slow down first. If they must stop, they stop cleanly
 - **Measures.** Energy per GPU, per job and per tenant
 
-**The day drawing**, across the full width under stage 03's rows. It is an illustration: it shows no figures and no axis values. A light line is the power one site can give over a day: low at night, a rise and fall through the day, a level stretch in the evening. A stepped line in the accent is the power the GPUs draw, in hourly steps that stay under the light line. Legend: Power the site can give · Power the GPUs draw. Under the plot, three labels, a third of the width each: Night · Day · Evening. Caption: Illustration: power at one site over one day. Screen readers hear: "Over one day, the power a site can give rises and falls. The power the GPUs draw moves in steps and stays under it."
+**The day drawing**, across the full width under the Power stage's rows. It is an illustration: it shows no figures and no axis values. A light line is the power one site can give over a day: low at night, a rise and fall through the day, a level stretch in the evening. A stepped line in the accent is the power the GPUs draw, in hourly steps that stay under the light line. Legend: Power the site can give · Power the GPUs draw. Under the plot, three labels, a third of the width each: Night · Day · Evening. Caption: Illustration: power at one site over one day. Screen readers hear: "Over one day, the power a site can give rises and falls. The power the GPUs draw moves in steps and stays under it."
 
-**H2 (anchor: prove), eyebrow "04 · PROVE":** Real workloads and real failures, then the decision to scale.
+**H2 (anchor: prove), eyebrow PROVE:** Real workloads and real failures, then the decision to scale.
 
 You get: Measured numbers from the pilot. The fleet is judged against them.
 
@@ -380,7 +385,7 @@ You get: Measured numbers from the pilot. The fleet is judged against them.
 - **Day and night.** How the pod behaves as supply rises and falls
 - **Failure tests.** Power down to reserve, readings cut, a GPU pulled, a link dropped
 
-**H2 (anchor: operate), eyebrow "05 · OPERATE":** Your team runs the fleet, or we do.
+**H2 (anchor: operate), eyebrow OPERATE:** Your team runs the fleet, or we do.
 
 You get: A fleet that grows one site at a time.
 
@@ -390,7 +395,7 @@ You get: A fleet that grows one site at a time.
 - **Updates.** Pushed to every pod remotely
 - **New sites.** Brought up from the same baseline and tested the same way
 
-**What you sell**, on the panel background, after stage 05.
+**What you sell**, on the panel background, after the last stage.
 
 **H2 (no anchor), eyebrow "What you sell":** Services your customers can sign up for.
 
@@ -790,10 +795,10 @@ No form is on the site: no page or component renders a `<form>`. Every Talk to u
 Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed on Vercel. Run `npm ci`, then `npm run build`, or `npm run start` for a dev server. Work on a branch; the Vercel preview is the review. package-lock.json is the lockfile `npm ci` uses; pnpm-lock.yaml and yarn.lock are left over, and README.md still shows yarn commands. BaaZ-Website-Spec-For-AI-Agent.docx in the repository root is an older spec; where it and this file disagree, this file wins. lead-magnets/ holds outreach material that is not published, but the client-name check scans it. What is built, for whoever changes it next:
 
 - **Pages.** Each page is a React component with its own CSS module. Each renders `<Navbar />` itself inside the theme `Layout`; the footer comes from the theme.
-  - src/pages/index.js and index.module.css (home): HeroSystem (the home drawing), SiteChanges (the four picture cards of "What changes"), TalkToUs and ArrowIcon. The page holds the Organization JSON-LD. HeroSystem is built from HTML with small inline SVG pictures: its rows are the `ROWS` array, each with its icon and its color class, and the height of its columns on a wide screen (344 px) is set in both index.jsx, for the connectors, and styles.module.css.
-  - src/pages/services/: LayerStack (the stack drawing, in LayerStack/StackArt.jsx, and the three layer cards), TalkToUs and ArrowIcon. The partner-led rows are the `PARTNER_LED` array. The page holds the Service JSON-LD.
+  - src/pages/index.js and index.module.css (home): HeroSystem (the home drawing), SiteChanges (the four picture cards of "What changes"), TalkToUs and ArrowIcon. The two cards are the `SHAPES` array, each with its icon, and the five stage cards the `STAGES` array; a stage takes its icon and color from `STAGE_MARKS`. The page holds the Organization JSON-LD. HeroSystem is built from HTML with small inline SVG pictures: its rows are the `ROWS` array, each with its icon and its color class, and the height of its columns on a wide screen (344 px) is set in both index.jsx, for the connectors, and styles.module.css.
+  - src/pages/services/: LayerStack (the stack drawing, in LayerStack/StackArt.jsx, and the three layer cards), TalkToUs and ArrowIcon. A layer takes its icon and color from `LAYER_MARKS`, in the drawing's labels and on the cards. The partner-led rows are the `PARTNER_LED` array. The page holds the Service JSON-LD.
   - src/pages/networking/: LandingDiagram with `NETWORKING_DESKTOP` and `NETWORKING_MOBILE` from LandingDiagram/diagrams.js, ArrowIcon, trackCtaClick and `BOOKING_URL`. The page has its own `BookButton`, and passes its own menu button through `<Navbar cta={...} />`.
-  - src/pages/distributed-gpu-compute/: TalkToUs and ArrowIcon. The page's `CTA`, "Book a free assessment", is the `label` of its TalkToUs button and the label it passes to the menu. The kinds of site are `SITE_KINDS`, the four-part picture is `PARTS`, the problem rows are `PROBLEMS` and the services are `SERVICES`. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id. A stage with a `link` shows it under its YOU GET box; no stage has one while WattPlane is paused. A stage with `drawing` shows the day drawing under its rows (stage 03): the `DayDrawing` function, an inline SVG whose two lines are `DAY_SUPPLY` and `DAY_GPU`. The page holds the Service JSON-LD.
+  - src/pages/distributed-gpu-compute/: TalkToUs and ArrowIcon. The page's `CTA`, "Book a free assessment", is the `label` of its TalkToUs button and the label it passes to the menu. The kinds of site are `SITE_KINDS`, the four-part picture is `PARTS`, the problem rows are `PROBLEMS` and the services are `SERVICES`. The five stages are the `STAGES` array; each renders as a section whose id is the stage's id, and takes its icon and color from `STAGE_MARKS`, in the stage rail and in its eyebrow. A stage with a `link` shows it under its YOU GET box; no stage has one while WattPlane is paused. A stage with `drawing` shows the day drawing under its rows (the Power stage): the `DayDrawing` function, an inline SVG whose two lines are `DAY_SUPPLY` and `DAY_GPU`. The page holds the Service JSON-LD.
   - src/pages/_wattplane/: the parked WattPlane page. Docusaurus skips a folder whose name starts with an underscore, so it is not built and not in the sitemap. To bring it back: rename the folder to wattplane, remove the two /wattplane entries from vercel.json, put the 200 check back in scripts/seo-check.sh in place of the 307 one, add `wattplane` back to `SEGMENT_NAMES` in src/theme/Root.js, and restore the links and the llms.txt line. It uses TalkToUs and ArrowIcon, and its console screenshot is in static/img/wattplane/.
   - src/pages/open-source/: no shared component. The layer table is the `STACK` array, and each project's changes are read from `PULLS`. The pull request table is the `PULLS` array, and the three counters count it. A `#wattplane` hash goes to /distributed-gpu-compute#power: a head script handles a page load, and an effect handles navigation inside the site.
   - src/pages/partners/: ArrowIcon and `BOOKING_URL`. The partners are the `PARTNERS` array: area, name, logo (under static/img/partners/), the one-line body, the lead with a link, and the partner's site. The names live there and nowhere else in the spec.
@@ -801,7 +806,8 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
   - src/pages/contact/: the booking embed, and no shared component.
   - src/pages/case-studies/rdma-kubernetes/: RdmaWriteUp (the case study body and its diagrams), inside a `.site` wrapper.
 - **Shared components (src/components).**
-  - In use: Layout (Navbar and Footer), ui (ArrowIcon, TalkToUs and trackCtaClick), HeroSystem (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
+  - In use: Layout (Navbar and Footer), ui (ArrowIcon, TalkToUs, trackCtaClick, the icons and the marks), HeroSystem and SiteChanges (home), LayerStack (/services), LandingDiagram (/networking; diagrams.js now holds only the networking drawing) and RdmaWriteUp (the case study). ArticleEndBlock and RelatedPosts are used on blog post pages, through src/theme/BlogPostItem.
+  - ui/Icons.jsx holds the site's small icons: bolt, chip, three linked nodes, play, check, gear, map pin and rack. Each takes its color from the text around it and is hidden from screen readers. ui/marks.js says which icon and which color each layer (`LAYER_MARKS`) and each stage (`STAGE_MARKS`) carries, and every page takes them from there, so change a layer's or a stage's icon or color in that one file. The home drawing, /services and the five stages share the same icons.
   - TerminalWindow, Installation and GoInstallation are registered for MDX in src/theme/MDXComponents.js, but no post uses them now.
   - FAQSection and ServiceCTA were removed on 16 Dec 2026, with the FAQ sections and old-service panels the blog posts used them for.
   - Do not add a technologies list, an FAQ or a process-steps component to a page. The layer table on /open-source is the one list of projects. The five-stage lifecycle on the home and energy-sites pages is the only process graphic; the four-part picture and the day drawing on the energy-sites page are not process graphics (section 1).
@@ -822,7 +828,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - **NotFound and Root.** src/theme/NotFound.js is Docusaurus's own 404 text ("Page Not Found") with the site Navbar, set to noindex. src/theme/Root.js adds the BreadcrumbList (section 5) and a gtag stub.
 - **Analytics.** Google Analytics comes through the preset's gtag option (anonymized IP), and Vercel Analytics through src/theme/Footer. Three booking buttons send one Google Analytics event on each click, `gtag("event", "cta_click", { cta_label, page_path })`, with the button text and `window.location.pathname`: Talk to us (src/components/ui/TalkToUs.jsx, wherever it appears, the footer included; on /distributed-gpu-compute it carries that page's label, "Book a free assessment"), the menu button (CtaLink in src/components/Layout/Navbar.jsx, in the bar and in the phone menu) and BookButton on /networking. Connect with us on /partners also opens the booking page but sends no event. The three share src/components/ui/trackCtaClick.js, which never prevents or delays the click.
 - **Design tokens and global classes.** These live in src/css/custom.css. The site is dark only: `colorMode` is dark with no switch.
-  - Tokens on `:root`, all named `--bz-*`. Surfaces: `--bz-bg`, `--bz-panel`, `--bz-panel-deep`, `--bz-panel-hover` and `--bz-footer`. Text: `--bz-ink`, `--bz-ink-2`, `--bz-quiet` and `--bz-faint`. Lines: `--bz-line` to `--bz-line-strong`. Accent: `--bz-accent` (#5B8CFF), `--bz-accent-soft`, `--bz-accent-line`, `--bz-accent-wash` and `--bz-accent-wash-2`. Status: `--bz-ok` and `--bz-warn`, each with a `-wash` variant (the open-source pills use them). The home page's drawings use these two, the accent and `--bz-violet` as their four colors. Type: `--bz-sans` (Geist) and `--bz-mono` (Geist Mono). Layout: `--bz-container` (1200px) and `--bz-gutter` (32px).
+  - Tokens on `:root`, all named `--bz-*`. Surfaces: `--bz-bg`, `--bz-panel`, `--bz-panel-deep`, `--bz-panel-hover` and `--bz-footer`. Text: `--bz-ink`, `--bz-ink-2`, `--bz-quiet` and `--bz-faint`. Lines: `--bz-line` to `--bz-line-strong`. Accent: `--bz-accent` (#5B8CFF), `--bz-accent-soft`, `--bz-accent-line`, `--bz-accent-wash` and `--bz-accent-wash-2`. Status: `--bz-ok` and `--bz-warn`, each with a `-wash` variant (the open-source pills use them). The home page's drawings use these two, the accent and `--bz-violet` as their four colors. `--bz-rose` is a fifth, used only by the Operate stage. The tone classes (`bz-tone--green`, `--blue`, `--amber`, `--violet` and `--rose`) set two variables, `--tone` and `--tone-wash`, and nothing else; the element that carries one decides what to color. Type: `--bz-sans` (Geist) and `--bz-mono` (Geist Mono). Layout: `--bz-container` (1200px) and `--bz-gutter` (32px).
   - Older token names (`--bg`, `--text`, `--accent` and others) point at the `--bz-*` tokens for older styles, and the Infima variables are set to them as well.
   - Global classes, used without a wrapper: `.bz-container`, `.bz-section` (`.bz-section--72`), `.bz-rule`, `.bz-eyebrow` (`.bz-eyebrow--accent`), `.bz-label`, `.bz-h1` (`.bz-h1--60`, `.bz-h1--68`), `.bz-h2` (`.bz-h2--40`), `.bz-h3`, `.bz-lead`, `.bz-btn` (`.bz-btn--primary`, `.bz-btn--ghost`, `.bz-btn--sm`), `.bz-link-arrow`, `.bz-link-quiet`, `.bz-link-inline` (a link inside a sentence, in the sentence's own color with a faint underline) and `.bz-arrow`. Phone sizes apply below 640px. Modifiers win by specificity, never by source order.
   - `.blog-figure` is the light panel for post images. The older `.site` component system is still in the file, and only the case study body uses it. src/css/v-main.css is not imported anywhere.
@@ -879,6 +885,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 - No page reads as if BaaZ rents out GPUs, sells hardware or sells software. Nothing says BaaZ "runs" compute without saying whose it is, and the menu and the footer have no Software group and do not list WattPlane.
 - WattPlane is paused: nothing in the build output names it, apart from the script on /open-source that forwards the old #wattplane address. /wattplane is not in the sitemap, and the address returns its 307.
 - The energy-sites page names kinds of site but no customer and no homes, gives no number of hours for the free assessment, and its day drawing shows no figures.
+- No page marks a layer, a stage or a card with a number (01, 02, 03). Each carries its icon and color from src/components/ui/marks.js. /networking keeps its 1, 2, 3, which key its traffic table to its drawing.
 - Every project in the /open-source layer table is one we deploy.
 - Search Console decisions are recorded in section 3.
 - The "Still to decide" and "To confirm" points in 4.4, and the gaps in section 9, are settled before the copy they touch changes.
@@ -889,7 +896,7 @@ Repository: github.com/AdheipSingh/datainfra-website, Docusaurus 2.4.1, deployed
 List a gap here when one is found, with what to change, and remove it once it is fixed.
 
 - **Trailing-slash twins of the retired URLs.** Vercel applies `trailingSlash: false` before `redirects`. So /demo/ and every other twin in section 3 first gets a 308 to the address without the slash, then the 301. Visitors and crawlers still land on the right page, in two hops. But the twin entries in vercel.json never fire, and scripts/seo-check.sh fails those rows. Production showed the same on 23 Dec 2026. To change: let the script accept a 308 to the slashless address followed by the 301, and reword section 3 to match.
-- **The energy-sites share image shows the earlier headline.** static/img/og-energy-sites.png reads "GPU pods at energy sites, run as one fleet." Since 25 Dec 2026 the page's H1 starts with "Your", and the card's line "We start once the pods are in place." sits over the stages, not under the headline. The card is still accurate. To change: redraw the card with the new H1.
+- **The energy-sites share image shows the earlier headline.** static/img/og-energy-sites.png reads "GPU pods at energy sites, run as one fleet." Since 25 Dec 2026 the page's H1 starts with "Your", and the card's line "We start once the pods are in place." sits over the stages, not under the headline. The card also still numbers the five stages, 01 to 05, which the pages no longer do (26 Dec 2026). The card is still accurate. To change: redraw the card with the new H1 and with the stages' icons in place of the numbers.
 - **UK spelling in the archive posts.** The archive posts under blog/SAAS/ and blog/kubernetes/ use UK spelling (centralised, organisation, behaviour, utilise, favour, centres and others), including the titles of the three Centralised Control Planes for SaaS posts. To change: US spelling in the text and titles. The URLs keep their slugs.
 
 Fixed on 16 Dec 2026, from the first list: the energy-sites share image is redrawn on the dark design. The FAQ sections are gone from the blog: six FAQSection blocks with their old-service panels, and one plain FAQ heading turned into a normal section. The sentences in post bodies that pitched the old services now point at the current pages. The archive end block has the current line. /contact uses the site's sentence case, the current two kinds of compute and an H2. The /services layer links land on an element without JavaScript. The case study's leftover latency sentence is gone. The networking posts that were edited now use US spelling and no exclamation marks. scripts/build-check.sh now fails on FAQPage markup or an FAQ heading, on the 17 Nov "designs GPU data centers" line, and on a missing /services layer anchor.

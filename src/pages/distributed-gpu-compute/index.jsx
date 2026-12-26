@@ -6,7 +6,7 @@ import Link from "@docusaurus/Link"
 import { PageMetadata } from "@docusaurus/theme-common"
 import { Navbar } from "@site/src/components/Layout"
 import { BOOKING_URL } from "@site/src/components/Layout/Navbar"
-import { ArrowIcon, TalkToUs } from "@site/src/components/ui"
+import { ArrowIcon, TalkToUs, STAGE_MARKS } from "@site/src/components/ui"
 import styles from "./styles.module.css"
 
 // The page's one action: a free assessment of one site. The menu button and
@@ -53,12 +53,11 @@ const PROBLEMS = [
 ]
 
 // The five stages, in order. The stage rail links to each one by its id.
+// A stage is marked by its icon and color (STAGE_MARKS), not by a number.
 const STAGES = [
     {
         id: "bringup",
-        number: "01",
         name: "Bring-up",
-        eyebrow: "01 · BRING-UP",
         title: "Every pod on one baseline, brought up remotely.",
         get: "Each pod brought up and accepted the same way, at every site.",
         rows: [
@@ -70,9 +69,7 @@ const STAGES = [
     },
     {
         id: "connect",
-        number: "02",
         name: "Connect",
-        eyebrow: "02 · CONNECT",
         title: "Many small sites, one fleet.",
         get: "Every site joined to one fleet you can run from anywhere.",
         rows: [
@@ -84,9 +81,7 @@ const STAGES = [
     },
     {
         id: "power",
-        number: "03",
         name: "Power",
-        eyebrow: "03 · POWER",
         title: "GPU power that follows each site's supply.",
         get: "Every GPU linked to the energy system from the first day of power.",
         rows: [
@@ -100,9 +95,7 @@ const STAGES = [
     },
     {
         id: "prove",
-        number: "04",
         name: "Prove",
-        eyebrow: "04 · PROVE",
         title: "Real workloads and real failures, then the decision to scale.",
         get: "Measured numbers from the pilot. The fleet is judged against them.",
         rows: [
@@ -113,9 +106,7 @@ const STAGES = [
     },
     {
         id: "operate",
-        number: "05",
         name: "Operate",
-        eyebrow: "05 · OPERATE",
         title: "Your team runs the fleet, or we do.",
         get: "A fleet that grows one site at a time.",
         rows: [
@@ -138,7 +129,7 @@ const SERVICES = [
     ["Capacity for another cloud", "Supply for a cloud that already has customers."],
 ]
 
-// The day drawing in stage 03, on a 1088 by 200 grid. It is an illustration
+// The day drawing in the Power stage, on a 1088 by 200 grid. It is an illustration
 // and carries no figures: the power one site can give over a day, and the
 // power the GPUs draw, in hourly steps that stay under it.
 const DAY_SUPPLY =
@@ -191,6 +182,7 @@ function DayDrawing() {
 }
 
 function Stage({ stage, alt }) {
+    const { Icon, tone } = STAGE_MARKS[stage.id]
     return (
         <section
             id={stage.id}
@@ -198,7 +190,10 @@ function Stage({ stage, alt }) {
         >
             <div className={clsx("bz-container", styles.stageInner)}>
                 <div className={styles.stageHead}>
-                    <span className="bz-eyebrow bz-eyebrow--accent">{stage.eyebrow}</span>
+                    <span className={clsx("bz-eyebrow", styles.stageEyebrow, tone)}>
+                        <Icon size={14} />
+                        {stage.name}
+                    </span>
                     <h2 className="bz-h2">{stage.title}</h2>
                     <div className={styles.get}>
                         <span className="bz-label">YOU GET</span>
@@ -307,19 +302,22 @@ export default function DistributedGpuCompute() {
                             We start once the pods are in place. Each stage ends with something you can check before the next one starts.
                         </p>
                         <ol className={styles.railList}>
-                            {STAGES.map((s) => (
-                                <li className={styles.railItem} key={s.id}>
-                                    <a className={styles.railCard} href={`#${s.id}`}>
-                                        <span className={styles.railNumber}>{s.number}</span>
-                                        <span className={styles.railName}>{s.name}</span>
-                                    </a>
-                                </li>
-                            ))}
+                            {STAGES.map((s) => {
+                                const { Icon, tone } = STAGE_MARKS[s.id]
+                                return (
+                                    <li className={styles.railItem} key={s.id}>
+                                        <a className={styles.railCard} href={`#${s.id}`}>
+                                            <span className={clsx(styles.railIcon, tone)}><Icon /></span>
+                                            <span className={styles.railName}>{s.name}</span>
+                                        </a>
+                                    </li>
+                                )
+                            })}
                         </ol>
                     </div>
                 </section>
 
-                {/* Stages 1 to 5, alternating backgrounds */}
+                {/* The five stages in order, alternating backgrounds */}
                 {STAGES.map((s, i) => (
                     <Stage stage={s} alt={i % 2 === 1} key={s.id} />
                 ))}
