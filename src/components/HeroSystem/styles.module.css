@@ -159,7 +159,7 @@
 }
 
 .row.rowWorkloads {
-    --row-color: #A78BFA;
+    --row-color: var(--bz-violet);
     border-color: rgba(167, 139, 250, 0.35);
     background: rgba(167, 139, 250, 0.08);
 }
