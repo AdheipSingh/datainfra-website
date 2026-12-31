@@ -622,7 +622,21 @@ a:hover {
     --ifm-alert-border-color: var(--bz-accent);
 }
 
-/* Every content image in a post sits on this light panel (MDXComponents) */
+/* Pictures a post shows with ThemedImage sit directly in the post body,
+   outside any paragraph. Give them the space a paragraph has. */
+.blog-wrapper .markdown > img {
+    margin-bottom: var(--ifm-paragraph-margin-bottom);
+    vertical-align: top;
+}
+
+/* A block of its own, but not for Docusaurus's own ThemedImage (used when the
+   theme switch is on, src/theme/ThemedImage): its CSS decides which image of
+   each pair shows, and display: block would show both. */
+.blog-wrapper .markdown > img:not([class*="themedImage"]) {
+    display: block;
+}
+
+/* Every markdown image in a post sits on this light panel (MDXComponents) */
 .blog-figure {
     box-sizing: border-box;
     display: block;
