@@ -80,6 +80,7 @@ export const POST_INDEX = [
         title: "Getting Started with Secondary Networks in Kubernetes",
         url: "/blog/getting-started-secondary-networks-kubernetes",
         tags: ["gpu", "kubernetes", "networking", "rdma", "network-operator", "tutorial"],
+        door: "networking",
     },
     {
         title: "Case study: RDMA on bare-metal Kubernetes",

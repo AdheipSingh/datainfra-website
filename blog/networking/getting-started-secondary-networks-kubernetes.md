@@ -1,10 +1,11 @@
 ---
 slug: getting-started-secondary-networks-kubernetes
 title: "Getting Started with Secondary Networks in Kubernetes"
-description: "A beginner's guide for engineers who work with software but want to understand what happens underneath: Multus, NetworkAttachmentDefinition, the NVIDIA Network Operator, OFED drivers, and IPAM."
+description: "A beginner's guide to secondary networks for GPU pods in Kubernetes: Multus, NetworkAttachmentDefinition, the NVIDIA Network Operator, OFED and IPAM."
 authors: [Gurjot Kaur]
 date: 2026-11-26T10:00
 tags: [gpu, kubernetes, networking, rdma, network-operator, tutorial]
+image: /img/blog/getting-started-secondary-networks-kubernetes.png
 ---
 
 *A beginner's guide for engineers who work with software but want to understand what happens underneath*
