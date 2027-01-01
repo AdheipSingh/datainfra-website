@@ -49,6 +49,9 @@ done <<'EOF'
 /blog/archive /blog
 /blog/centralised-control-planes-for-saas-infra-part-2 /blog/centralised-control-planes-for-saas-part-2
 EOF
+echo "## the old WattPlane console pictures: 301 to the one the page shows"
+chk "$BASE/img/wattplane/console-1440.webp" 301 "$BASE/img/wattplane/result.png"
+chk "$BASE/img/wattplane/console-2880.webp" 301 "$BASE/img/wattplane/result.png"
 echo "## WattPlane: its page, its docs home and every page of wattplane-docs.map.json"
 chk "$BASE/wattplane" 200
 chk "$BASE/wattplane/" 308 "$BASE/wattplane"
