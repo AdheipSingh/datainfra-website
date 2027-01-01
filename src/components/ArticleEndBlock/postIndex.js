@@ -35,6 +35,12 @@ export const POST_INDEX = [
         door: "energy-sites",
     },
     {
+        title: "Not a Data Centre: Five Places GPUs Run",
+        url: "/blog/not-a-data-centre-five-places-gpus-run",
+        tags: ["gpu", "power-management", "infrastructure"],
+        door: "energy-sites",
+    },
+    {
         title: "How to Calculate if Your Network is Bottlenecking Distributed Training",
         url: "/blog/network-bottleneck-distributed-training",
         tags: ["gpu", "distributed-training", "networking", "performance", "tutorial"],
