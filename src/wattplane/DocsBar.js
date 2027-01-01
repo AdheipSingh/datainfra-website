@@ -18,7 +18,8 @@ const GITHUB_ICON = (
 // /wattplane: the WattPlane logo, "Docs", the release the docs belong to
 // (wattplane-docs.ref) and the repository. On /wattplane, `overview` adds
 // "Overview" before "Docs" as the current item; on the docs, "Docs" is,
-// and it is the current page (aria-current) on the docs home.
+// and it is the current page (aria-current) on the docs home. It is a nav
+// landmark, so its links are not outside every landmark.
 export default function DocsBar({overview = false}) {
   const {siteConfig} = useDocusaurusContext();
   const release = siteConfig.customFields?.wattplaneDocsRef;
@@ -28,7 +29,7 @@ export default function DocsBar({overview = false}) {
     dark: useBaseUrl('/img/wattplane/logo-dark.svg'),
   };
   return (
-    <div className={styles.bar}>
+    <nav className={styles.bar} aria-label="WattPlane">
       <div className={styles.inner}>
         <div className={styles.left}>
           <Link to={map.productPage} className={styles.logo}>
@@ -55,6 +56,6 @@ export default function DocsBar({overview = false}) {
           </Link>
         </div>
       </div>
-    </div>
+    </nav>
   );
 }
