@@ -1,9 +1,13 @@
 import React, { useEffect } from "react"
 import Layout from "@theme/Layout"
 import Head from "@docusaurus/Head"
+import Link from "@docusaurus/Link"
 import { useHistory, useLocation } from "@docusaurus/router"
 import { Navbar } from "@site/src/components/Layout"
+import { ArrowIcon } from "@site/src/components/ui"
 import styles from "./styles.module.css"
+
+const WATTPLANE_REPO = "https://github.com/baazhq/wattplane"
 
 // Newest first. For a merged pull request the month is the month of the
 // merge; for an open one, the month it was opened. Status as on GitHub,
@@ -94,14 +98,14 @@ function Changes({ project }) {
 }
 
 export default function OpenSource() {
-    // Old links to /open-source#wattplane go where /wattplane goes for now:
-    // the power stage of the energy-sites page.
+    // Old links to /open-source#wattplane, from when WattPlane had a section
+    // here, go to its page.
     // The head script handles a page load before anything paints; the
     // effect handles a navigation inside the site.
     const location = useLocation()
     const history = useHistory()
     useEffect(() => {
-        if (location.hash === "#wattplane") history.replace("/distributed-gpu-compute#power")
+        if (location.hash === "#wattplane") history.replace("/wattplane")
     }, [location.hash, history])
 
     return (
@@ -110,7 +114,7 @@ export default function OpenSource() {
             description="The open-source projects we build GPU infrastructure with, and the pull requests we send upstream: NVIDIA networking software, the KAI Scheduler and run-ai."
         >
             <Head>
-                <script>{`if(location.hash==="#wattplane")location.replace("/distributed-gpu-compute#power")`}</script>
+                <script>{`if(location.hash==="#wattplane")location.replace("/wattplane")`}</script>
             </Head>
             <Navbar />
             <main>
@@ -120,6 +124,22 @@ export default function OpenSource() {
                         <span className="bz-eyebrow bz-eyebrow--accent">Open source</span>
                         <h1 className={`bz-h1 ${styles.title}`}>Open-source GPU infrastructure</h1>
                         <p className={`bz-lead ${styles.lead}`}>We build GPU infrastructure from open-source projects, write only what is missing, and send fixes upstream.</p>
+                    </div>
+                </section>
+
+                {/* WattPlane, our own project, before the projects we build with */}
+                <section className={styles.own}>
+                    <div className="bz-container">
+                        <div className={`${styles.contribHead} ${styles.ownBox}`}>
+                            <div className={styles.contribIntro}>
+                                <h2 className="bz-h3">WattPlane</h2>
+                                <p className={styles.contribText}>Our own project: open-source power management for GPUs at energy sites.</p>
+                            </div>
+                            <div className={styles.ownLinks}>
+                                <Link className="bz-link-arrow" to="/wattplane">About WattPlane<ArrowIcon /></Link>
+                                <a className="bz-link-arrow" href={WATTPLANE_REPO} target="_blank" rel="noopener noreferrer">GitHub<ArrowIcon /></a>
+                            </div>
+                        </div>
                     </div>
                 </section>
 

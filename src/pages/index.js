@@ -77,10 +77,21 @@ const SHAPES = [
 
 // The five stages, in order. Each card opens its stage on the solution page.
 // A stage is marked by its icon and color (STAGE_MARKS), not by a number.
+// The card's title is its link, stretched over the whole card, so a link in
+// the body (Power's WattPlane) can sit above it without a link in a link.
 const STAGES = [
     { id: "bringup", title: "Bring-up", body: "Every pod brought up remotely from one baseline, so site two matches site one." },
     { id: "connect", title: "Connect", body: "Sites joined into one fleet: network, Kubernetes and remote management." },
-    { id: "power", title: "Power", body: "Each GPU's power set to what its site can supply." },
+    {
+        id: "power",
+        title: "Power",
+        body: (
+            <>
+                Each GPU's power set to what its site can supply. We do this with{" "}
+                <Link className={clsx("bz-link-inline", styles.stageTextLink)} to="/wattplane">WattPlane</Link>, which we built and open-sourced.
+            </>
+        ),
+    },
     { id: "prove", title: "Prove", body: "A full day and night of real workloads, plus failures we cause on purpose." },
     { id: "operate", title: "Operate", body: "Your team takes over with our runbooks. Or we stay on." },
 ]
@@ -166,11 +177,13 @@ export default function Home() {
                                 const { Icon, tone } = STAGE_MARKS[s.id]
                                 return (
                                     <li key={s.id} className={styles.stageItem}>
-                                        <Link className={styles.stage} to={`/distributed-gpu-compute#${s.id}`}>
+                                        <div className={styles.stage}>
                                             <span className={clsx(styles.stageIcon, tone)}><Icon /></span>
-                                            <h3 className="bz-h3">{s.title}</h3>
+                                            <h3 className="bz-h3">
+                                                <Link className={styles.stageLink} to={`/distributed-gpu-compute#${s.id}`}>{s.title}</Link>
+                                            </h3>
                                             <p className={styles.stageText}>{s.body}</p>
-                                        </Link>
+                                        </div>
                                     </li>
                                 )
                             })}

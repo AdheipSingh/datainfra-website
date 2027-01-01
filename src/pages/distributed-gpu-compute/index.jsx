@@ -54,6 +54,8 @@ const PROBLEMS = [
 
 // The five stages, in order. The stage rail links to each one by its id.
 // A stage is marked by its icon and color (STAGE_MARKS), not by a number.
+// A row's text is a string, or words with a link in them (Power's "Sets",
+// where the page first speaks of power limits).
 const STAGES = [
     {
         id: "bringup",
@@ -86,7 +88,12 @@ const STAGES = [
         get: "Every GPU linked to the energy system from the first day of power.",
         rows: [
             ["Reads", "The energy system: what each site can supply, minute by minute"],
-            ["Sets", "Each GPU's power limit, within its own range"],
+            ["Sets", (
+                <>
+                    Each GPU's power limit, within its own range. The power layer is{" "}
+                    <Link className="bz-link-inline" to="/wattplane">WattPlane</Link>, our open-source project.
+                </>
+            )],
             ["Protects", "GPUs slow down first. If they must stop, they stop cleanly"],
             ["Measures", "Energy per GPU, per job and per tenant"],
         ],
