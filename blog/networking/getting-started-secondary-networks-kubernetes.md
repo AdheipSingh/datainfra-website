@@ -109,7 +109,7 @@ Multus + CNI plugins ───────────────────�
 OFED driver ──► device plugin ────────────┘
 ```
 
-The operator applies them in the right order, so a device plugin never starts before the driver. If it does, it finds no hardware and crash-loops. So the operator puts a "traffic light" label on every node to hold the device plugins back until the driver is ready:
+The operator applies them in the right order, so a device plugin never starts before the driver. If it started first, it would find no card to advertise. So the operator puts a "traffic light" label on every node to hold the device plugins back until the driver is ready:
 
 - `network.nvidia.com/operator.mofed.wait="true"`: red light, the driver is still being installed, device plugins must not run here.
 - `network.nvidia.com/operator.mofed.wait="false"`: green light, the driver is ready, device plugins may start.
