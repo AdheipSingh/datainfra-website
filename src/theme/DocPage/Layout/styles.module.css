@@ -1,0 +1,27 @@
+/**
+ * Copyright (c) Facebook, Inc. and its affiliates.
+ *
+ * This source code is licensed under the MIT license found in the
+ * LICENSE file in the root directory of this source tree.
+ */
+
+/* Swizzled from @docusaurus/theme-classic 2.4.1 with index.js. The wrapper is a column here, not
+   a row: the site's menu, then the docs bar and the docs (.docsArea), which take the height left. */
+
+.docPage {
+  display: flex;
+  width: 100%;
+  flex: 1 0;
+}
+
+.docsWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
+
+.docsArea {
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+}
