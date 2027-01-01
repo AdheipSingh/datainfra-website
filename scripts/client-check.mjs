@@ -1,4 +1,4 @@
-// Client-name check, run before every build (package.json "prebuild").
+// Client-name check, run before every build (package.json "build").
 //
 // Fails the build when any name from the CLIENT_NAMES environment variable
 // (comma-separated) appears in a text file under src/, blog/, static/ or

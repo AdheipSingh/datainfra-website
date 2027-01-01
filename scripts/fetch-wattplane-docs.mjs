@@ -1,5 +1,5 @@
 // Puts the WattPlane docs into ./wattplane-docs for the site build. package.json runs it first,
-// before every build ("prebuild") and before the dev server ("start"):
+// in every build ("build", before the client-name check) and before the dev server ("start"):
 //   node scripts/fetch-wattplane-docs.mjs
 //
 // Where the pages come from, in this order:

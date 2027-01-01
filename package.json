@@ -5,8 +5,7 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "node scripts/fetch-wattplane-docs.mjs && docusaurus start",
-    "prebuild": "node scripts/fetch-wattplane-docs.mjs && node scripts/client-check.mjs && node scripts/blog-check.mjs",
-    "build": "WEBPACK_URL_LOADER_LIMIT=0 docusaurus build",
+    "build": "node scripts/fetch-wattplane-docs.mjs && node scripts/client-check.mjs && node scripts/blog-check.mjs && WEBPACK_URL_LOADER_LIMIT=0 docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
