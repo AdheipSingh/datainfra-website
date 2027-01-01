@@ -27,20 +27,23 @@ const TRAILS = {
 };
 
 // Each page of the WattPlane docs (/wattplane/docs/<id>) sits under WattPlane and
-// Docs, with its name in wattplane-docs.map.json, as its breadcrumbs show it. The
-// map's groups (Start here, Sites, ...) have no address, so they are left out.
-function walkDocs(pages) {
+// Docs, with its name in wattplane-docs.map.json, as its breadcrumbs show it: a page
+// listed under another page comes after that page. The map's groups (Start here,
+// Sites, ...) have no address, so they are left out.
+function walkDocs(pages, above) {
     pages.forEach((page) => {
         const address = `${wattplaneDocs.route}/${page.id}`;
-        TRAILS[address] = [
-            ['WattPlane', wattplaneDocs.productPage],
-            ['Docs', wattplaneDocs.route],
-            [page.label, address],
-        ];
-        if (page.under) walkDocs(page.under);
+        const trail = [...above, [page.label, address]];
+        TRAILS[address] = trail;
+        if (page.under) walkDocs(page.under, trail);
     });
 }
-wattplaneDocs.groups.forEach((group) => walkDocs(group.pages));
+wattplaneDocs.groups.forEach((group) =>
+    walkDocs(group.pages, [
+        ['WattPlane', wattplaneDocs.productPage],
+        ['Docs', wattplaneDocs.route],
+    ]),
+);
 
 function BreadcrumbSchema() {
     const location = useLocation();

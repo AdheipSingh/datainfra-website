@@ -56,6 +56,8 @@
 //   - a tag that is not closed in the paragraph, or the run of HTML blocks, where it opens
 //     (Set the password to <a password>): GitHub shows nothing for it, and MDX 1 cannot read it
 //   - text after "-->" on the line that ends an HTML comment, or a comment inside HTML
+//   - a tag that goes on past the end of its line (<img, then src=... on the next): the
+//     conversion reads one line at a time and would show it as text
 //   - anything else MDX 1 cannot read, found by compiling the page with MDX 1 itself
 //
 // Known differences from GitHub that it does not change: GitHub's alerts ("> [!NOTE]") show as a
@@ -402,6 +404,11 @@ function mdx1Text(text, inHtml, where) {
         at += whole.length;
         continue;
       }
+      // A tag that goes on past the end of its line: the conversion reads one line at a time, so
+      // it would show the tag as text where GitHub draws it.
+      if (/^<\/?[A-Za-z][A-Za-z0-9-]*(?=[\s/]|$)/.test(rest) && !rest.includes('>')) {
+        fail(`${where}: the tag ${rest.trim().split(/\s/)[0]} goes on to the next line, which the site cannot convert. Write the whole tag on one line.`);
+      }
       // Any other "<" is text, which MDX 1 reads as GitHub does, outside HTML.
       out += inHtml ? '&lt;' : char;
       at++;
@@ -533,7 +540,7 @@ function check(converted, github, original, page) {
       const {whole, line} = open[open.length - 1];
       fail(
         `${page}:${line}: ${whole} is not closed in the same paragraph, or run of HTML blocks, so MDX 1 cannot read the page, ` +
-          `and GitHub shows nothing for it. To show it as text, write it in code (\`${whole}\`) or with &lt; (&lt;${whole.slice(1)}).`,
+          `Close it in the same paragraph; or, to show it as text, write it in code (\`${whole}\`) or with &lt; (&lt;${whole.slice(1)}).`,
       );
     }
   });

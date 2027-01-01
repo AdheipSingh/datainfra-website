@@ -8,6 +8,14 @@
   color: var(--bz-ink-2);
 }
 
+/* On a wide screen the title sits where the frame has it: 20px lower, the space a page's
+   breadcrumbs take above its title. */
+@media (min-width: 997px) {
+  .home {
+    padding-top: 28px;
+  }
+}
+
 .home .head {
   display: flex;
   flex-direction: column;
