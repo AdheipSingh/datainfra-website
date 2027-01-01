@@ -7,6 +7,16 @@ bad() { echo "FAIL $*"; fail=1; }
 robots() { grep -o '<meta[^>]*name="robots"[^>]*>' "$1"; }
 # Pages that belong in the index: everything except the 404 page and tag pages.
 PAGES=$(ls "$B"/*.html "$B"/blog/*.html "$B"/case-studies/*.html | grep -v -e '/404\.html$' -e '/blog/tags\.html$')
+# The WattPlane docs: the docs home and one page for each page of wattplane-docs.map.json.
+DOCS=$(ls "$B"/wattplane/docs.html "$B"/wattplane/docs/*.html 2>/dev/null)
+n=$(node -e 'const m = require("./wattplane-docs.map.json"); const count = (ps) => ps.reduce((n, p) => n + 1 + count(p.under || []), 0); console.log(1 + m.groups.reduce((n, g) => n + count(g.pages), 0))')
+[ "$(echo "$DOCS" | grep -c .)" -eq "$n" ] || bad "the WattPlane docs are not the $n pages of wattplane-docs.map.json"
+[ "$(grep -o '<loc>[^<]*/wattplane/docs[/<][^<]*' "$B/sitemap.xml" | wc -l)" -eq "$n" ] || bad "the sitemap does not hold the $n WattPlane docs addresses"
+# Their stylesheet (src/css/wattplane-docs.css) is scoped to the class plugin-id-wattplane: every
+# docs page carries it, and no other page does.
+for f in $DOCS; do grep -q '<html[^>]*plugin-id-wattplane' "$f" || bad "no plugin-id-wattplane on $f"; done
+for f in $PAGES; do grep -q '<html[^>]*plugin-id-wattplane' "$f" && bad "plugin-id-wattplane on $f"; done
+PAGES="$PAGES $DOCS"
 
 # Tag pages and the tag index: one robots tag, and it says noindex, follow.
 for f in "$B"/blog/tags.html "$B"/blog/tags/*.html; do
