@@ -9,6 +9,7 @@
 html.plugin-id-wattplane {
   --doc-sidebar-width: 248px; /* the sidebar's 216px and the 32px to the page */
   --wp-toc-width: 208px; /* "On this page": 176px and the 32px to the page */
+  --wp-docs-bar-height: 54px; /* the docs bar (src/wattplane/DocsBar), 52px and its line, and the line under the site's menu */
 }
 
 /* ---------- Layout: the docs keep the width of the site's menu and of the docs bar ---------- */
@@ -56,15 +57,27 @@ html.plugin-id-wattplane [class*='docItemContainer_'] {
     margin-top: 0;
     border-right: 0;
   }
+  /* The whole list fits a window 900px high below the site's menu and the docs bar, so the
+     frame's spacing is a little tighter here: 20px above the list (the frame's 44px), 16px
+     between groups (26px) and 6px above and below a page's name (7px). In a lower window the
+     list scrolls in its box, which ends at the bottom of the window even at the top of the page,
+     under the docs bar. */
   html.plugin-id-wattplane .theme-doc-sidebar-container > div {
     top: var(--ifm-navbar-height);
-    max-height: calc(100vh - var(--ifm-navbar-height));
+    max-height: calc(100vh - var(--ifm-navbar-height) - var(--wp-docs-bar-height));
   }
   html.plugin-id-wattplane .theme-doc-sidebar-container > div > div {
     padding-top: 0;
   }
   html.plugin-id-wattplane .theme-doc-sidebar-container nav.menu {
-    padding: 44px 20px 32px 0;
+    padding: 20px 20px 16px 0;
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-container .theme-doc-sidebar-menu > .menu__list-item.theme-doc-sidebar-item-category-level-1:not(:first-child) {
+    margin-top: 16px;
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-container .theme-doc-sidebar-menu .menu__list .menu__link {
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
 
   /* The page and "On this page" beside it. */
@@ -76,6 +89,11 @@ html.plugin-id-wattplane [class*='docItemContainer_'] {
     flex: 0 0 var(--wp-toc-width);
     max-width: var(--wp-toc-width);
     padding-left: 40px;
+  }
+  /* A page with no sidebar (the docs home): the theme leaves room for a sidebar it has hidden
+     (--doc-sidebar-hidden-width), so the page would stop short of the docs bar's right edge. */
+  html.plugin-id-wattplane [class*='docMainContainerEnhanced_'] {
+    max-width: none;
   }
 }
 
@@ -435,18 +453,21 @@ html.plugin-id-wattplane .theme-doc-markdown .wp-table code {
 /* Diagrams (```mermaid, the Architecture page): on a panel of their own, .wp-diagram
    (src/wattplane/wrapDiagrams.js). Their colors are in docusaurus.config.js (themeConfig.mermaid).
    The theme shrinks a diagram to the width of the page, which leaves the words of a wide one too
-   small to read; here a diagram keeps its own size, and one wider than the page scrolls sideways
-   inside its panel, as a table does. A narrower one sits in the middle. */
+   small to read. Here a wide diagram shrinks to the page only while it stays readable, down to
+   three quarters of its own size (--wp-diagram-width, its own width, from src/theme/Mermaid), and
+   one wider than that scrolls sideways inside its panel, as a table does. A narrower one sits in
+   the middle. */
 html.plugin-id-wattplane .wp-diagram {
   margin-bottom: 20px;
   padding: 24px 20px;
   overflow-x: auto;
+  container-type: inline-size;
   border: 1px solid var(--bz-line-2);
   border-radius: 10px;
   background: var(--bz-panel-deep);
   scrollbar-width: thin;
 }
-html.plugin-id-wattplane .wp-diagram > .docusaurus-mermaid-container {
+html.plugin-id-wattplane .wp-diagram .docusaurus-mermaid-container {
   display: flex;
   justify-content: center;
   width: max-content;
@@ -454,9 +475,11 @@ html.plugin-id-wattplane .wp-diagram > .docusaurus-mermaid-container {
   max-width: none;
   margin: 0;
 }
-html.plugin-id-wattplane .wp-diagram > .docusaurus-mermaid-container > svg {
+html.plugin-id-wattplane .wp-diagram .docusaurus-mermaid-container > svg {
   flex: none;
   max-width: none;
+  width: max(calc(var(--wp-diagram-width) * 0.75), min(100cqw, var(--wp-diagram-width)));
+  height: auto;
 }
 
 /* ---------- Under the page: "Edit this page", then "Previous" and "Next" ---------- */

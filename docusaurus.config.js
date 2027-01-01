@@ -15,15 +15,19 @@ const BLOG_DESCRIPTION = "Technical deep-dives on GPU infrastructure, distribute
 // @docusaurus/theme-mermaid 2.4.1 draws with mermaid 9, which imports
 // cytoscape/dist/cytoscape.umd.js. The cytoscape in package-lock.json (3.35)
 // exports that file to require() only, so webpack finds no file for the
-// import and the build stops. This points webpack at the file.
+// import and the build stops. This points webpack at the file, in the
+// cytoscape that mermaid gets (found from mermaid's folder, which theme-mermaid
+// gets), wherever the install puts it.
 function mermaidCytoscape() {
+    const mermaid = require.resolve("mermaid", { paths: [path.dirname(require.resolve("@docusaurus/theme-mermaid"))] })
+    const cytoscape = require.resolve("cytoscape", { paths: [path.dirname(mermaid)] })
     return {
         name: "mermaid-cytoscape",
         configureWebpack() {
             return {
                 resolve: {
                     alias: {
-                        "cytoscape/dist/cytoscape.umd.js$": path.join(path.dirname(require.resolve("cytoscape")), "cytoscape.umd.js"),
+                        "cytoscape/dist/cytoscape.umd.js$": path.join(path.dirname(cytoscape), "cytoscape.umd.js"),
                     },
                 },
             }
@@ -217,9 +221,10 @@ const config = {
             // reads colors, not CSS variables). Mermaid takes one set of
             // colors for both themes, so both use it; on a light page
             // wattplane-docs.css sets the diagram on a dark panel.
-            // A diagram keeps its own size, so that its words stay readable,
-            // and one wider than the page scrolls sideways in its box
-            // (src/wattplane/wrapDiagrams.js), as a table does.
+            // A diagram is drawn at its own size: a wide one shrinks to the
+            // page only down to three quarters of it, so that its words stay
+            // readable, and one wider than that scrolls sideways in its box
+            // (src/theme/Mermaid, src/wattplane/wrapDiagrams.js), as a table does.
             mermaid: {
                 theme: { light: "base", dark: "base" },
                 options: {
