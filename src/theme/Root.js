@@ -9,6 +9,7 @@ const SEGMENT_NAMES = {
     'networking': 'Networking',
     'distributed-gpu-compute': 'Distributed GPU compute',
     'open-source': 'Open source',
+    'wattplane': 'WattPlane',
     'partners': 'Partners',
     'about': 'About',
     'contact': 'Contact',
@@ -29,9 +30,10 @@ function BreadcrumbSchema() {
     const path = location.pathname;
 
     if (path === '/') return null;
-    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem); tag
-    // pages and the 404 page need none. /blog itself keeps its trail.
-    if (/^\/blog\/.+/.test(path) || path.startsWith('/404')) return null;
+    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem), and
+    // so does each WattPlane docs page (the theme's breadcrumbs, as microdata);
+    // tag pages and the 404 page need none. /blog and the docs home keep theirs.
+    if (/^\/blog\/.+/.test(path) || /^\/wattplane\/docs\/.+/.test(path) || path.startsWith('/404')) return null;
 
     const segments = path.split('/').filter(Boolean);
     const items = [
