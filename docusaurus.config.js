@@ -3,6 +3,7 @@
 
 const lightCodeTheme = require("prism-react-renderer/themes/github")
 const darkCodeTheme = require("prism-react-renderer/themes/dracula")
+const fs = require("fs")
 
 // One description for the blog: the /blog page and the RSS and Atom feeds.
 const BLOG_DESCRIPTION = "Technical deep-dives on GPU infrastructure, distributed training, RDMA networking, and Kubernetes for AI workloads."
@@ -31,6 +32,12 @@ const config = {
 
     onBrokenLinks: "throw",
     onBrokenMarkdownLinks: "throw",
+
+    // The WattPlane release whose docs /wattplane/docs shows. The docs bar
+    // shows it too. One line in wattplane-docs.ref, a tag.
+    customFields: {
+        wattplaneDocsRef: fs.readFileSync("./wattplane-docs.ref", "utf8").trim(),
+    },
 
     // Even if you don't use internalization, you can use this field to set useful
     // metadata like html lang. For example, if your site is Chinese, you may want

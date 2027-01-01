@@ -1,0 +1,90 @@
+/* The bar lines up with the site's menu: the same content width and side
+   padding as .bz-container (src/css/custom.css), in the site's own tokens. */
+.bar {
+  border-bottom: 1px solid var(--bz-line);
+  background: var(--bz-panel-deep);
+}
+
+.inner {
+  box-sizing: border-box;
+  max-width: var(--bz-container);
+  min-height: 52px;
+  margin: 0 auto;
+  padding: 0 var(--bz-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.logo img {
+  display: block;
+  height: 20px;
+  width: auto;
+}
+
+.rule {
+  width: 1px;
+  height: 18px;
+  background: var(--bz-line-strong);
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  color: var(--bz-quiet);
+}
+
+.current {
+  font-weight: 500;
+  color: var(--bz-ink);
+}
+
+.right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 0.875rem;
+}
+
+.release {
+  padding: 4px 8px;
+  border: 1px solid var(--bz-line-3);
+  border-radius: 6px;
+  font-family: var(--bz-mono);
+  font-size: 0.75rem;
+  color: var(--bz-quiet);
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--bz-quiet);
+}
+
+.item:hover,
+.github:hover {
+  color: var(--bz-ink);
+  text-decoration: none;
+}
+
+@media (max-width: 639px) {
+  .inner { padding: 0 20px; }
+}
