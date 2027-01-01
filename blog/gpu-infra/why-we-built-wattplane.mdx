@@ -1,0 +1,66 @@
+---
+slug: why-we-built-wattplane
+title: "Why We Built WattPlane: GPU Power Outside the Data Centre"
+description: "WattPlane is open source. It sets each GPU's power limit so a site's GPUs stay inside the power the site has, from solar and a battery to a fixed feed."
+authors: [Adheip Singh]
+tags: [gpu, power-management, energy-sites, infrastructure, wattplane]
+image: /img/blog/why-we-built-wattplane.png
+date: 2027-01-01T12:00:00Z
+---
+
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+export const Picture = ({alt}) => (
+  <ThemedImage
+    alt={alt}
+    width="880"
+    height="508"
+    loading="lazy"
+    style={{width: '100%', height: 'auto'}}
+    sources={{
+      light: useBaseUrl('/img/blog/why-we-built-wattplane/many-sites-light.svg'),
+      dark: useBaseUrl('/img/blog/why-we-built-wattplane/many-sites-dark.svg'),
+    }}
+  />
+);
+
+WattPlane began as a few scripts.
+
+I have set up GPUs in [places that are not data centres](/blog/not-a-data-centre-five-places-gpus-run): a stadium, an office IT room, and lately sites that run on solar panels and a battery. In a data centre the power is settled before you arrive. In these places it is the first thing you are told: this is the power you get, now fit the GPUs into it.
+
+So I wrote scripts that capped each GPU’s power, and I adjusted the caps until everything stayed inside the number. They did nothing more than that. For a supply that does not change, it was enough.
+
+<!-- truncate -->
+
+## Then the power started to move
+
+Solar changed that. At a site that runs on solar panels and a battery, the power you have at noon is not the power you have at midnight, and a cloudy day changes both. A fixed cap is wrong most of the time: too low while the sun is out, too high when the battery is nearly empty.
+
+And there is always the hard case: the battery is running down and the GPUs are still drawing. You can add battery or lean on the grid, and both cost money. Or the GPUs can slow down before the battery is empty. That idea is where the scripts turned into WattPlane.
+
+## What WattPlane does
+
+WattPlane sets the power limit of every GPU, so that a site’s GPUs stay inside the power the site has at that moment. It runs on Kubernetes, works with NVIDIA GPUs, and is now [open source](https://github.com/baazhq/wattplane).
+
+- **It follows the site.** The power can come from solar and a battery, from a fixed feed to a rack or a room, or as a cap sent by the site’s own energy management system. WattPlane plans again every two seconds. It lowers limits at once and raises them more slowly.
+- **Firm work keeps its power.** One label on a pod marks work that must not slow down, such as inference that serves users. Flexible work, such as fine-tuning or batch jobs, gives way first.
+- **One place for many sites.** WattPlane runs once, on a management node. At each site the only part of it is an agent on each GPU server. Every site has its own power source and its own limit. A site that loses its link drops to a safe limit by itself.
+
+<Picture alt="One WattPlane, on a management node, linked to three sites: a solar and battery site, a temporary venue under a cap, and a data centre rack on fixed power" />
+
+It also changes nothing until you say so. On real GPUs it starts by recommending limits only, and one page turns them on.
+
+## Try it
+
+You do not need a solar site to see it work. The repository brings up a local cluster and replays recorded days at a solar and battery site and at an EV charging site. The days are real measurements, and the docs list where each one comes from.
+
+You watch the limits move through the day. At the end you read the result: how much energy went to the GPUs, how much of it to firm work, and whether the site ever went over its limit or ran out of power.
+
+![The WattPlane console: the result of a day of GPU compute at an EV charging site](/img/blog/why-we-built-wattplane/results.png)
+
+The [README](https://github.com/baazhq/wattplane#readme) shows how to start.
+
+## Where BaaZ comes in
+
+WattPlane is built by BaaZ. We help teams build [distributed GPU compute at energy sites](/distributed-gpu-compute), and it is the power part of that work. If you are putting GPUs where the power is, talk to us.
