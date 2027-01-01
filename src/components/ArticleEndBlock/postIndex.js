@@ -83,6 +83,12 @@ export const POST_INDEX = [
         door: "networking",
     },
     {
+        title: "Getting Started with Secondary Networks in Kubernetes",
+        url: "/blog/getting-started-secondary-networks-kubernetes",
+        tags: ["gpu", "kubernetes", "networking", "rdma", "network-operator", "tutorial"],
+        door: "networking",
+    },
+    {
         title: "Centralised Control Planes for SaaS - Part 1: SaaS Business Models",
         url: "/blog/centralised-control-planes-for-saas-infra-part-1",
         tags: ["saas", "control-planes"],

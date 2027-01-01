@@ -25,6 +25,7 @@ chk "$BASE/blog" 200
 chk "$BASE/blog/rss.xml" 200
 chk "$BASE/blog/atom.xml" 200
 chk "$BASE/blog/why-we-built-wattplane" 200
+chk "$BASE/blog/getting-started-secondary-networks-kubernetes" 200
 chk "$BASE/robots.txt" 200
 chk "$BASE/llms.txt" 200
 chk "$BASE/sitemap.xml" 200

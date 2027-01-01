@@ -54,9 +54,11 @@ function BlogPostStructuredData() {
         "author": authors && authors.length > 0 ? {
             "@type": "Person",
             // The founder's author entry points at the Person block on /about.
+            // Any other author is a Person of their own, with a url only if
+            // blog/authors.yml gives one.
             ...(authors[0].url === FOUNDER_URL && { "@id": FOUNDER_ID }),
             "name": authors[0].name || "BaaZ",
-            "url": authors[0].url || SITE
+            ...(authors[0].url && { "url": authors[0].url }),
         } : {
             "@type": "Organization",
             "@id": ORGANIZATION_ID,
