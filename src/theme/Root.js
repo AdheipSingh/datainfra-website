@@ -1,6 +1,7 @@
 import React from 'react';
 import Head from '@docusaurus/Head';
 import {useLocation} from '@docusaurus/router';
+import wattplaneDocs from '@site/wattplane-docs.map.json';
 
 // Breadcrumb names for page segments, matching the breadcrumbs shown on
 // the pages. Segments not listed fall back to title-cased slugs.
@@ -25,15 +26,36 @@ const TRAILS = {
     ],
 };
 
+// Each page of the WattPlane docs (/wattplane/docs/<id>) sits under WattPlane and
+// Docs, with its name in wattplane-docs.map.json, as its breadcrumbs show it. The
+// map's groups (Start here, Sites, ...) have no address, so they are left out.
+function walkDocs(pages) {
+    pages.forEach((page) => {
+        const address = `${wattplaneDocs.route}/${page.id}`;
+        TRAILS[address] = [
+            ['WattPlane', wattplaneDocs.productPage],
+            ['Docs', wattplaneDocs.route],
+            [page.label, address],
+        ];
+        if (page.under) walkDocs(page.under);
+    });
+}
+wattplaneDocs.groups.forEach((group) => walkDocs(group.pages));
+
 function BreadcrumbSchema() {
     const location = useLocation();
     const path = location.pathname;
 
     if (path === '/') return null;
-    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem), and
-    // so does each WattPlane docs page (the theme's breadcrumbs, as microdata);
-    // tag pages and the 404 page need none. /blog and the docs home keep theirs.
-    if (/^\/blog\/.+/.test(path) || /^\/wattplane\/docs\/.+/.test(path) || path.startsWith('/404')) return null;
+    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem); tag
+    // pages and the 404 page need none. /blog keeps this one. So do the WattPlane
+    // docs: the docs home (Home > WattPlane > Docs) and each page of the docs,
+    // from TRAILS, as the docs' visible breadcrumbs carry no microdata
+    // (src/theme/DocBreadcrumbs). An address under the docs that is not a page
+    // of the map gets none.
+    if (/^\/blog\/.+/.test(path) || path.startsWith('/404')) return null;
+    const trail = TRAILS[path.replace(/\/$/, '')];
+    if (!trail && path.startsWith(`${wattplaneDocs.route}/`)) return null;
 
     const segments = path.split('/').filter(Boolean);
     const items = [
@@ -45,7 +67,6 @@ function BreadcrumbSchema() {
         }
     ];
 
-    const trail = TRAILS[path.replace(/\/$/, '')];
     if (trail) {
         trail.forEach(([name, url], index) => {
             items.push({

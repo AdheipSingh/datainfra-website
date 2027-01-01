@@ -18,6 +18,11 @@ grep -q '<loc>https://baaz.dev/wattplane</loc>' "$B/sitemap.xml" || bad "/wattpl
 # docs page carries it, and no other page does.
 for f in $DOCS; do grep -q '<html[^>]*plugin-id-wattplane' "$f" || bad "no plugin-id-wattplane on $f"; done
 for f in $PAGES; do grep -q '<html[^>]*plugin-id-wattplane' "$f" && bad "plugin-id-wattplane on $f"; done
+# Each docs page has one breadcrumb list, the JSON-LD of src/theme/Root.js, and no microdata.
+for f in $DOCS; do
+  [ "$(grep -o '"@type":"BreadcrumbList"' "$f" | wc -l)" -eq 1 ] || bad "not one BreadcrumbList on $f"
+  grep -q 'itemtype="https://schema.org/BreadcrumbList"' "$f" && bad "breadcrumb microdata on $f"
+done
 PAGES="$PAGES $DOCS"
 
 # Tag pages and the tag index: one robots tag, and it says noindex, follow.

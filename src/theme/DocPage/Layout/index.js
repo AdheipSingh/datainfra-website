@@ -18,8 +18,8 @@ import styles from './styles.module.css';
 // Swizzled (ejected) from @docusaurus/theme-classic 2.4.1 DocPage/Layout, the way
 // src/theme/BlogLayout was. The theme's layout renders no menu of the site's own, so this renders
 // the site's <Navbar />, then, on the WattPlane docs (/wattplane/docs), the WattPlane docs bar
-// (src/wattplane/DocsBar), then the docs as the theme lays them out. The site's footer comes
-// through src/theme/Footer. The rest is the theme's own.
+// (src/wattplane/DocsBar, a navigation landmark of its own), then the docs as the theme lays them
+// out. The site's footer comes through src/theme/Footer. The rest is the theme's own.
 // On the WattPlane docs the docs bar and the docs sit in .wp-docs, and the docs in .wp-docs-page,
 // which src/css/wattplane-docs.css styles.
 export default function DocPageLayout({children}) {
@@ -31,11 +31,7 @@ export default function DocPageLayout({children}) {
       <Navbar />
       <BackToTopButton />
       <div className={clsx(styles.docsArea, isWattplane && 'wp-docs')}>
-        {isWattplane && (
-          <nav aria-label="WattPlane docs">
-            <DocsBar />
-          </nav>
-        )}
+        {isWattplane && <DocsBar />}
         <div className={clsx(styles.docPage, isWattplane && 'wp-docs-page')}>
           {sidebar && (
             <DocPageLayoutSidebar
