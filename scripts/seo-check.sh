@@ -49,8 +49,13 @@ done <<'EOF'
 /blog/archive /blog
 /blog/centralised-control-planes-for-saas-infra-part-2 /blog/centralised-control-planes-for-saas-part-2
 EOF
-echo "## paused pages: a temporary redirect, because the page returns at the same address (spec section 3)"
-chk "$BASE/wattplane" 307 "$BASE/distributed-gpu-compute#power"
+echo "## WattPlane: its page, its docs home and every page of wattplane-docs.map.json"
+chk "$BASE/wattplane" 200
+chk "$BASE/wattplane/" 308 "$BASE/wattplane"
+chk "$BASE/wattplane/docs" 200
+for id in $(node -e 'const m=require(process.argv[1]);const w=p=>p.flatMap(x=>[x.id,...w(x.under||[])]);console.log(m.groups.flatMap(g=>w(g.pages)).join(" "))' "$(cd "$(dirname "$0")/.." && pwd)/wattplane-docs.map.json"); do
+  chk "$BASE/wattplane/docs/$id" 200
+done
 echo "## tag pages stay out of the index"
 curl -s "$BASE/blog/tags/networking" | grep -q 'noindex' && echo "ok   $BASE/blog/tags/networking is noindex" || { echo "FAIL $BASE/blog/tags/networking has no noindex"; fail=1; }
 if [[ "$BASE" == "https://baaz.dev" ]]; then
