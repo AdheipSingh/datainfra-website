@@ -1,0 +1,649 @@
+/* The WattPlane docs (/wattplane/docs), as docs-site/frames/ draws them, in the site's own tokens
+   (--bz-*, src/css/custom.css). Every rule is scoped to these pages: Docusaurus puts the class
+   plugin-id-wattplane on <html> on them and on no other page of the site.
+   Written for @docusaurus/theme-classic 2.4.1. Its CSS module classes end in a hash, so the few
+   rules that need one match the start of the name ([class*='docMainContainer_']).
+   The layout: src/theme/DocPage/Layout renders the site's menu, then .wp-docs: the docs bar
+   (src/wattplane/DocsBar) and .wp-docs-page, the docs as the theme lays them out. */
+
+html.plugin-id-wattplane {
+  --doc-sidebar-width: 248px; /* the sidebar's 216px and the 32px to the page */
+  --wp-toc-width: 208px; /* "On this page": 176px and the 32px to the page */
+}
+
+/* ---------- Layout: the docs keep the width of the site's menu and of the docs bar ---------- */
+
+html.plugin-id-wattplane .wp-docs {
+  background: var(--bz-bg);
+  color: var(--bz-ink-2);
+}
+
+html.plugin-id-wattplane .wp-docs-page {
+  box-sizing: border-box;
+  max-width: var(--bz-container);
+  margin: 0 auto;
+  padding: 0 var(--bz-gutter);
+}
+
+/* The theme's container, row and columns carry side padding of their own. Here the page's edges
+   are the edges of .wp-docs-page, as the docs bar's are. */
+html.plugin-id-wattplane [class*='docMainContainer_'] > .container {
+  max-width: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+html.plugin-id-wattplane [class*='docMainContainer_'] .row {
+  margin: 0;
+}
+html.plugin-id-wattplane [class*='docMainContainer_'] .row > .col {
+  padding: 0;
+  min-width: 0;
+}
+/* The theme gives the article 1rem above and 2rem below with utility classes that cannot be
+   overridden, so the rest of the space is added on the element around it. */
+html.plugin-id-wattplane [class*='docMainContainer_'] {
+  padding-top: 28px;
+  padding-bottom: 56px;
+}
+html.plugin-id-wattplane [class*='docItemContainer_'] {
+  padding: 0;
+}
+
+@media (min-width: 997px) {
+  /* The theme slides the sidebar up under its own navbar, which this site hides. Here the sidebar
+     starts where the docs start, and stays under the site's menu as the page scrolls. */
+  html.plugin-id-wattplane .theme-doc-sidebar-container {
+    margin-top: 0;
+    border-right: 0;
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-container > div {
+    top: var(--ifm-navbar-height);
+    max-height: calc(100vh - var(--ifm-navbar-height));
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-container > div > div {
+    padding-top: 0;
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-container nav.menu {
+    padding: 44px 20px 32px 0;
+  }
+
+  /* The page and "On this page" beside it. */
+  html.plugin-id-wattplane [class*='docMainContainer_'] .row > .col:first-child {
+    flex: 1 1 0;
+    max-width: none !important;
+  }
+  html.plugin-id-wattplane [class*='docMainContainer_'] .row > .col--3 {
+    flex: 0 0 var(--wp-toc-width);
+    max-width: var(--wp-toc-width);
+    padding-left: 40px;
+  }
+}
+
+@media (max-width: 996px) {
+  html.plugin-id-wattplane [class*='docMainContainer_'] {
+    padding-top: 8px;
+    padding-bottom: 40px;
+  }
+}
+
+/* Phone: the side padding of the site's menu and of the docs bar. */
+@media (max-width: 639px) {
+  html.plugin-id-wattplane .wp-docs-page {
+    padding: 0 20px;
+  }
+}
+
+/* ---------- Sidebar ---------- */
+
+html.plugin-id-wattplane .theme-doc-sidebar-menu {
+  font-size: 14px;
+  line-height: 1.3;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list-item:not(:first-child) {
+  margin-top: 2px;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list {
+  margin-top: 0;
+}
+
+/* A group's name is a label, not a link: the theme renders it as an <a> without an address. */
+html.plugin-id-wattplane .theme-doc-sidebar-menu > .menu__list-item.theme-doc-sidebar-item-category-level-1:not(:first-child) {
+  margin-top: 26px;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible,
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible:hover {
+  background: none;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  padding: 0 10px 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--bz-faint);
+  background: none;
+  cursor: default;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-1 > .menu__list {
+  padding-left: 0;
+}
+
+html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list .menu__link {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--bz-quiet);
+  font-weight: 400;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list .menu__link--active {
+  color: var(--bz-ink);
+  font-weight: 500;
+  background: var(--wp-current, rgba(91, 140, 255, 0.14));
+}
+html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list .menu__link:not(.menu__link--active):hover {
+  color: var(--bz-ink);
+  background: var(--bz-accent-wash);
+}
+
+/* A page with a page under it (EV charging site): the lower page is indented. */
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible,
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-2 > .menu__list-item-collapsible:hover {
+  background: none;
+}
+html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-2 > .menu__list {
+  margin-top: 2px;
+  padding-left: 14px;
+}
+
+/* ---------- The theme's menu, on a phone ---------- */
+
+/* On a phone the theme keeps the docs sidebar in its menu, inside its own navbar, which the site
+   hides (custom.css: .navbar). On these pages the navbar is there again, with nothing in it but
+   that menu; the button that opens it stands at the start of the breadcrumbs
+   (src/theme/DocBreadcrumbs). */
+@media (max-width: 996px) {
+  html.plugin-id-wattplane .navbar {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    padding: 0;
+    box-shadow: none;
+    background: none;
+  }
+  html.plugin-id-wattplane .navbar > .navbar__inner {
+    display: none;
+  }
+}
+html.plugin-id-wattplane .navbar-sidebar {
+  background: var(--bz-bg);
+  box-shadow: none;
+  border-right: 1px solid var(--bz-line-2);
+}
+html.plugin-id-wattplane .navbar-sidebar__brand {
+  height: var(--ifm-navbar-height);
+  padding: 0 12px 0 20px;
+  box-shadow: none;
+  border-bottom: 1px solid var(--bz-line);
+}
+/* The theme's logo link: this site gives its navbar no logo, so the link would be empty. */
+html.plugin-id-wattplane .navbar-sidebar__brand > .navbar__brand {
+  display: none;
+}
+html.plugin-id-wattplane .navbar-sidebar__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--bz-quiet);
+}
+html.plugin-id-wattplane .navbar-sidebar__item {
+  padding: 20px 20px 32px 10px;
+}
+html.plugin-id-wattplane .navbar-sidebar__item .theme-doc-sidebar-item-category-level-1 > .menu__list-item-collapsible > .menu__link {
+  padding-top: 0;
+}
+
+/* The button that opens it: 44px, before "Docs". Infima shows it below 997px only. */
+html.plugin-id-wattplane .wp-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+}
+html.plugin-id-wattplane .wp-crumbs > .navbar__toggle {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 0 0 -10px;
+  color: var(--bz-quiet);
+}
+html.plugin-id-wattplane .wp-crumbs > .navbar__toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+/* ---------- Breadcrumbs: "Docs / group / page" ---------- */
+
+html.plugin-id-wattplane .theme-doc-breadcrumbs {
+  margin-bottom: 0;
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs .breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  row-gap: 4px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bz-faint);
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs .breadcrumbs__link {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--bz-faint);
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs a.breadcrumbs__link {
+  color: var(--bz-quiet);
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs a.breadcrumbs__link:hover {
+  color: var(--bz-ink);
+  background: none;
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs .breadcrumbs__item--active .breadcrumbs__link {
+  background: none;
+  color: var(--bz-ink-2);
+}
+html.plugin-id-wattplane .theme-doc-breadcrumbs .breadcrumbs__item:not(:last-child)::after {
+  content: '/';
+  background: none;
+  filter: none;
+  width: auto;
+  height: auto;
+  margin: 0 8px;
+  font-size: 13px;
+  color: var(--bz-faint);
+  opacity: 1;
+}
+
+/* ---------- The page ---------- */
+
+html.plugin-id-wattplane .theme-doc-markdown {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--bz-ink-2);
+}
+/* Only the page's own blocks (direct children), not what a component draws. */
+html.plugin-id-wattplane .theme-doc-markdown > h1,
+html.plugin-id-wattplane .theme-doc-markdown > header > h1 {
+  margin: 0 0 20px;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: var(--bz-ink);
+}
+@media (max-width: 639px) {
+  html.plugin-id-wattplane .theme-doc-markdown > h1,
+  html.plugin-id-wattplane .theme-doc-markdown > header > h1 {
+    font-size: 32px;
+  }
+}
+html.plugin-id-wattplane .theme-doc-markdown > h2 {
+  margin: 44px 0 20px;
+  font-size: 24px;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+  color: var(--bz-ink);
+}
+html.plugin-id-wattplane .theme-doc-markdown > h3 {
+  margin: 32px 0 16px;
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 600;
+  color: var(--bz-ink);
+}
+html.plugin-id-wattplane .theme-doc-markdown > h4 {
+  margin: 24px 0 12px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--bz-ink);
+}
+html.plugin-id-wattplane .theme-doc-markdown > p,
+html.plugin-id-wattplane .theme-doc-markdown > ul,
+html.plugin-id-wattplane .theme-doc-markdown > ol,
+html.plugin-id-wattplane .theme-doc-markdown > blockquote {
+  max-width: 68ch;
+  margin-bottom: 20px;
+}
+html.plugin-id-wattplane .theme-doc-markdown p {
+  font-size: inherit;
+}
+html.plugin-id-wattplane .theme-doc-markdown li + li {
+  margin-top: 6px;
+}
+html.plugin-id-wattplane .theme-doc-markdown strong {
+  color: var(--bz-ink);
+  font-weight: 600;
+}
+/* Links of the page's text: the accent, with a faint underline, as in the blog. */
+html.plugin-id-wattplane .theme-doc-markdown a:not([class]) {
+  color: var(--bz-accent-soft);
+  text-decoration: underline;
+  text-decoration-color: var(--bz-accent-line);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+html.plugin-id-wattplane .theme-doc-markdown a:not([class]):hover,
+html.plugin-id-wattplane .theme-doc-markdown a:not([class]):focus-visible {
+  text-decoration-color: currentColor;
+}
+html.plugin-id-wattplane .theme-doc-markdown :not(pre) > code {
+  padding: 0.12em 0.4em;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ifm-code-background);
+  color: var(--bz-ink);
+  font-size: 0.88em;
+  vertical-align: baseline;
+}
+html.plugin-id-wattplane .theme-doc-markdown a:not([class]) code {
+  color: inherit;
+}
+html.plugin-id-wattplane .theme-doc-markdown blockquote {
+  padding: 0 0 0 20px;
+  border-left: 2px solid var(--bz-line-strong);
+  color: var(--bz-quiet);
+}
+html.plugin-id-wattplane .theme-doc-markdown hr {
+  height: 1px;
+  border: 0;
+  background-color: var(--bz-line);
+}
+
+/* Code: the site's code colors (custom.css, .theme-code-block) in a box with the frame's corner,
+   and a long line scrolls sideways inside it. */
+html.plugin-id-wattplane .theme-code-block {
+  margin-bottom: 20px;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 10px;
+  box-shadow: none;
+  font-size: 13px;
+  line-height: 1.7;
+}
+html.plugin-id-wattplane .theme-code-block pre {
+  font-size: inherit; /* Infima sets 88% here */
+  scrollbar-width: thin;
+}
+html.plugin-id-wattplane .theme-code-block pre > code {
+  padding: 18px 20px;
+}
+
+/* Tables: every table sits in a .wp-table box (src/wattplane/wrapTables.js) and scrolls sideways
+   inside it. */
+html.plugin-id-wattplane .wp-table {
+  margin-bottom: 20px;
+  overflow-x: auto;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 10px;
+  scrollbar-width: thin;
+}
+html.plugin-id-wattplane .wp-table table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+html.plugin-id-wattplane .wp-table tr,
+html.plugin-id-wattplane .wp-table thead tr {
+  border: 0;
+  background: none;
+}
+html.plugin-id-wattplane .wp-table th,
+html.plugin-id-wattplane .wp-table td {
+  padding: 12px 18px;
+  border: 0;
+  border-bottom: 1px solid var(--bz-line);
+  text-align: left;
+  vertical-align: top;
+}
+html.plugin-id-wattplane .wp-table thead th {
+  border-bottom-color: var(--bz-line-2);
+  font-weight: 500;
+  color: var(--bz-quiet);
+  background: var(--bz-panel);
+}
+html.plugin-id-wattplane .wp-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+/* Code in a table: plain, as the frame draws it, and never broken at a hyphen (-database-url). */
+html.plugin-id-wattplane .theme-doc-markdown .wp-table code {
+  padding: 0;
+  background: none;
+  font-size: 13px;
+  color: var(--bz-ink);
+  white-space: nowrap;
+}
+
+/* Diagrams (```mermaid, the Architecture page): on a panel of their own, .wp-diagram
+   (src/wattplane/wrapDiagrams.js). Their colors are in docusaurus.config.js (themeConfig.mermaid).
+   The theme shrinks a diagram to the width of the page, which leaves the words of a wide one too
+   small to read; here a diagram keeps its own size, and one wider than the page scrolls sideways
+   inside its panel, as a table does. A narrower one sits in the middle. */
+html.plugin-id-wattplane .wp-diagram {
+  margin-bottom: 20px;
+  padding: 24px 20px;
+  overflow-x: auto;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 10px;
+  background: var(--bz-panel-deep);
+  scrollbar-width: thin;
+}
+html.plugin-id-wattplane .wp-diagram > .docusaurus-mermaid-container {
+  display: flex;
+  justify-content: center;
+  width: max-content;
+  min-width: 100%;
+  max-width: none;
+  margin: 0;
+}
+html.plugin-id-wattplane .wp-diagram > .docusaurus-mermaid-container > svg {
+  flex: none;
+  max-width: none;
+}
+
+/* ---------- Under the page: "Edit this page", then "Previous" and "Next" ---------- */
+
+html.plugin-id-wattplane .theme-doc-footer {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--bz-line);
+}
+html.plugin-id-wattplane .theme-doc-footer .row {
+  margin: 0;
+}
+html.plugin-id-wattplane .theme-doc-footer .col {
+  padding: 0;
+}
+/* The theme's place for "Last updated", which these pages do not show. */
+html.plugin-id-wattplane .theme-doc-footer .col:empty {
+  display: none;
+}
+html.plugin-id-wattplane .theme-doc-footer-edit-meta-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: var(--bz-quiet);
+  text-decoration: none;
+}
+html.plugin-id-wattplane .theme-doc-footer-edit-meta-row a:hover {
+  color: var(--bz-ink);
+}
+html.plugin-id-wattplane .pagination-nav {
+  margin-top: 20px;
+  gap: 16px;
+}
+html.plugin-id-wattplane .pagination-nav__link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 12px;
+  line-height: 1.4;
+}
+html.plugin-id-wattplane .pagination-nav__link--next {
+  align-items: flex-end;
+}
+html.plugin-id-wattplane .pagination-nav__link:hover {
+  border-color: var(--bz-line-strong);
+  background: var(--bz-panel);
+}
+html.plugin-id-wattplane .pagination-nav__sublabel {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--bz-faint);
+}
+html.plugin-id-wattplane .pagination-nav__label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--bz-ink);
+}
+html.plugin-id-wattplane .pagination-nav__label::before,
+html.plugin-id-wattplane .pagination-nav__label::after {
+  content: none;
+}
+
+/* ---------- On this page ---------- */
+
+/* On a wide screen, beside the page. The theme writes no heading over it: the frame's
+   "On this page" is drawn here, in the words the theme uses on a phone. */
+html.plugin-id-wattplane .theme-doc-toc-desktop {
+  top: calc(var(--ifm-navbar-height) + 44px);
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop::before {
+  content: 'On this page';
+  display: block;
+  padding: 0 0 10px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--bz-faint);
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents {
+  padding: 0;
+  border-left: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents li {
+  margin: 0 0 10px;
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents ul {
+  padding-left: 12px;
+  margin-top: 10px;
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents__link {
+  color: var(--bz-quiet);
+}
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents__link:hover,
+html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents__link--active {
+  color: var(--bz-ink);
+}
+
+/* On a phone, the theme's "On this page", which opens above the page. */
+html.plugin-id-wattplane .theme-doc-toc-mobile {
+  margin: 0 0 8px;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 10px;
+  background: var(--bz-panel);
+}
+html.plugin-id-wattplane .theme-doc-toc-mobile > button {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--bz-ink-2);
+}
+html.plugin-id-wattplane .theme-doc-toc-mobile ul {
+  border-top-color: var(--bz-line);
+  font-size: 14px;
+}
+html.plugin-id-wattplane .theme-doc-toc-mobile .table-of-contents__link {
+  color: var(--bz-quiet);
+}
+
+/* ---------- Light ----------
+   The site is dark only (custom.css has no light tokens, and its theme switch is off). If a
+   light page is ever shown, the docs themselves turn light: these point the tokens they use at
+   light values, inside the docs and the theme's phone menu only. The site's menu, the docs bar
+   and the footer stay as the site draws them. */
+html.plugin-id-wattplane[data-theme='light'] .wp-docs-page,
+html.plugin-id-wattplane[data-theme='light'] .navbar-sidebar {
+  --bz-bg: #ffffff;
+  --bz-panel: #f5f7fa;
+  --bz-panel-deep: #f7f9fc;
+  --bz-panel-hover: #eef2f7;
+  --bz-ink: #0a0e15;
+  --bz-ink-2: #283140;
+  --bz-quiet: #4b5563;
+  --bz-faint: #5f6b7a;
+  --bz-line: rgba(10, 14, 21, 0.09);
+  --bz-line-2: rgba(10, 14, 21, 0.12);
+  --bz-line-3: rgba(10, 14, 21, 0.14);
+  --bz-line-strong: rgba(10, 14, 21, 0.22);
+  --bz-accent: #2f5fd0;
+  --bz-accent-soft: #2a56c6;
+  --bz-accent-line: rgba(42, 86, 198, 0.35);
+  --bz-accent-wash: rgba(47, 95, 208, 0.06);
+  --bz-ok: #0f7a4a;
+  --bz-ok-wash: rgba(15, 122, 74, 0.1);
+  --bz-warn: #9a6200;
+  --bz-warn-wash: rgba(154, 98, 0, 0.1);
+  --bz-violet: #6b47d6;
+  --wp-current: rgba(47, 95, 208, 0.1);
+  --ifm-background-color: var(--bz-bg);
+  --ifm-background-surface-color: var(--bz-panel);
+  --ifm-font-color-base: var(--bz-ink-2);
+  --ifm-color-content: var(--bz-ink-2);
+  --ifm-color-content-secondary: var(--bz-quiet);
+  --ifm-heading-color: var(--bz-ink);
+  --ifm-color-primary: var(--bz-accent);
+  --ifm-link-color: var(--bz-accent-soft);
+  --ifm-link-hover-color: var(--bz-accent-soft);
+  --ifm-code-background: #eef1f5;
+  --ifm-toc-border-color: var(--bz-line);
+  --ifm-hr-border-color: var(--bz-line);
+  --ifm-table-border-color: var(--bz-line-2);
+  --ifm-color-emphasis-300: var(--bz-line-strong);
+  --ifm-menu-color-background-active: var(--bz-panel);
+  --docusaurus-highlighted-code-line-bg: rgba(10, 14, 21, 0.06);
+  background: var(--bz-bg);
+  color: var(--bz-ink-2);
+}
+/* The page's background reaches the edges of the screen, under the docs bar. */
+html.plugin-id-wattplane[data-theme='light'] .wp-docs {
+  background: #ffffff;
+}
+/* The code and the diagrams keep the site's dark colors and panel on a light page: with the theme
+   switch off, the theme draws code with its dark colors whatever the page is (prism.darkTheme), and
+   Mermaid takes one set of colors for both themes. */
+html.plugin-id-wattplane[data-theme='light'] .wp-docs-page .theme-code-block,
+html.plugin-id-wattplane[data-theme='light'] .wp-diagram {
+  --bz-panel-deep: #0b1019;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.08);
+  border-color: transparent;
+  background: #0b1019;
+}
+/* The theme's "Skip to main content" link, shown on focus above the site's dark menu. */
+html.plugin-id-wattplane[data-theme='light'] [class*='skipToContent_'] {
+  color: var(--bz-ink);
+}

@@ -1,0 +1,233 @@
+/* The docs home of WattPlane (/wattplane/docs), as frames/docs-home.html draws it, in the site's
+   tokens (--bz-*, src/css/custom.css). On a light page src/css/wattplane-docs.css points the
+   tokens at light values, so nothing here is set twice.
+   Two or three classes on each rule: the theme styles the headings, paragraphs and links of a
+   docs page, and these must win over it. */
+.home {
+  padding: 8px 0 56px;
+  color: var(--bz-ink-2);
+}
+
+.home .head {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.home .head .title {
+  margin: 0;
+  font-size: 52px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--bz-ink);
+}
+
+.home .head .lead {
+  margin: 0;
+  max-width: 66ch;
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--bz-quiet);
+  text-wrap: pretty;
+}
+
+.home .cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.home .card {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 26px 28px;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 14px;
+  background: var(--bz-panel);
+  color: var(--bz-ink);
+  text-decoration: none;
+}
+
+.home .card:hover {
+  color: var(--bz-ink);
+  text-decoration: none;
+}
+
+.home .card:focus-visible {
+  border-color: var(--bz-line-strong);
+  background: var(--bz-panel-hover);
+}
+
+.home .cardIcon,
+.home .groupIcon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--tone);
+  background: var(--tone-wash);
+}
+
+.home .cardIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+}
+
+.home .cardText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.home .cardTitle {
+  font-size: 21px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.home .cardAbout {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--bz-quiet);
+}
+
+.home .groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 56px;
+  margin-top: 56px;
+}
+
+.home .group {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.home .groupHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.home .groupIcon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+}
+
+.home .groupHead .groupTitle {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: normal;
+  color: var(--bz-ink);
+}
+
+.home .row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 13px 0;
+  border-top: 1px solid var(--bz-line);
+  color: var(--bz-ink);
+  text-decoration: none;
+}
+
+.home .row:hover {
+  color: var(--bz-ink);
+  text-decoration: none;
+}
+
+.home .row:focus-visible .rowTitle {
+  color: var(--bz-accent-soft);
+}
+
+.home .rowTitle {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.home .rowAbout {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--bz-quiet);
+}
+
+.home .help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 32px;
+  margin-top: 72px;
+  padding: 24px 28px;
+  border: 1px solid var(--bz-line-2);
+  border-radius: 14px;
+}
+
+.home .help p {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--bz-ink-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home .card:hover {
+    border-color: var(--bz-line-strong);
+    background: var(--bz-panel-hover);
+  }
+  .home .row:hover .rowTitle {
+    color: var(--bz-accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home .card {
+    transition: background-color 150ms ease, border-color 150ms ease;
+  }
+  .home .rowTitle {
+    transition: color 150ms ease;
+  }
+}
+
+@media (max-width: 996px) {
+  .home .cards,
+  .home .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home .groups {
+    gap: 36px;
+  }
+}
+
+/* Phone, as the site's own headings (custom.css, below 640px). */
+@media (max-width: 639px) {
+  .home {
+    padding-top: 12px;
+  }
+  .home .head .title {
+    font-size: 38px;
+  }
+  .home .head .lead {
+    font-size: 17px;
+  }
+  .home .card {
+    padding: 20px;
+    gap: 14px;
+  }
+  .home .help {
+    margin-top: 56px;
+    padding: 20px;
+  }
+}
