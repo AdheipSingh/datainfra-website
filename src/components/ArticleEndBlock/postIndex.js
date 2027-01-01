@@ -41,6 +41,12 @@ export const POST_INDEX = [
         door: "energy-sites",
     },
     {
+        title: "Why We Built WattPlane: GPU Power Outside the Data Centre",
+        url: "/blog/why-we-built-wattplane",
+        tags: ["gpu", "power-management", "infrastructure", "wattplane"],
+        door: "energy-sites",
+    },
+    {
         title: "How to Calculate if Your Network is Bottlenecking Distributed Training",
         url: "/blog/network-bottleneck-distributed-training",
         tags: ["gpu", "distributed-training", "networking", "performance", "tutorial"],
