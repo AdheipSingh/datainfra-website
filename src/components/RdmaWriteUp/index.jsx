@@ -85,7 +85,7 @@ export default function RdmaWriteUp() {
             <h2>Solution Architecture</h2>
             <h3>Technology Selection: RoCE vs InfiniBand</h3>
             <p>For RDMA, the main options are InfiniBand and RoCE (RDMA over Converged Ethernet). We evaluated both:</p>
-            <div className={styles.tableWrap}>
+            <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Technology Selection: RoCE vs InfiniBand">
                 <table className={styles.table}>
                     <thead>
                         <tr>
@@ -105,13 +105,10 @@ export default function RdmaWriteUp() {
             </div>
             <div className={styles.decision}>
                 <h4>Decision: RoCE v2</h4>
-                <p>
-                    The slight latency penalty is negligible for large gradient payloads.
-                </p>
             </div>
 
             <h3>Hardware Specification</h3>
-            <div className={styles.tableWrap}>
+            <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Hardware Specification">
                 <table className={styles.table}>
                     <thead>
                         <tr>
@@ -149,7 +146,7 @@ export default function RdmaWriteUp() {
                     src="/img/diagram-02-physical-topology.svg"
                     alt="Physical network topology showing separate management and RDMA networks connecting GPU servers"
                     loading="lazy"
-                    width="1000"
+                    width="900"
                     height="600"
                 />
                 <figcaption>Physical Network Topology</figcaption>
@@ -183,8 +180,8 @@ export default function RdmaWriteUp() {
                     src="/img/diagram-03-pod-networking.svg"
                     alt="Pod network architecture diagram showing eth0 for Calico and net1 for RDMA via Multus CNI"
                     loading="lazy"
-                    width="1000"
-                    height="500"
+                    width="900"
+                    height="550"
                 />
                 <figcaption>Pod Network Architecture with Multus CNI</figcaption>
             </figure>
@@ -201,7 +198,7 @@ export default function RdmaWriteUp() {
 
             <h3>Component Stack</h3>
             <p>The complete Kubernetes stack for RDMA-enabled GPU training:</p>
-            <div className={styles.tableWrap}>
+            <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Component Stack">
                 <table className={styles.table}>
                     <thead>
                         <tr>
@@ -221,7 +218,7 @@ export default function RdmaWriteUp() {
             </div>
 
             <h3>SR-IOV vs Host-Device: A Critical Decision</h3>
-            <div className={styles.tableWrap}>
+            <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="SR-IOV vs Host-Device: A Critical Decision">
                 <table className={styles.table}>
                     <thead>
                         <tr>
@@ -264,8 +261,8 @@ export default function RdmaWriteUp() {
                     src="/img/diagram-04-training-stack.svg"
                     alt="Distributed training stack diagram showing Kubeflow Training Operator, PyTorchJob, and KAI Scheduler integration"
                     loading="lazy"
-                    width="1000"
-                    height="600"
+                    width="900"
+                    height="650"
                 />
                 <figcaption>Distributed Training Stack</figcaption>
             </figure>

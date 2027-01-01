@@ -5,8 +5,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "start": "docusaurus start",
-    "prebuild": "node scripts/client-check.mjs && node scripts/blog-tags-check.mjs",
-    "build": "docusaurus build",
+    "prebuild": "node scripts/client-check.mjs && node scripts/blog-check.mjs",
+    "build": "WEBPACK_URL_LOADER_LIMIT=0 docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",
@@ -28,8 +28,7 @@
     "react-dom": "^17.0.2"
   },
   "devDependencies": {
-    "@docusaurus/module-type-aliases": "2.4.1",
-    "docusaurus": "^1.14.7"
+    "@docusaurus/module-type-aliases": "2.4.1"
   },
   "browserslist": {
     "production": [

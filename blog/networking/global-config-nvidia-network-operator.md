@@ -5,7 +5,7 @@ slug: global-config-nvidia-network-operator
 authors: [Adheip Singh]
 date: 2026-04-06T10:00
 tags: [gpu, kubernetes, networking, rdma, open-source]
-image: /img/blog/global-config-nvidia-network-operator.svg
+image: /img/blog/global-config-nvidia-network-operator.png
 ---
 
 If you've ever written a `NicClusterPolicy` manifest for the NVIDIA Network Operator, you know the pain: the same `repository`, `version`, and `imagePullSecrets` copied and pasted across every single sub-component. OFED driver, RDMA shared device plugin, SR-IOV device plugin, Multus, CNI plugins, IPAM plugin, NV-IPAM - each one needs its own `repository: nvcr.io/nvidia/mellanox` and `version: network-operator-v25.7.0`. Change the version during an upgrade, and you're editing 8+ places in the same YAML. Miss one, and you get a partially upgraded cluster with mismatched component versions.
@@ -155,21 +155,17 @@ If you're running NVIDIA Network Operator on GPU clusters - whether for RDMA, GP
 
 **Secret management.** Teams using NGC or private registry authentication only need to reference their imagePullSecret once. No more debugging why one component can't pull its image while others work fine - it was always a missing secret reference on one of the eight component blocks.
 
-At [BaaZ](https://baaz.dev/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
+At [BaaZ](/networking), we deploy and operate the Network Operator on production GPU clusters for clients running distributed training and inference workloads. This change came directly from that operational experience - we got tired of writing the same three fields eight times in every cluster deployment.
 
-## Frequently Asked Questions
+## Compatibility and precedence
 
-**Does globalConfig work with existing NicClusterPolicy manifests?**
-Yes. The change is fully backward-compatible. Existing manifests with per-component `repository`, `version`, and `imagePullSecrets` continue to work exactly as before. `globalConfig` is purely additive - you can adopt it incrementally.
+**Existing manifests keep working.** The change is fully backward-compatible. Existing manifests with per-component `repository`, `version`, and `imagePullSecrets` continue to work exactly as before. `globalConfig` is purely additive - you can adopt it incrementally.
 
-**What happens if I set both globalConfig and component-level values?**
-Component-level values always win. The global config only fills in fields that the component leaves empty. This means you can set a global default and override specific components that need a different registry or version.
+**Component-level values win.** The global config only fills in fields that the component leaves empty. This means you can set a global default and override specific components that need a different registry or version.
 
-**What if I forget to set repository or version in both places?**
-The webhook validator and state renderers both catch this. If the effective repository or version is empty after applying global config inheritance, the resource is rejected at admission time or the renderer returns an error before producing any manifests. You won't end up with half-deployed components.
+**Missing values are caught.** The webhook validator and the state renderers both check for them. If the effective repository or version is empty after applying global config inheritance, the resource is rejected at admission time or the renderer returns an error before producing any manifests. You won't end up with half-deployed components.
 
-**Does this affect Helm-based deployments?**
-The Helm chart will need to be updated to expose `globalConfig` as a values parameter. Until then, you can use it when creating the `NicClusterPolicy` CR directly via kubectl.
+**Helm deployments.** The Helm chart will need to be updated to expose `globalConfig` as a values parameter. Until then, you can use it when creating the `NicClusterPolicy` CR directly via kubectl.
 
 ## Related
 

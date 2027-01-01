@@ -1,0 +1,27 @@
+/* The 404 page on the dark tokens: Docusaurus's heading and two paragraphs
+   in a centered column, as before. The heading is .bz-h1. */
+
+.main {
+    padding: 96px 0;
+}
+
+.column {
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.main .text {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+@media (max-width: 639px) {
+    .main {
+        padding: 56px 0 72px;
+    }
+}

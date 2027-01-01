@@ -3,6 +3,8 @@ import BlogPostItem from "@theme-original/BlogPostItem"
 import ArticleEndBlock from "@site/src/components/ArticleEndBlock"
 import Head from "@docusaurus/Head"
 import { useBlogPost } from "@docusaurus/theme-common/internal"
+import useDocusaurusContext from "@docusaurus/useDocusaurusContext"
+import styles from "./styles.module.css"
 
 // Tags whose posts should be excluded from search indexing.
 // Empty since 2026-09: the legacy SaaS/control-plane posts are full
@@ -18,54 +20,73 @@ function hasNoindexTag(tags) {
     })
 }
 
+const SITE = "https://baaz.dev"
+// The home page's Organization block and the /about Person block.
+const ORGANIZATION_ID = `${SITE}/#organization`
+const FOUNDER_ID = `${SITE}/#founder`
+const FOUNDER_URL = `${SITE}/about`
+const absolute = (path) => (/^https?:\/\//.test(path) ? path : `${SITE}/${String(path).replace(/^\//, "")}`)
+
+// BlogPosting and BreadcrumbList markup, on the post's own page only: list
+// and tag pages render every post through this component too, and must not
+// claim to be each post.
 function BlogPostStructuredData() {
-    let metadata = null
+    const { siteConfig } = useDocusaurusContext()
+    const { metadata, isBlogPostPage } = useBlogPost()
+    if (!isBlogPostPage || !metadata) return null
 
-    try {
-        const blogPost = useBlogPost()
-        metadata = blogPost?.metadata
-    } catch (e) {
-        // Hook not available in list view, skip structured data
-        return null
-    }
-
-    if (!metadata) return null
-
-    const { title, description, date, authors, permalink, tags } = metadata
+    const { title, description, date, authors, permalink, tags, frontMatter = {} } = metadata
 
     const noindex = hasNoindexTag(tags)
+    const url = `${SITE}${permalink}`
+    // `updated` is an optional front matter date for a post revised later.
+    const dateModified = frontMatter.updated ? new Date(frontMatter.updated).toISOString() : date
 
     const structuredData = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
         "headline": title,
         "description": description,
+        "image": absolute(frontMatter.image || siteConfig.themeConfig.image),
         "datePublished": date,
-        "dateModified": date,
-        "url": `https://baaz.dev${permalink}`,
+        "dateModified": dateModified,
+        "url": url,
         "author": authors && authors.length > 0 ? {
             "@type": "Person",
+            // The founder's author entry points at the Person block on /about.
+            ...(authors[0].url === FOUNDER_URL && { "@id": FOUNDER_ID }),
             "name": authors[0].name || "BaaZ",
-            "url": authors[0].url || "https://baaz.dev"
+            "url": authors[0].url || SITE
         } : {
             "@type": "Organization",
+            "@id": ORGANIZATION_ID,
             "name": "BaaZ",
-            "url": "https://baaz.dev"
+            "url": SITE
         },
         "publisher": {
             "@type": "Organization",
+            "@id": ORGANIZATION_ID,
             "name": "BaaZ",
-            "url": "https://baaz.dev",
+            "url": SITE,
             "logo": {
                 "@type": "ImageObject",
-                "url": "https://baaz.dev/img/logo-vector.png"
+                "url": `${SITE}/img/logo-square.png`
             }
         },
         "mainEntityOfPage": {
             "@type": "WebPage",
-            "@id": `https://baaz.dev${permalink}`
-        },
-        "keywords": "GPU infrastructure, AI infrastructure, GPU consulting, distributed training, Kubernetes GPU"
+            "@id": url
+        }
+    }
+
+    const breadcrumb = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "Home", "item": SITE },
+            { "@type": "ListItem", "position": 2, "name": "Blog", "item": `${SITE}/blog` },
+            { "@type": "ListItem", "position": 3, "name": title, "item": url },
+        ],
     }
 
     return (
@@ -77,6 +98,9 @@ function BlogPostStructuredData() {
                     {JSON.stringify(structuredData)}
                 </script>
             )}
+            <script type="application/ld+json">
+                {JSON.stringify(breadcrumb)}
+            </script>
         </Head>
     )
 }
@@ -102,7 +126,7 @@ function PostEndBlock() {
     )
 
     return (
-        <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 16px 48px" }}>
+        <div className={styles.endBlock}>
             <ArticleEndBlock tags={tags} currentUrl={metadata.permalink} />
         </div>
     )

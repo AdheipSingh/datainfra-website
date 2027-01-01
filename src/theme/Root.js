@@ -5,9 +5,11 @@ import {useLocation} from '@docusaurus/router';
 // Breadcrumb names for page segments, matching the breadcrumbs shown on
 // the pages. Segments not listed fall back to title-cased slugs.
 const SEGMENT_NAMES = {
+    'services': 'Services',
     'networking': 'Networking',
     'distributed-gpu-compute': 'Distributed GPU compute',
     'open-source': 'Open source',
+    'partners': 'Partners',
     'about': 'About',
     'contact': 'Contact',
     'blog': 'Blog',
@@ -27,6 +29,9 @@ function BreadcrumbSchema() {
     const path = location.pathname;
 
     if (path === '/') return null;
+    // Blog posts carry their own BreadcrumbList (src/theme/BlogPostItem); tag
+    // pages and the 404 page need none. /blog itself keeps its trail.
+    if (/^\/blog\/.+/.test(path) || path.startsWith('/404')) return null;
 
     const segments = path.split('/').filter(Boolean);
     const items = [

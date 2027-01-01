@@ -1,0 +1,189 @@
+/* /partners, from the Partners artboard of the design canvas. Colors come
+   from the --bz-* tokens, except the logo plate and the area labels, which
+   are as drawn. Phone is below 640px. */
+
+/* ---- Opening ---- */
+.opening {
+    padding: 104px 0 56px;
+}
+
+.openingInner {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.lead.lead {
+    max-width: 58ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+
+/* ---- The partners ---- */
+.listSection {
+    padding: 0 0 80px;
+}
+
+.list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+}
+
+.partner {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 32px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+
+.area.area {
+    color: #8690A2;
+}
+
+/* The logos are dark marks, so each sits on a light plate. */
+.plate {
+    align-self: flex-start;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    max-width: 100%;
+    height: 76px;
+    margin: 0;
+    padding: 0 24px;
+    border-radius: 10px;
+    background: #F4F6F9;
+}
+
+/* Forced colors would turn the plate black and hide the dark logos, which
+   are the only content of each h2. */
+@media (forced-colors: active) {
+    .plate {
+        forced-color-adjust: none;
+        background: #F4F6F9;
+    }
+}
+
+/* In a narrow card the width can shrink below the logo's own; contain keeps
+   its shape instead of squashing it. */
+.logo {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: left center;
+}
+
+.body {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+}
+
+.lead2 {
+    margin: 0;
+    padding-top: 14px;
+    border-top: 1px solid var(--bz-line);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--bz-ink-2);
+}
+
+/* The lead's name links to their LinkedIn profile. The color is repeated
+   under :hover so the global a:hover rule never changes it on touch. */
+.leadLink,
+.leadLink:hover {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.3);
+    text-underline-offset: 3px;
+}
+.leadLink:focus-visible {
+    color: var(--bz-ink);
+    text-decoration-color: currentColor;
+}
+
+.visit.visit {
+    align-self: flex-start;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: 10px;
+}
+
+/* ---- Partner with us ---- */
+.joinSection {
+    padding: 0 0 96px;
+}
+
+.join {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 48px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+}
+
+.joinText {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.joinTitle {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.joinLine {
+    margin: 0;
+    max-width: 56ch;
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .leadLink.leadLink:hover {
+        color: var(--bz-ink);
+        text-decoration-color: currentColor;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .leadLink {
+        transition: color 150ms ease, text-decoration-color 150ms ease;
+    }
+}
+
+@media (max-width: 639px) {
+    .opening {
+        padding: 72px 0 40px;
+    }
+    .list {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .partner {
+        padding: 24px;
+    }
+    .plate {
+        padding: 0 16px;
+    }
+    .join {
+        padding: 32px 24px;
+    }
+    .joinTitle {
+        font-size: 26px;
+    }
+}

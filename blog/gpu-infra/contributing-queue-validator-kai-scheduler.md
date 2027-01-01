@@ -1,16 +1,18 @@
 ---
 title: "Contributing a Queue Validator to the KAI Scheduler"
-description: "How we contributed a validating admission webhook to NVIDIA's KAI Scheduler that enforces parent-child queue quota consistency - preventing resource overcommit, unsafe deletions, and quota drift in hierarchical GPU scheduling."
+description: "A validating admission webhook we contributed to the KAI Scheduler. It keeps parent and child queue quotas consistent and blocks overcommit and unsafe deletes."
 slug: contributing-queue-validator-kai-scheduler
 authors: [Adheip Singh]
+date: 2026-04-06T05:06:11
 tags: [gpu, kubernetes, kai-scheduler, open-source, networking]
+image: /img/blog/contributing-queue-validator-kai-scheduler.png
 ---
 
 If you run GPU workloads on Kubernetes at any meaningful scale, you've probably hit a point where the default scheduler isn't enough. Fractional GPU requests, quota enforcement, gang scheduling, preemption - none of that comes out of the box. That's the gap [KAI Scheduler](https://github.com/kai-scheduler/KAI-Scheduler) fills.
 
 KAI Scheduler is NVIDIA's open-source Kubernetes-native GPU scheduler, originally built inside the Run:ai platform and released under the Apache 2.0 license in April 2025. It's now a CNCF Sandbox project with over 1,200 GitHub stars, and it's quickly becoming the go-to scheduler for teams running AI workloads on Kubernetes - whether on-prem, colo, or cloud.
 
-At [BaaZ](https://baaz.dev), we work with KAI Scheduler in production GPU clusters. We recently contributed a **queue validation webhook** ([PR #857](https://github.com/kai-scheduler/KAI-Scheduler/pull/857)) that prevents a class of misconfiguration bugs in hierarchical queue setups. This post explains the problem, the fix, and why it matters for anyone operating multi-tenant GPU infrastructure.
+At [BaaZ](/), we work with KAI Scheduler in production GPU clusters. We recently contributed a **queue validation webhook** ([PR #857](https://github.com/kai-scheduler/KAI-Scheduler/pull/857)) that prevents a class of misconfiguration bugs in hierarchical queue setups. This post explains the problem, the fix, and why it matters for anyone operating multi-tenant GPU infrastructure.
 
 <!-- truncate -->
 

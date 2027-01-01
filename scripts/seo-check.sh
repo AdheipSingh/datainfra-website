@@ -15,14 +15,18 @@ chk "$BASE/demo/" 301 "$BASE/contact"
 chk "$BASE/about/" 308 "$BASE/about"
 chk "$BASE/about" 200
 chk "$BASE/networking" 200
+chk "$BASE/services" 200
 chk "$BASE/distributed-gpu-compute" 200
 chk "$BASE/case-studies/rdma-kubernetes" 200
 chk "$BASE/open-source" 200
+chk "$BASE/partners" 200
 chk "$BASE/contact" 200
 chk "$BASE/blog" 200
 chk "$BASE/blog/rss.xml" 200
 chk "$BASE/blog/atom.xml" 200
+chk "$BASE/blog/why-we-built-wattplane" 200
 chk "$BASE/robots.txt" 200
+chk "$BASE/llms.txt" 200
 chk "$BASE/sitemap.xml" 200
 chk "$BASE/no-such-page-xyz" 404
 chk "$BASE/docs/developer-documentation" 404
@@ -31,19 +35,23 @@ while read -r from to; do
   chk "$BASE$from" 301 "$BASE$to"
   chk "$BASE$from/" 301 "$BASE$to"
 done <<'EOF'
-/services /networking
 /services/ai-factory /networking#layers
 /services/distributed-training /networking#traffic
 /services/gpu-networking /networking
 /services/gpu-kubernetes /networking#layers
 /services/gpu-monitoring /networking
-/case-studies /networking#open-source
+/case-studies /case-studies/rdma-kubernetes
 /audit /networking#audit
-/partners /about#partners
 /solutions /distributed-gpu-compute
 /solutions/distributed-gpu-compute-energy-sites /distributed-gpu-compute
 /energy /distributed-gpu-compute
+/blog/archive /blog
+/blog/centralised-control-planes-for-saas-infra-part-2 /blog/centralised-control-planes-for-saas-part-2
 EOF
+echo "## paused pages: a temporary redirect, because the page returns at the same address (spec section 3)"
+chk "$BASE/wattplane" 307 "$BASE/distributed-gpu-compute#power"
+echo "## tag pages stay out of the index"
+curl -s "$BASE/blog/tags/networking" | grep -q 'noindex' && echo "ok   $BASE/blog/tags/networking is noindex" || { echo "FAIL $BASE/blog/tags/networking has no noindex"; fail=1; }
 if [[ "$BASE" == "https://baaz.dev" ]]; then
   chk "http://baaz.dev/" "301|308" "https://baaz.dev/"
   chk "https://www.baaz.dev/" "301|308" "https://baaz.dev/"

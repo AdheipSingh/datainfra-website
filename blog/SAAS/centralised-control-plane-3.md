@@ -1,16 +1,17 @@
 ---
 slug: centralised-control-planes-for-saas-part-3
 title: "Centralised Control Planes for SaaS - Part 3: Logical and Physical Models"
+description: "The logical and physical models in a SaaS control plane, and how organizations, workspaces, plans and applications map to data planes."
 url: centralised-control-planes-for-saas-part-3
 authors: [Adheip Singh]
-tags: [SAAS, control-planes, energy-sites]
+date: 2023-09-03T18:09:35
+tags: [SAAS, control-planes, archive]
+image: /img/blog/centralised-control-planes-for-saas-part-3.png
 ---
 
-:::info Looking for GPU Infrastructure?
-BaaZ now specializes in GPU infrastructure consulting for AI. [See our GPU infrastructure services →](/networking)
-:::
+*In our previous post, "[Centralised Control Planes for SaaS - Part 2](/blog/centralised-control-planes-for-saas-part-2)," we discussed about the approaches to build a stateless control plane and how to handle async communication b/w the data planes and cloud provider. In this instalment we take dive into the physical and logical models in a SaaS control planes.*
 
-*In our previous post, "[Centralised Control Planes for SaaS - Part 2](https://baaz.dev/blog/centralised-control-planes-for-saas-infra-part-2)," we discussed about the approaches to build a stateless control plane and how to handle async communication b/w the data planes and cloud provider. In this instalment we take dive into the physical and logical models in a SaaS control planes.*
+<!--truncate-->
 
 ## Introduction
 
@@ -41,7 +42,7 @@ The physical model, deals with the tangible, real-world bindings to the underlyi
 :::note
 This diagram displays mapping between the logical and physical terminologies.
 :::
-![image](../../static/img/LogicalPhysical.png)
+![The logical model (organization, plan, workspaces, applications) mapped to the physical model (customer, SaaS type, tenants, applications)](../../static/img/LogicalPhysical.png)
 
 -------------------------------------------------------------------------------------------
 
@@ -54,7 +55,7 @@ Here we understand the relation between each of the components described within 
 - Organisation onboarded is a customer for the SaaS Provider.
 - Organisation can consists of a single workspace or multiple workspace.
 
-![image](../../static/img/orgwsapp.png)
+![An organization mapped to one workspace and application, and to many](../../static/img/orgwsapp.png)
 
 -------------------------------------------------------------------------------------------
 
@@ -65,7 +66,7 @@ Here we understand the relation between each of the components described within 
 - Organisation onboarded have a SaaS Tier associated with them.
 - Each tier is mapped to a SaaS Type.
 
-![image](../../static/img/tiersaas.png)
+![Tiers mapped to SaaS types: free and startup to shared, business to dedicated, enterprise to private](../../static/img/tiersaas.png)
 
 -------------------------------------------------------------------------------------------
 
@@ -75,7 +76,7 @@ Here we understand the relation between each of the components described within 
 :::note
 SaaS Type is a conceptual model. Each SaaS Type has a physical mapping ie data planes. Data Planes as an abstraction consist of network, storage and kubernetes.
 :::
-![image](../../static/img/saasdp.png)
+![SaaS types mapped to data planes: shared, dedicated and bring your own](../../static/img/saasdp.png)
 
 -------------------------------------------------------------------------------------------
 
@@ -84,7 +85,7 @@ SaaS Type is a conceptual model. Each SaaS Type has a physical mapping ie data p
 - The logical entities is metadata stored in the database.
 - For each entity stored a physical entity is created. 
 
-![image](../../static/img/e2eflow.png)
+![End-to-end example: an organization on the startup tier, with two workspaces, mapped to two tenants on a shared data plane](../../static/img/e2eflow.png)
 
 -------------------------------------------------------------------------------------------
 

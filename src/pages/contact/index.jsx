@@ -1,4 +1,5 @@
 import React from "react"
+import clsx from "clsx"
 import Layout from "@theme/Layout"
 import { Navbar } from "@site/src/components/Layout"
 import styles from "./styles.module.css"
@@ -6,56 +7,50 @@ import styles from "./styles.module.css"
 export default function Contact() {
     return (
         <Layout
-            title="Contact Us"
-            description="Get in touch with BaaZ for GPU infrastructure consulting. Schedule a free call to discuss your GPU cluster, distributed training, or AI infrastructure challenges."
+            title="Contact Our GPU Infrastructure Engineers"
+            description="Contact BaaZ about GPU clusters in racks or GPU compute at energy sites. One line about the deployment is enough to start."
         >
             <Navbar />
             <main className={styles.main}>
                 <section className={styles.section}>
                     <div className={styles.sectionContent}>
                         <div className={styles.contactHeader}>
-                            <h1 className={styles.pageTitle}>Let's Talk</h1>
-                            <p className={styles.leadText}>
-                                If you're dealing with GPU infrastructure challenges - utilization,
-                                performance, reliability, or building something new - we should
-                                talk.
-                            </p>
-                            <p className={styles.subText}>
+                            <h1 className="bz-h1">Let's talk.</h1>
+                            <p className={clsx("bz-lead", styles.leadText)}>
                                 No sales pitch. Just a conversation about what you're trying to
                                 do and whether we can help.
                             </p>
                         </div>
 
                         <p className={styles.formLine}>
-                            Tell us which it is: a cluster's network, or compute at sites. One line about the deployment is enough.
+                            Tell us which it is: GPU clusters in racks, or GPU compute at energy sites. One line about the deployment is enough.
                         </p>
 
-                        {/* Cal.com Embed */}
+                        {/* Cal.com Embed, in its dark theme */}
                         <div className={styles.calEmbed}>
                             <iframe
-                                src="https://cal.com/baazhq?embed=true&theme=light"
+                                className={styles.calFrame}
+                                src="https://cal.com/baazhq?embed=true&theme=dark"
                                 width="100%"
                                 height="700"
                                 frameBorder="0"
                                 title="Schedule a call with BaaZ"
-                                style={{
-                                    border: "none",
-                                    borderRadius: "8px",
-                                }}
                             />
                         </div>
 
                         {/* Alternative Contact */}
                         <div className={styles.altContact}>
-                            <h3 className={styles.altTitle}>Other Ways to Reach Us</h3>
+                            <h2 className="bz-h3">Other ways to reach us</h2>
                             <div className={styles.contactLinks}>
                                 <a
                                     href="https://linkedin.com/company/baazhq"
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className={styles.contactLink}
+                                    className={clsx("bz-btn bz-btn--ghost", styles.contactLink)}
                                 >
                                     <svg
+                                        className={styles.contactIcon}
+                                        aria-hidden="true"
                                         width="24"
                                         height="24"
                                         viewBox="0 0 24 24"

@@ -1,11 +1,12 @@
 ---
 slug: gpu-to-gpu-communication-across-nodes
 title: "GPU-to-GPU Communication Across Nodes: What Actually Works"
-description: A practical guide to NVLink, NVSwitch, InfiniBand, RoCE, and GPUDirect for multi-node GPU clusters. Cut through the jargon and understand what hardware and software you actually need for distributed training.
+description: "A practical guide to NVLink, NVSwitch, InfiniBand, RoCE and GPUDirect: the hardware and software a multi-node GPU cluster needs for distributed training."
 url: gpu-to-gpu-communication-across-nodes
 authors: [Adheip Singh]
 date: 2026-01-18T10:00
 tags: [gpu, infrastructure, networking, distributed-training, nvlink, infiniband, rdma]
+image: /img/blog/gpu-to-gpu-communication-across-nodes.png
 ---
 
 If you're building a multi-node GPU cluster for distributed training, you've probably run into a confusing mess of terminology - NVLink, NVSwitch, InfiniBand, RoCE, GPUDirect. Half the blog posts out there mix these up, and vendor documentation assumes you already know what you're doing.

@@ -1,11 +1,15 @@
 {
     "cleanUrls": true,
     "trailingSlash": false,
+    "headers": [
+        {
+            "source": "/assets/(.*)",
+            "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+        }
+    ],
     "redirects": [
         { "source": "/demo", "destination": "/contact", "statusCode": 301 },
         { "source": "/demo/", "destination": "/contact", "statusCode": 301 },
-        { "source": "/services", "destination": "/networking", "statusCode": 301 },
-        { "source": "/services/", "destination": "/networking", "statusCode": 301 },
         { "source": "/services/ai-factory", "destination": "/networking#layers", "statusCode": 301 },
         { "source": "/services/ai-factory/", "destination": "/networking#layers", "statusCode": 301 },
         { "source": "/services/distributed-training", "destination": "/networking#traffic", "statusCode": 301 },
@@ -16,18 +20,22 @@
         { "source": "/services/gpu-kubernetes/", "destination": "/networking#layers", "statusCode": 301 },
         { "source": "/services/gpu-monitoring", "destination": "/networking", "statusCode": 301 },
         { "source": "/services/gpu-monitoring/", "destination": "/networking", "statusCode": 301 },
-        { "source": "/case-studies", "destination": "/networking#open-source", "statusCode": 301 },
-        { "source": "/case-studies/", "destination": "/networking#open-source", "statusCode": 301 },
+        { "source": "/case-studies", "destination": "/case-studies/rdma-kubernetes", "statusCode": 301 },
+        { "source": "/case-studies/", "destination": "/case-studies/rdma-kubernetes", "statusCode": 301 },
         { "source": "/audit", "destination": "/networking#audit", "statusCode": 301 },
         { "source": "/audit/", "destination": "/networking#audit", "statusCode": 301 },
-        { "source": "/partners", "destination": "/about#partners", "statusCode": 301 },
-        { "source": "/partners/", "destination": "/about#partners", "statusCode": 301 },
         { "source": "/solutions", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/solutions/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/solutions/distributed-gpu-compute-energy-sites", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/solutions/distributed-gpu-compute-energy-sites/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy", "destination": "/distributed-gpu-compute", "statusCode": 301 },
         { "source": "/energy/", "destination": "/distributed-gpu-compute", "statusCode": 301 },
+        { "source": "/wattplane", "destination": "/distributed-gpu-compute#power", "statusCode": 307 },
+        { "source": "/wattplane/", "destination": "/distributed-gpu-compute#power", "statusCode": 307 },
+        { "source": "/blog/archive", "destination": "/blog", "statusCode": 301 },
+        { "source": "/blog/archive/", "destination": "/blog", "statusCode": 301 },
+        { "source": "/blog/centralised-control-planes-for-saas-infra-part-2", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
+        { "source": "/blog/centralised-control-planes-for-saas-infra-part-2/", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
         {
             "source": "/:path*",
             "has": [{ "type": "host", "value": "www.baaz.dev" }],

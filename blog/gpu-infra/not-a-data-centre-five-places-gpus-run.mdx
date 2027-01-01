@@ -1,0 +1,130 @@
+---
+slug: not-a-data-centre-five-places-gpus-run
+title: "Not a Data Centre: Five Places GPUs Run"
+description: "What sets the GPU power limit in five places GPUs run: a data centre rack, an office closet, a stadium, an EV charging site and a solar and battery site."
+authors: [Adheip Singh]
+tags: [gpu, power-management, energy-sites, infrastructure]
+image: /img/blog/not-a-data-centre-five-places-gpus-run.png
+date: 2027-01-01
+---
+
+import ThemedImage from '@theme/ThemedImage';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+
+export const Picture = ({name, height, alt}) => (
+  <ThemedImage
+    alt={alt}
+    width="760"
+    height={height}
+    loading="lazy"
+    style={{width: '100%', height: 'auto'}}
+    sources={{
+      light: useBaseUrl(`/img/blog/not-a-data-centre/${name}-light.svg`),
+      dark: useBaseUrl(`/img/blog/not-a-data-centre/${name}-dark.svg`),
+    }}
+  />
+);
+
+I have worked on GPUs in data centres, and there you hardly think about power. The rack is sold with a fixed number of kilowatts and the facility takes care of everything behind it. Tuning GPU power comes late, once the cluster is stable. For me it was always something like a day-four job.
+
+Outside a data centre it is the first thing you run into. On one job we would literally carry machines with RTX 6000 GPUs into a cricket stadium and plug them in. On other projects the GPUs went into an office IT room. Lately I have been working on sites that run on solar panels and a battery. Each time, before anything else, we had to find out how much power the place could give us.
+
+Below are five places where GPUs run today, and what decides the power limit in each of them. The data centre rack is on the list mostly so that the other four have something to be compared with.
+
+<!-- truncate -->
+
+## Five places, two kinds of limit
+
+By limit I mean the most power the GPUs and their servers are allowed to draw at any moment. In the first three places that is a single number and it stays where it is. In the last two it keeps changing through the day.
+
+<Picture name="five-places" height="268" alt="Five places GPUs run. The limit is fixed in a data centre rack, a room or closet and a temporary venue. It moves at an EV charging site and a solar and battery site." />
+
+| Place | What sets the limit | Does it move? |
+| --- | --- | --- |
+| Data centre rack | The power the rack is given | No |
+| Room or closet | The breaker on the wall circuit | No |
+| Temporary venue | The feed you are given for the event | No |
+| EV charging site | The grid connection, less what the chargers draw | All day |
+| Solar and battery site | What the sun gives now, and what the battery can give and still last the night | All day |
+
+In the first three you can set a cap by hand once and forget about it. In the last two that does not work. Whatever number you pick is too low for most of the day, or too high for some of it.
+
+## 1. Data centre rack
+
+This is the easy one. The rack comes with a set amount of power, it is written in the contract, and the utility feed, the backup and the cooling are somebody else’s job. The number is the same in the middle of the night as in the afternoon.
+
+<Picture name="data-centre-rack" height="336" alt="Data centre rack: power comes from the building, the rack's power sets the limit, and the limit is flat all day." />
+
+That is also why nobody looks at GPU power early on. If the servers fit under the rack’s number on the day you install them, they fit every day after that. It usually comes up again only when someone wants to squeeze more GPUs into the same rack.
+
+## 2. Room or closet
+
+An office IT room, a lab, sometimes just a closet with a lock on it. The power here is an ordinary wall circuit, and the breaker on that circuit is your limit.
+
+You can work the number out yourself. It is amps times volts, and then you only use part of it, because a breaker is not meant to sit at its full rating for hours. In North America the electrical code allows 80% for a load that runs three hours or more, and that is a sensible margin anywhere. A 16 A circuit at 230 V then gives you 16 × 230 × 0.8 = 2,944 W. Call it 2.9 kW for the servers and everything inside them.
+
+<Picture name="room-or-closet" height="336" alt="Room or closet: the breaker sets the limit. 16 A times 230 V times 80% is 2.9 kW, flat all day, under the breaker's own rating of 3.7 kW." />
+
+That is not much, and there is no give in it. Go over and the breaker trips, and everything on that circuit goes down with it. On jobs like this we were handed a fixed amount of power and a number of GPUs to fit into it. That is when I first wrote scripts to cap the power of each GPU. They did nothing more than that, but it was enough to make the GPUs fit.
+
+## 3. Temporary venue
+
+A stadium, an exhibition hall, a broadcast compound. The GPUs come in with the crew, run for as long as the event lasts and go home again. For power you get what the venue gives you. That is a feed from one of its distribution boards, or sometimes a generator.
+
+The sum is the same as for the room, only with a bigger breaker. A 32 A three-phase feed at 400 V, with the same 80%, works out to 1.732 × 400 × 32 × 0.8 = 17.7 kW.
+
+<Picture name="temporary-venue" height="336" alt="Temporary venue: the feed you are given sets the limit, 17.7 kW for a 32 A three-phase feed, from the day the GPUs arrive to the day they leave." />
+
+What is different is the pressure. If a breaker trips in an office, you lose an afternoon. If it trips in the middle of a live event, there is no second go.
+
+## 4. EV charging site
+
+A charging site has a grid connection sized for the chargers at their busiest. The rest of the time most of that capacity just sits there. GPUs on the same connection can use what the chargers are not using, but they have to hand it back as soon as a car plugs in.
+
+That means the limit is no longer one number. It is the size of the connection minus whatever the chargers are pulling at that moment, and that changes all day.
+
+I wanted to know how much is really left over, so I looked at a public dataset: the smart meter of an apartment garage in Trondheim, Norway, read every hour for thirteen months. The busiest hour in that whole period was 28.95 kW. The average over the whole period was 3.0 kW, about a tenth of that. Even on the busiest day, 8 October 2019, the chargers averaged 9.3 kW. Had the connection been sized only for that one busiest hour, two-thirds of it would still have gone unused that day.
+
+<Picture name="ev-charging-site" height="470" alt="EV charging site: the chargers of one apartment garage, hour by hour. On the busiest day 68% of a connection sized for the garage's busiest hour was unused." />
+
+## 5. Solar and battery
+
+This is where my scripts stopped being enough. The sites I mean have no grid to fall back on. Solar panels feed an inverter, the inverter runs the GPUs, and whatever is left over charges a battery. After dark everything runs off the battery.
+
+In a room or a stadium the power was at least fixed, so you could do the sum once. Here it never is. During the day the limit is what the sun is giving right now. At night it is what the battery can give without running out before morning.
+
+And it is not only day and night. I looked at a week of recorded solar generation in Australia. The best day that week was Wednesday 22 April 2020. On the Saturday, three days later, the same plant produced about a fifth of that.
+
+<Picture name="solar-and-battery" height="470" alt="Solar and battery site: solar output on two days of one week. Saturday 25 April 2020 gave 21% of the energy of Wednesday 22 April. Both nights run on the battery alone." />
+
+There is always some night when the battery is not going to make it. If it runs out at 4 a.m., the whole site goes down. You can add more battery, or bring in a grid connection, and both cost money. The other option is for the GPUs to slow down early enough to get through the night. How much they have to slow down depends on how much sun there was today and how much is left in the battery tonight, so it is not a number anyone can set by hand.
+
+## What a GPU can do about it
+
+What makes all of this workable is that a GPU does not have to run at full power. It has a power limit you can set from software, within a range the card itself reports. On NVIDIA GPUs it is a single command, `nvidia-smi -pl 400`, and the card then stays under 400 W. It runs slower, but it keeps running.
+
+That is all my early scripts did, and it is the reason the same servers can go into any of these five places. You are really deciding two things.
+
+The first is how much power the GPUs get in total. That is the limit of the place, minus what the servers need for everything that is not a GPU. The second is which GPUs get it. Work that is serving users should keep full power for as long as the site can manage, and batch jobs and notebooks should be the first to slow down.
+
+If the limit is fixed, you decide this once. If it moves, something has to keep deciding it every few seconds. It also has to be safe when things break. If the reading from the site stops coming in, the GPUs should drop to their lowest limit on their own and not carry on at full power.
+
+## Before the GPUs arrive
+
+When someone wants GPUs somewhere that is not a data centre, this is what I ask first:
+
+1. What sets the limit here? A contract, a breaker, a feed from the venue, a grid connection, a battery?
+2. Does it change, and how quickly?
+3. When it drops, which work slows down first?
+4. If we lose the reading, what do the GPUs do?
+
+Whoever runs the place can answer the first two. The other two are ours to solve.
+
+This is the work we do at BaaZ. We help teams build [distributed GPU compute at energy sites](/distributed-gpu-compute): many sites, each with its own limit, and no large data centre behind them.
+
+## Sources
+
+- Charging data: Åse Lekang Sørensen, [Residential electric vehicle charging datasets from apartment buildings](https://data.mendeley.com/datasets/jbks2rcwyj/2), Mendeley Data, version 2, 2021, CC BY 4.0. The figures here are worked out from the hourly smart meter readings of one garage, 2 January 2019 to 1 February 2020. The dataset is described in [Sørensen, Lindberg, Sartori and Andresen, Data in Brief 36 (2021)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8134705).
+- Solar data: Godahewa, Bergmeir, Webb, Abolghasemi, Hyndman and Montero-Manso, [Solar Power Dataset (4 Seconds Observations)](https://zenodo.org/record/4656027), Zenodo, 2020, CC BY 4.0. Solar generation recorded by the Australian Energy Market Operator.
+- The GPU power limit: the [nvidia-smi documentation](https://docs.nvidia.com/deploy/nvidia-smi), option `--power-limit`.
+- The 80% share: Thomas A. Domitrovich, [100% vs 80%: Choosing the right OCPD solution](https://iaeimagazine.org/magazine/2016/07/19/100-vs-80-choosing-the-right-ocpd-solution/), IAEI Magazine, 2016, on the US National Electrical Code’s rule for loads that run three hours or more.

@@ -1,0 +1,81 @@
+/* The home page's "What changes" block (src/components/SiteChanges): four
+   picture cards in a row from 1140px, two by two below that, one column on a
+   phone. --tone is the one color each picture uses for what we build. It is
+   the color of the row of the opening drawing that answers the change. */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.card {
+    box-sizing: border-box;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+    border: 1px solid var(--bz-line);
+    border-radius: 16px;
+    background: var(--bz-panel);
+}
+
+/* Two classes each, so a card's color wins whatever order the build puts the rules in. */
+.card.power {
+    --tone: var(--bz-warn);
+}
+
+.card.remote {
+    --tone: var(--bz-ok);
+}
+
+.card.fleet {
+    --tone: var(--bz-accent);
+}
+
+.card.earn {
+    --tone: var(--bz-violet);
+}
+
+.pictureBox {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 10px;
+    background: var(--bz-panel-deep);
+}
+
+.picture {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    height: auto;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.build {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+}
+
+@media (max-width: 1139px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 639px) {
+    .grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
