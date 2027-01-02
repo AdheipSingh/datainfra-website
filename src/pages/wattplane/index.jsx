@@ -111,16 +111,16 @@ export default function WattPlane() {
                 <section className={styles.sites}>
                     <div className={clsx("bz-container", styles.sitesInner)}>
                         <div className={styles.sitesHead}>
-                            <h2 id="centralised" className="bz-h2">Centralised power management</h2>
+                            <h2 id="centralized" className="bz-h2">Centralized power management</h2>
                             <p className={styles.sitesLine}>Your sites are where the power is. WattPlane sets the GPU limit at each of them, from one place.</p>
                         </div>
                         {/* On a phone the drawing keeps 640px and the box scrolls
                             sideways, so it can take keyboard focus. */}
-                        <div className={styles.drawingBox} tabIndex={0} role="region" aria-labelledby="centralised">
+                        <div className={styles.drawingBox} tabIndex={0} role="region" aria-labelledby="centralized">
                             <ThemedImage
                                 className={styles.drawing}
                                 sources={drawing}
-                                alt="One WattPlane, on a management node, linked to three sites: a solar and battery site, a temporary venue under a cap, and a data centre rack on fixed power"
+                                alt="One WattPlane, on a management node, linked to three sites: a solar and battery site, a temporary venue under a cap, and a data center rack on fixed power"
                                 width="880"
                                 height="508"
                             />
