@@ -35,13 +35,13 @@ export const POST_INDEX = [
         door: "energy-sites",
     },
     {
-        title: "Not a Data Centre: Five Places GPUs Run",
-        url: "/blog/not-a-data-centre-five-places-gpus-run",
+        title: "Not a Data Center: Five Places GPUs Run",
+        url: "/blog/not-a-data-center-five-places-gpus-run",
         tags: ["gpu", "power-management", "infrastructure"],
         door: "energy-sites",
     },
     {
-        title: "Why We Built WattPlane: GPU Power Outside the Data Centre",
+        title: "Why We Built WattPlane: GPU Power Outside the Data Center",
         url: "/blog/why-we-built-wattplane",
         tags: ["gpu", "power-management", "infrastructure", "wattplane"],
         door: "energy-sites",

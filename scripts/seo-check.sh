@@ -36,6 +36,7 @@ while read -r from to; do
   chk "$BASE$from" 301 "$BASE$to"
   chk "$BASE$from/" 301 "$BASE$to"
 done <<'EOF'
+/blog/not-a-data-centre-five-places-gpus-run /blog/not-a-data-center-five-places-gpus-run
 /services/ai-factory /networking#layers
 /services/distributed-training /networking#traffic
 /services/gpu-networking /networking
@@ -58,6 +59,9 @@ if [[ "$BASE" == "https://baaz.dev" ]]; then
   chk "https://www.baaz.dev/" "301|308" "https://baaz.dev/"
   chk "https://www.baaz.dev/networking" "301|308" "https://baaz.dev/networking"
 fi
+echo "## the first share picture and card of Not a Data Center: 301 to their new names"
+chk "$BASE/img/blog/not-a-data-centre-five-places-gpus-run.png" 301 "$BASE/img/blog/not-a-data-center-five-places-gpus-run.png"
+chk "$BASE/img/blog/not-a-data-centre-five-places-gpus-run.svg" 301 "$BASE/img/blog/not-a-data-center-five-places-gpus-run.svg"
 echo "## headers"
 curl -sI "$BASE/" | grep -i 'x-robots-tag' && { echo "FAIL X-Robots-Tag present"; fail=1; } || echo "ok   no X-Robots-Tag"
 gb=$(curl -s -o /dev/null -w '%{http_code}' -A "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "$BASE/")
