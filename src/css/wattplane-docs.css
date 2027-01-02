@@ -127,22 +127,22 @@ html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list {
 }
 
 /* A group's name is a heading over its pages, not a link. src/theme/DocSidebarItem/Category writes
-   it as plain text (.wp-sidebar-group) and gives it to the list of its pages as its name. It takes
-   the style of the group names in the site's phone menu (src/components/Layout/styles.module.css,
-   .sheetLabel, and the site's .bz-label): mono, 11px, capitals, spaced, faint. Nothing in it
-   answers the pointer. */
+   it as plain text (.wp-sidebar-group) and gives it to the list of its pages as its name. It is a
+   heading over its pages, so it stands out more than they do: capitals, spaced, semibold, in
+   --bz-ink, where the pages are in --bz-quiet at the normal weight. The capitals keep it from
+   reading as a page. Nothing in it answers the pointer. */
 html.plugin-id-wattplane .theme-doc-sidebar-menu > .menu__list-item.theme-doc-sidebar-item-category-level-1:not(:first-child) {
   margin-top: 26px;
 }
 html.plugin-id-wattplane .theme-doc-sidebar-menu .wp-sidebar-group {
   padding: 0 10px 8px;
-  font-family: var(--bz-mono);
-  font-size: 11px;
-  font-weight: 400;
+  font-family: var(--bz-sans);
+  font-size: 12px;
+  font-weight: 600;
   line-height: 16px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bz-faint);
+  color: var(--bz-ink);
   cursor: default;
 }
 html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-1 > .menu__list {
@@ -602,13 +602,13 @@ html.plugin-id-wattplane .theme-doc-toc-desktop::before {
   content: 'On this page';
   display: block;
   padding: 0 0 10px;
-  font-family: var(--bz-mono);
-  font-size: 11px;
-  font-weight: 400;
+  font-family: var(--bz-sans);
+  font-size: 12px;
+  font-weight: 600;
   line-height: 16px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bz-faint);
+  color: var(--bz-ink);
 }
 html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents {
   padding: 0;
