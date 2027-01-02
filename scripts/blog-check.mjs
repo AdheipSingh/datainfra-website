@@ -1,4 +1,4 @@
-// Blog check, run before every build (package.json "prebuild").
+// Blog check, run before every build (package.json "build").
 //
 // Fails the build when a post under blog/ lacks any of:
 //   - exactly one of the door tags networking, energy-sites, archive

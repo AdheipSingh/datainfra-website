@@ -1,0 +1,258 @@
+/* /wattplane, from the design of the WattPlane page. Type, buttons and links
+   come from the bz- classes, colors from the --bz-* tokens; the one color as
+   drawn is the frame behind the result picture, the console's own page
+   color. Phone is below 640px, as in custom.css. */
+
+.page p {
+    margin: 0;
+}
+
+/* ---- Opening ---- */
+.opening {
+    padding: 84px 0 44px;
+}
+
+.openingInner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+}
+
+.h1 {
+    max-width: 16ch;
+    text-wrap: balance;
+}
+
+.lead {
+    max-width: 60ch;
+    text-wrap: pretty;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+/* ---- Centralized power management: the drawing ---- */
+.sites {
+    padding: 28px 0;
+}
+
+.sitesInner {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.sitesHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px 48px;
+}
+
+.sitesLine {
+    max-width: 46ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+    text-wrap: pretty;
+}
+
+/* The box scrolls sideways once it is narrower than the drawing's 640px. */
+.drawingBox {
+    overflow-x: auto;
+    padding: 20px 20px 8px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 18px;
+    background: var(--bz-panel-deep);
+}
+
+.drawing {
+    display: block;
+    width: 100%;
+    min-width: 640px;
+    height: auto;
+}
+
+/* ---- The four points ---- */
+.pointsSection {
+    padding: 0 0 96px;
+}
+
+.points {
+    margin: 0 auto;
+    list-style: none;
+    display: grid;
+    /* Two by two while both fit at 460px, else one column. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+    gap: 20px;
+}
+
+.point {
+    margin: 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 26px 28px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 14px;
+    background: var(--bz-panel);
+}
+
+/* The icon in its tone (bz-tone-- in custom.css), on a wash of it. */
+.pointIcon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    background: var(--tone-wash);
+    color: var(--tone);
+}
+
+.pointText {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pointTitle {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.25;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--bz-ink);
+}
+
+.pointBody {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--bz-quiet);
+    text-wrap: pretty;
+}
+
+/* ---- See a day play out ---- */
+.day {
+    padding: 0 0 96px;
+}
+
+/* Words left, the picture right. When the two no longer fit side by side,
+   the picture wraps under the words. */
+.dayInner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 36px 56px;
+}
+
+.dayText {
+    flex: 5 1 340px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.dayLine {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+    text-wrap: pretty;
+}
+
+.dayButton {
+    margin-top: 6px;
+}
+
+.result {
+    flex: 7 1 480px;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 16px;
+    background: #F5F7FA;
+}
+
+.resultImg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* ---- Built by BaaZ ---- */
+.closing {
+    padding: 0 0 104px;
+}
+
+.closingCard {
+    box-sizing: border-box;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+    padding: 40px 44px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 18px;
+    background: var(--bz-panel);
+}
+
+.closingText {
+    flex: 1 1 420px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.closingTitle {
+    margin: 0;
+    font-size: 30px;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+    color: var(--bz-ink);
+}
+
+.closingLine {
+    max-width: 56ch;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--bz-quiet);
+    text-wrap: pretty;
+}
+
+.closingActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 26px;
+}
+
+/* bz-link-inline takes the color around it, so the color is set here. */
+.postLinkWrap {
+    color: var(--bz-ink-2);
+}
+
+.postLink {
+    font-size: 15px;
+}
+
+/* ---- Phone ---- */
+
+/* The closing heading takes the size of the other h2s on a phone (bz-h2). */
+@media (max-width: 639px) {
+    .closingTitle {
+        font-size: 26px;
+    }
+}

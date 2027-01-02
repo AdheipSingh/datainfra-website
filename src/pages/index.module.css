@@ -203,6 +203,7 @@
 }
 
 .stage {
+    position: relative;
     box-sizing: border-box;
     flex: 1 1 auto;
     display: flex;
@@ -214,9 +215,39 @@
     background: var(--bz-bg);
 }
 
-.stage.stage:focus-visible {
+/* The title link covers the whole card, border included, so the card
+   is still one click target, and its focus ring is drawn where the card's
+   own ring was. A link in the body sits above it. */
+.stageLink,
+.stageLink:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.stageLink::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 12px;
+}
+
+.stageLink:focus-visible {
+    outline: none;
+}
+
+.stageLink:focus-visible::after {
+    outline: 2px solid var(--bz-accent);
+    outline-offset: 2px;
+}
+
+.stage:has(.stageLink:focus-visible) {
     border-color: var(--bz-line-strong);
     background: var(--bz-panel-hover);
+}
+
+.stageTextLink {
+    position: relative;
+    z-index: 1;
 }
 
 /* The stage's icon, in the stage's color, on a tile washed with the same

@@ -9,10 +9,13 @@ import styles from "./styles.module.css"
 
 export const BOOKING_URL = "https://cal.com/baazhq"
 
-// Services, the "Solutions for" menu, Open source, then the Company menu.
-// "Solutions for" names who each solution is for, and each entry carries a
-// note, the line under its label. Energy sites is one solution for every
-// kind of energy site: there is no page per kind. There is no Software
+// Services, the "Solutions for" menu, the "Open source" menu, then the
+// Company menu. "Solutions for" names who each solution is for, and each
+// entry carries a note, the line under its label. Energy sites is one
+// solution for every kind of energy site: there is no page per kind.
+// "Open source" is built the same way: WattPlane, our own open-source
+// project, then the projects and pull requests we contribute to upstream.
+// WattPlane is never listed under "Solutions for". There is no Software
 // menu: BaaZ sells engineering, not software.
 const NAV_LINKS = [
     { label: "Services", to: "/services" },
@@ -20,7 +23,10 @@ const NAV_LINKS = [
         { label: "Energy sites", note: "Solar and battery, crypto mining, EV charging", to: "/distributed-gpu-compute" },
         { label: "GPU cluster networking", note: "Training, inference and developer traffic, each on its own path", to: "/networking" },
     ]},
-    { label: "Open source", to: "/open-source" },
+    { label: "Open source", children: [
+        { label: "WattPlane", note: "GPU power that follows the site", to: "/wattplane" },
+        { label: "Projects and pull requests", note: "What we have contributed upstream", to: "/open-source" },
+    ]},
     { label: "Company", children: [
         { label: "About", to: "/about" },
         { label: "Partners", to: "/partners" },
@@ -70,8 +76,8 @@ function CtaLink({ cta, className, onClick }) {
 }
 
 /**
- * A disclosure menu for one group of pages (Solutions for, Company). A
- * child with a note shows it as a second line under its label.
+ * A disclosure menu for one group of pages (Solutions for, Open source,
+ * Company). A child with a note shows it as a second line under its label.
  * Opens on click or tap, Enter or Space, and on hover with a mouse. Closes
  * on Escape (focus returns to the button), a press outside, focus leaving
  * the menu, choosing an item, and a route change.

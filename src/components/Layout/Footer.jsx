@@ -26,6 +26,7 @@ const COLUMNS = [
     {
         heading: "Open source",
         links: [
+            { label: "WattPlane", to: "/wattplane" },
             { label: "Projects and pull requests", to: "/open-source" },
             { label: "GitHub", href: GITHUB_URL },
         ],

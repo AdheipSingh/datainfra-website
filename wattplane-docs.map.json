@@ -1,0 +1,63 @@
+{
+  "repo": "baazhq/wattplane",
+  "docsFolder": "docs",
+  "route": "/wattplane/docs",
+  "productPage": "/wattplane",
+  "contactPage": "/contact",
+  "leaveOut": ["README.md", "dev/"],
+  "groups": [
+    {
+      "key": "start",
+      "label": "Start here",
+      "pages": [
+        {"id": "quick-start", "label": "Quick start", "about": "From a clone to a first replay, on a laptop."},
+        {"id": "concepts", "label": "Concepts", "about": "The five places GPUs run, the limit, and firm and flexible work."}
+      ]
+    },
+    {
+      "key": "sites",
+      "label": "Sites",
+      "pages": [
+        {"id": "rack-room-venue", "label": "A site with a fixed limit", "about": "A rack, a room or a venue."},
+        {
+          "id": "ev-charging",
+          "label": "EV charging site",
+          "about": "GPUs and chargers on one grid connection, replayed from recorded days.",
+          "under": [
+            {"id": "charging-site-numbers", "label": "The sample site, number by number", "about": "Where each number of the sample charging site comes from."}
+          ]
+        },
+        {"id": "solar-battery", "label": "Solar + battery site", "about": "GPUs on the sun by day and the battery by night."}
+      ]
+    },
+    {
+      "key": "real",
+      "label": "Real sites",
+      "pages": [
+        {"id": "live", "label": "Run a real site", "about": "A real rack, room, venue or solar + battery site, and what the Live page says."},
+        {"id": "evcc", "label": "Connect evcc", "about": "The separate program a real solar + battery site is read through."}
+      ]
+    },
+    {
+      "key": "use",
+      "label": "Use",
+      "pages": [
+        {"id": "console", "label": "Console", "about": "Every page, and what its numbers mean."},
+        {"id": "install", "label": "Install", "about": "Real GPUs: the two charts and the first-run check."},
+        {"id": "external-cap", "label": "External cap", "about": "A cap from your EMS or other software: the rules and the three calls."},
+        {"id": "report", "label": "Reports", "about": "Exporting a run, and reading its numbers."},
+        {"id": "datasets", "label": "Datasets", "about": "Where the recorded days come from."}
+      ]
+    },
+    {
+      "key": "reference",
+      "label": "Reference",
+      "pages": [
+        {"id": "architecture", "label": "Architecture", "about": "The parts, and how they talk."},
+        {"id": "configuration", "label": "Configuration", "about": "How every program is configured: config file, secrets and settings."},
+        {"id": "settings", "label": "Settings", "about": "Every setting of a site, with its default and what it does."},
+        {"id": "simulator", "label": "Simulator", "about": "The power side of a simulated site, and the format of a day file."}
+      ]
+    }
+  ]
+}

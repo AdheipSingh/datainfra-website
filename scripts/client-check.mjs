@@ -1,16 +1,18 @@
-// Client-name check, run before every build (package.json "prebuild").
+// Client-name check, run before every build (package.json "build").
 //
 // Fails the build when any name from the CLIENT_NAMES environment variable
 // (comma-separated) appears in a text file under src/, blog/, static/ or
-// lead-magnets/. Matching is case-insensitive. The names are set in the
-// Vercel project settings and never enter the repository.
+// lead-magnets/, or under wattplane-docs/, the WattPlane docs that
+// scripts/fetch-wattplane-docs.mjs puts there first (skipped when it is not
+// there). Matching is case-insensitive. The names are set in the Vercel
+// project settings and never enter the repository.
 //
 // Usage: CLIENT_NAMES="name one,name two" node scripts/client-check.mjs
 // With CLIENT_NAMES unset or empty the check prints a warning and passes.
 import { readdirSync, readFileSync, lstatSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
-const ROOTS = ["src", "blog", "static", "lead-magnets"];
+const ROOTS = ["src", "blog", "static", "lead-magnets", "wattplane-docs"];
 
 const names = (process.env.CLIENT_NAMES || "")
   .split(",")

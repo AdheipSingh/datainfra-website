@@ -20,6 +20,31 @@
     max-width: 62ch;
 }
 
+/* ---- WattPlane, our own project ----
+   One box under the opening, laid out like the head of the pull request
+   table: the heading and its line, then the two links, which wrap under
+   them on a phone. The links sit on the line's baseline where the browser
+   can (else on its bottom, as contribHead does). The opening's own bottom
+   space sits above the box, and the same space again below it, before
+   the rule. */
+.own {
+    padding: 0 0 56px;
+}
+
+.contribHead.ownBox {
+    align-items: last baseline;
+    padding: 28px;
+    border: 1px solid var(--bz-line-2);
+    border-radius: 12px;
+    background: var(--bz-panel);
+}
+
+.ownLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+}
+
 /* ---- What we build with ---- */
 .stack {
     padding: 72px 0;
@@ -289,6 +314,10 @@
 /* Phone: the layer table loses its header row, and each layer stacks above
    its projects, each project above its changes. */
 @media (max-width: 639px) {
+    .contribHead.ownBox {
+        padding: 24px 20px;
+    }
+
     .stackCols.stackHead {
         display: none;
     }

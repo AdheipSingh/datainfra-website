@@ -194,14 +194,18 @@
     display: none;
 }
 
-.page .carries,
-.page .needs {
+/* Each rule is whole, so the production minifier's rule merging cannot
+   reorder an override: it once merged .needs with an identical rule of
+   another module and moved it above the gray. */
+.page .carries {
     font-size: 16px;
     line-height: 1.55;
     color: var(--bz-quiet);
 }
 
 .page .needs {
+    font-size: 16px;
+    line-height: 1.55;
     color: var(--bz-ink);
     font-weight: 500;
 }
