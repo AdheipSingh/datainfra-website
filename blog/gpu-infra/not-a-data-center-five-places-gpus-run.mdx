@@ -1,10 +1,10 @@
 ---
-slug: not-a-data-centre-five-places-gpus-run
-title: "Not a Data Centre: Five Places GPUs Run"
-description: "What sets the GPU power limit in five places GPUs run: a data centre rack, an office closet, a stadium, an EV charging site and a solar and battery site."
+slug: not-a-data-center-five-places-gpus-run
+title: "Not a Data Center: Five Places GPUs Run"
+description: "What sets the GPU power limit in five places GPUs run: a data center rack, an office closet, a stadium, an EV charging site and a solar and battery site."
 authors: [Adheip Singh]
 tags: [gpu, power-management, energy-sites, infrastructure]
-image: /img/blog/not-a-data-centre-five-places-gpus-run.png
+image: /img/blog/not-a-data-center-five-places-gpus-run.png
 date: 2027-01-01
 ---
 
@@ -25,11 +25,11 @@ export const Picture = ({name, height, alt}) => (
   />
 );
 
-I have worked on GPUs in data centres, and there you hardly think about power. The rack is sold with a fixed number of kilowatts and the facility takes care of everything behind it. Tuning GPU power comes late, once the cluster is stable. For me it was always something like a day-four job.
+I have worked on GPUs in data centers, and there you hardly think about power. The rack is sold with a fixed number of kilowatts and the facility takes care of everything behind it. Tuning GPU power comes late, once the cluster is stable. For me it was always something like a day-four job.
 
-Outside a data centre it is the first thing you run into. On one job we would literally carry machines with RTX 6000 GPUs into a cricket stadium and plug them in. On other projects the GPUs went into an office IT room. Lately I have been working on sites that run on solar panels and a battery. Each time, before anything else, we had to find out how much power the place could give us.
+Outside a data center it is the first thing you run into. On one job we would literally carry machines with RTX 6000 GPUs into a cricket stadium and plug them in. On other projects the GPUs went into an office IT room. Lately I have been working on sites that run on solar panels and a battery. Each time, before anything else, we had to find out how much power the place could give us.
 
-Below are five places where GPUs run today, and what decides the power limit in each of them. The data centre rack is on the list mostly so that the other four have something to be compared with.
+Below are five places where GPUs run today, and what decides the power limit in each of them. The data center rack is on the list mostly so that the other four have something to be compared with.
 
 <!-- truncate -->
 
@@ -37,11 +37,11 @@ Below are five places where GPUs run today, and what decides the power limit in 
 
 By limit I mean the most power the GPUs and their servers are allowed to draw at any moment. In the first three places that is a single number and it stays where it is. In the last two it keeps changing through the day.
 
-<Picture name="five-places" height="268" alt="Five places GPUs run. The limit is fixed in a data centre rack, a room or closet and a temporary venue. It moves at an EV charging site and a solar and battery site." />
+<Picture name="five-places" height="268" alt="Five places GPUs run. The limit is fixed in a data center rack, a room or closet and a temporary venue. It moves at an EV charging site and a solar and battery site." />
 
 | Place | What sets the limit | Does it move? |
 | --- | --- | --- |
-| Data centre rack | The power the rack is given | No |
+| Data center rack | The power the rack is given | No |
 | Room or closet | The breaker on the wall circuit | No |
 | Temporary venue | The feed you are given for the event | No |
 | EV charging site | The grid connection, less what the chargers draw | All day |
@@ -49,11 +49,11 @@ By limit I mean the most power the GPUs and their servers are allowed to draw at
 
 In the first three you can set a cap by hand once and forget about it. In the last two that does not work. Whatever number you pick is too low for most of the day, or too high for some of it.
 
-## 1. Data centre rack
+## 1. Data center rack
 
 This is the easy one. The rack comes with a set amount of power, it is written in the contract, and the utility feed, the backup and the cooling are somebody else’s job. The number is the same in the middle of the night as in the afternoon.
 
-<Picture name="data-centre-rack" height="336" alt="Data centre rack: power comes from the building, the rack's power sets the limit, and the limit is flat all day." />
+<Picture name="data-centre-rack" height="336" alt="Data center rack: power comes from the building, the rack's power sets the limit, and the limit is flat all day." />
 
 That is also why nobody looks at GPU power early on. If the servers fit under the rack’s number on the day you install them, they fit every day after that. It usually comes up again only when someone wants to squeeze more GPUs into the same rack.
 
@@ -111,7 +111,7 @@ If the limit is fixed, you decide this once. If it moves, something has to keep 
 
 ## Before the GPUs arrive
 
-When someone wants GPUs somewhere that is not a data centre, this is what I ask first:
+When someone wants GPUs somewhere that is not a data center, this is what I ask first:
 
 1. What sets the limit here? A contract, a breaker, a feed from the venue, a grid connection, a battery?
 2. Does it change, and how quickly?
@@ -120,7 +120,7 @@ When someone wants GPUs somewhere that is not a data centre, this is what I ask 
 
 Whoever runs the place can answer the first two. The other two are ours to solve.
 
-This is the work we do at BaaZ. We help teams build [distributed GPU compute at energy sites](/distributed-gpu-compute): many sites, each with its own limit, and no large data centre behind them.
+This is the work we do at BaaZ. We help teams build [distributed GPU compute at energy sites](/distributed-gpu-compute): many sites, each with its own limit, and no large data center behind them.
 
 ## Sources
 

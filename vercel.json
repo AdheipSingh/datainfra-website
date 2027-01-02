@@ -36,6 +36,10 @@
         { "source": "/blog/archive/", "destination": "/blog", "statusCode": 301 },
         { "source": "/blog/centralised-control-planes-for-saas-infra-part-2", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
         { "source": "/blog/centralised-control-planes-for-saas-infra-part-2/", "destination": "/blog/centralised-control-planes-for-saas-part-2", "statusCode": 301 },
+        { "source": "/blog/not-a-data-centre-five-places-gpus-run", "destination": "/blog/not-a-data-center-five-places-gpus-run", "statusCode": 301 },
+        { "source": "/blog/not-a-data-centre-five-places-gpus-run/", "destination": "/blog/not-a-data-center-five-places-gpus-run", "statusCode": 301 },
+        { "source": "/img/blog/not-a-data-centre-five-places-gpus-run.png", "destination": "/img/blog/not-a-data-center-five-places-gpus-run.png", "statusCode": 301 },
+        { "source": "/img/blog/not-a-data-centre-five-places-gpus-run.svg", "destination": "/img/blog/not-a-data-center-five-places-gpus-run.svg", "statusCode": 301 },
         {
             "source": "/:path*",
             "has": [{ "type": "host", "value": "www.baaz.dev" }],
