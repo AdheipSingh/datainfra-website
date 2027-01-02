@@ -204,6 +204,19 @@ html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-2 > .menu__list 
   padding-left: 14px;
 }
 
+/* In forced colors (Windows High Contrast) the browser drops the bar (a box-shadow) and the tint,
+   and every page takes the same link color. The bar is drawn as a border there, in that color, and
+   the row gives up its width on the left, so the text stays where it is. */
+@media (forced-colors: active) {
+  html.plugin-id-wattplane .theme-doc-sidebar-menu .menu__list .menu__link[aria-current='page'] {
+    border-left: 3px solid;
+    padding-left: 7px;
+  }
+  html.plugin-id-wattplane .theme-doc-sidebar-item-category-level-2 > .menu__list .menu__link[aria-current='page'] {
+    padding-left: 11px;
+  }
+}
+
 /* ---------- The theme's menu, on a phone ---------- */
 
 /* On a phone the theme keeps the docs sidebar in its menu, inside its own navbar, which the site
@@ -580,7 +593,8 @@ html.plugin-id-wattplane .pagination-nav__label::after {
 /* ---------- On this page ---------- */
 
 /* On a wide screen, beside the page. The theme writes no heading over it: the frame's
-   "On this page" is drawn here, in the words the theme uses on a phone. */
+   "On this page" is drawn here, in the words the theme uses on a phone, and in the style of the
+   sidebar's group names (the site's .bz-label), as it is a label over a list of links too. */
 html.plugin-id-wattplane .theme-doc-toc-desktop {
   top: calc(var(--ifm-navbar-height) + 44px);
 }
@@ -588,9 +602,12 @@ html.plugin-id-wattplane .theme-doc-toc-desktop::before {
   content: 'On this page';
   display: block;
   padding: 0 0 10px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.5;
+  font-family: var(--bz-mono);
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--bz-faint);
 }
 html.plugin-id-wattplane .theme-doc-toc-desktop .table-of-contents {
